@@ -1,0 +1,1281 @@
+{
+ "shows": [
+  {
+   "id": "whats-up",
+   "title": "What’s Up",
+   "kind": "Monthly digest",
+   "total": 66,
+   "blurb": "The UM6P monthly digest: the month on campus, in one short episode.",
+   "eps": [
+    {
+     "id": "n6ghAoG1YK4",
+     "title": "April 2026",
+     "when": "April 2026",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    },
+    {
+     "id": "fCq3JCjsTrw",
+     "title": "May 2026",
+     "when": "May 2026",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    },
+    {
+     "id": "0cCNxZAFZQI",
+     "title": "June 2026",
+     "when": "June 2026",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    },
+    {
+     "id": "Myaa8sbWhU0",
+     "title": "July 2026",
+     "when": "July 2026",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    },
+    {
+     "id": "w1SaP8171Po",
+     "title": "September 2026",
+     "when": "September 2026",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    },
+    {
+     "id": "OlyVoEd_QiA",
+     "title": "October 2026",
+     "when": "October 2026",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    },
+    {
+     "id": "0Kl7YqSFXrY",
+     "title": "November 2026",
+     "when": "November 2026",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    }
+   ],
+   "kw": ""
+  },
+  {
+   "id": "the-stream",
+   "title": "The Stream",
+   "kind": "Podcast",
+   "total": 5,
+   "blurb": "Water, groundwater and the futures of Africa, with the researchers who work on them.",
+   "eps": [
+    {
+     "id": "4ZpgpP7Q7BE",
+     "title": "From biowaste to blue gold: UM6P and MIT’s answer to water scarcity",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    },
+    {
+     "id": "-wkjV6TJz9g",
+     "title": "Morocco’s groundwater crisis: how science protects hidden reserves",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    },
+    {
+     "id": "sP7cQeizB-U",
+     "title": "Groundwater, aquifer contracts and governing a hidden commons",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    },
+    {
+     "id": "n7iJIM7BEaU",
+     "title": "Envisioning Africa’s futures: knowledge, policy and practice",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    },
+    {
+     "id": "nLGfOILdPeY",
+     "title": "Membrane innovation for water access and poverty reduction",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    }
+   ],
+   "kw": "water|groundwater|aquifer|irrigat"
+  },
+  {
+   "id": "cyberhub",
+   "title": "CyberHub",
+   "kind": "Podcast",
+   "total": 6,
+   "blurb": "Morocco’s cybersecurity scene: careers, red teams and bug bounties, told by the people in it.",
+   "eps": [
+    {
+     "id": "40ZjSNjQjBk",
+     "title": "From curiosity to community in Morocco’s cyber world, part 1",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    },
+    {
+     "id": "prlDC_Yc0Uk",
+     "title": "Turning passion into a cybersecurity career, part 2",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    },
+    {
+     "id": "C9oedjX6AuM",
+     "title": "From Fes to firewalls: the journey of a Moroccan cyber defender",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    },
+    {
+     "id": "hBngHvxAi8I",
+     "title": "Hacking the gap: red teams and Morocco’s cyber awakening",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    },
+    {
+     "id": "0weTiXSMCpM",
+     "title": "Bug bounty from scratch: how to start and what to avoid",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    },
+    {
+     "id": "uH2vHa5u33s",
+     "title": "Bug bounty as practice: learning pathways and expertise",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    }
+   ],
+   "kw": "cyber|security|hack"
+  },
+  {
+   "id": "docpod",
+   "title": "DocPod",
+   "kind": "Podcast",
+   "total": 3,
+   "blurb": "Health questions, answered clearly: diabetes, depression, sports supplements.",
+   "eps": [
+    {
+     "id": "H_pJ_Si-5LA",
+     "title": "Unveiling diabetes: prevention, management and future solutions",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    },
+    {
+     "id": "xrgT6V0xAyE",
+     "title": "Beyond sadness: understanding depression and the road to recovery",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    },
+    {
+     "id": "fmUcMZCz0Tk",
+     "title": "Creatine, caution and clarity: the truth about sports supplements",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    }
+   ],
+   "kw": "health|medic|patient|diabet|care"
+  },
+  {
+   "id": "archetype",
+   "title": "Archetype",
+   "kind": "Podcast",
+   "total": 3,
+   "blurb": "Architects on heritage, living structures and why cities fail.",
+   "eps": [
+    {
+     "id": "yH-WJ5yOPtQ",
+     "title": "Bridging heritage and innovation",
+     "guests": [
+      "Amina Bouayad"
+     ],
+     "date": "",
+     "desc": ""
+    },
+    {
+     "id": "ygl0uADKHhQ",
+     "title": "Living structures and vitalist architecture",
+     "guests": [
+      "Frédéric Bekas"
+     ],
+     "date": "",
+     "desc": ""
+    },
+    {
+     "id": "ZRmEnDNA62A",
+     "title": "The real reason cities are failing",
+     "guests": [
+      "Noureddine Komiha"
+     ],
+     "date": "",
+     "desc": ""
+    }
+   ],
+   "kw": "architect|cit(y|ies)|urban|heritage"
+  },
+  {
+   "id": "gcc",
+   "title": "Global Critical Chronicles",
+   "kind": "Podcast",
+   "total": 4,
+   "blurb": "Climate, soils, recycling and AI for science: the big questions, one conversation at a time.",
+   "eps": [
+    {
+     "id": "keVbJsQl_xQ",
+     "title": "Deforestation, carbon sequestration and the fight against climate change",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    },
+    {
+     "id": "-NMfzUhp27Q",
+     "title": "From waste to wealth: rethinking organic recycling",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    },
+    {
+     "id": "eXZPft7nvwY",
+     "title": "Beneath our feet: Earth’s fragile critical zone",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    },
+    {
+     "id": "nq_mN_oOGlc",
+     "title": "Harnessing AI for science, health and sustainability",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    }
+   ],
+   "kw": "climate|soil|carbon|recycl|plastic|deforest"
+  },
+  {
+   "id": "between-the-lines",
+   "title": "Between the Lines",
+   "kind": "Podcast",
+   "total": 2,
+   "blurb": "Books and symbols, read closely.",
+   "eps": [
+    {
+     "id": "Ga29V8YiXsU",
+     "title": "Symbols of unity: the untold story of the Moroccan flag",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    },
+    {
+     "id": "9GjbU5taoxA",
+     "title": "Atomic Habits: the science of small wins",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    }
+   ],
+   "kw": ""
+  },
+  {
+   "id": "echoes",
+   "title": "Echoes",
+   "kind": "Podcast",
+   "host": "Ahmed Tayel",
+   "total": 4,
+   "blurb": "Moroccan language, culture and ideas.",
+   "eps": [
+    {
+     "id": "Wc5TvkMyXzQ",
+     "title": "Exploring Moroccan dialects",
+     "guests": [
+      "Ismail Raqi"
+     ],
+     "date": "2024-12-18",
+     "desc": "In this episode, we dive into the fascinating world of Moroccan dialects with language expert Ismail RAQI from the University Mohammed VI Polytechnic. Together with host Dr."
+    },
+    {
+     "id": "icGE0012zjc",
+     "title": "Unveiling Amazigh culture and resilience",
+     "guests": [
+      "Fattah Abbou"
+     ],
+     "date": "2025-01-13",
+     "desc": "In this episode of the Echoes podcast, Ahmed Tayel hosts Fattah Abbou, a lecturer in Amazigh music in the United States, who shares his insights into the vibrant culture of the Amazigh, integral to Morocco’s diverse heritage."
+    },
+    {
+     "id": "11Ftl0iH6Jg",
+     "title": "Reviving Arab philosophy today, part 1",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    },
+    {
+     "id": "BBLk4SbBL-c",
+     "title": "Reviving Arab philosophy today, part 2",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    }
+   ],
+   "kw": "cultur|dialogue|philosoph"
+  },
+  {
+   "id": "empower",
+   "title": "Empower",
+   "kind": "Thought leadership",
+   "blurb": "Empower: Meeting Global Challenges. Each season takes on one challenge that matters to Morocco, Africa and the world.",
+   "eps": [
+    {
+     "id": "IVt3d0yo34I",
+     "s": "Water, 2024",
+     "title": "Water scarcity: introduction",
+     "guests": [],
+     "date": "2024-03-23",
+     "desc": "UM6P EMPOWER: WATER In our pursuit to address global challenges that affect our planet, the thought leadership platform, “Empower: Meeting Global Challenges,” dedicates each quarter to a topic of significance to Morocco, Africa, and the world."
+    },
+    {
+     "id": "OksaBsaGp1E",
+     "s": "Water, 2024",
+     "title": "Water wisdom in Morocco’s historic medinas",
+     "guests": [
+      "Saad Tazi"
+     ],
+     "date": "2024-03-07",
+     "desc": "Empower: Meeting Global Challenges” illuminates the intrinsic value of water through captivating narratives about ancient water management systems in Morocco’s historic Medinas. In this episode, Mr."
+    },
+    {
+     "id": "h4yv5SHwLDc",
+     "s": "Water, 2024",
+     "title": "Ancestral ways to collect and recycle rainwater",
+     "guests": [
+      "Mohamed Chaker Necibi"
+     ],
+     "date": "2024-03-13",
+     "desc": "In this episode, Mr. Mohamed Chaker Necibi offers his perspective on water conservation. He eloquently discusses ancestral methods of collecting, preserving, and recycling rainwater. His appreciation for water as a vital and precious resource one that must be safeguarded from waste and overuse is particularly compelling. Mr."
+    },
+    {
+     "id": "8HseA9aLmXY",
+     "s": "Water, 2024",
+     "title": "Water scarcity, with the IWRI programme lead",
+     "guests": [
+      "Azzeddine El Midaoui"
+     ],
+     "date": "2024-03-22",
+     "desc": "Interview with Professor Azzeddine EL MIDAOUI, Program Lead in the IWRI- International Water Research Institute. As we navigate the complex landscape of global challenges, the thought leadership platform “Empower: Meeting Global Challenges” stands on the shoulders of innovators."
+    },
+    {
+     "id": "O1hDHtFjvJs",
+     "s": "Water, 2024",
+     "title": "Water scarcity and climate science",
+     "guests": [
+      "Fatima Driouech"
+     ],
+     "date": "2024-03-28",
+     "desc": "In this episode, Fatima Driouech, a lecturer and researcher at the International Water Research Institute (IWRI), shares her insights on the issue of water scarcity about climate change. She refers to climate science that should be enhanced in terms of observations, capacities, training, and modeling."
+    },
+    {
+     "id": "Oa-z5MS1IcI",
+     "s": "Water, 2024",
+     "title": "Why water is scarcer every year",
+     "guests": [
+      "Tarik Chfadi"
+     ],
+     "date": "2024-04-04",
+     "desc": "In this video, Tarik Chfadi, a lecturer and researcher at the International Water Research Institute (IWRI), raises concerns about water availability that has become even scarcer compared to previous years. Such scarcity is due to various factors, such as climate change, global warming, over-usage, and unsustainable habits. Mr."
+    },
+    {
+     "id": "Mh7Yd8buy5E",
+     "s": "Empower series",
+     "title": "#01 Shaping the future of organizations",
+     "guests": [],
+     "date": "2024-12-21",
+     "desc": "This video provides insights into Artificial Intelligence (AI). According to the speakers, AI is a revolutionary technological transformation that has great potential for reshaping industries, education, and even global equity."
+    },
+    {
+     "id": "OaLIQEWdBfM",
+     "s": "Empower series",
+     "title": "#02 Redefining energy innovation",
+     "guests": [],
+     "date": "2025-01-21",
+     "desc": "In this episode of Empower, scientists and professionals shine light on innovation and efforts made to reshape the global energy landscape and provide their narrative about the challenges and opportunities of achieving a sustainable and equitable energy future."
+    },
+    {
+     "id": "ZNsOZEsKXDU",
+     "s": "Empower series",
+     "title": "#03 Camelids: ancient allies, future solutions",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    },
+    {
+     "id": "Rg3ubuCyloc",
+     "s": "Empower series",
+     "title": "#04 Science Week and its impact",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    },
+    {
+     "id": "5iz_S-_1N18",
+     "s": "Empower series",
+     "title": "#05 Science, soil and sovereignty in African agriculture",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    },
+    {
+     "id": "em8hHoBQoHo",
+     "s": "Empower series",
+     "title": "Navigating water scarcity in the age of climate change",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    },
+    {
+     "id": "hzl7iDY-MV0",
+     "s": "Empower series",
+     "title": "Artificial intelligence and the transformation of knowledge",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    },
+    {
+     "id": "EWNPSRSGIqg",
+     "s": "Empower series",
+     "title": "Artificial intelligence and the governance of society",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    },
+    {
+     "id": "7_YojTTGFcc",
+     "s": "Empower series",
+     "title": "Convergences: rethinking knowledge beyond the silos",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    },
+    {
+     "id": "G_pc7oE6e_E",
+     "s": "Empower series",
+     "title": "The industrial sandbox: research, risk and reform",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    }
+   ],
+   "kw": "energy|hydrogen|wave|solar|AI|knowledge"
+  },
+  {
+   "id": "science-in-motion",
+   "title": "Science In Motion",
+   "kind": "Collection",
+   "total": 13,
+   "blurb": "Behind every experiment, a vision. A collection of UM6P science films, some of them episodes of other shows.",
+   "eps": [
+    {
+     "id": "Uyv9OMTlWo4",
+     "title": "Behind every experiment, a vision",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    },
+    {
+     "id": "bimaU6qOgrQ",
+     "title": "Transforming agriculture for Africa’s future",
+     "guests": [
+      "Bruno Gérard"
+     ],
+     "date": "",
+     "desc": ""
+    },
+    {
+     "id": "A3LtYF9V5RY",
+     "title": "Cultivating resilience: climate adaptation and energy for Africa’s farms",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    },
+    {
+     "id": "dxwmSBuFsr4",
+     "title": "Morocco’s energy future: photovoltaics and CO₂ innovations",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    }
+   ],
+   "refs": [
+    "4ZpgpP7Q7BE",
+    "-wkjV6TJz9g",
+    "em8hHoBQoHo",
+    "eXZPft7nvwY",
+    "5iz_S-_1N18",
+    "OaLIQEWdBfM"
+   ],
+   "kw": ""
+  },
+  {
+   "id": "bridge-africa",
+   "title": "Bridge Africa",
+   "kind": "Podcast",
+   "host": "Edna-Stella Fayomi",
+   "blurb": "Edna-Stella Fayomi talks with guests about the challenges and opportunities shaping the continent.",
+   "eps": [
+    {
+     "id": "t1Z8HMeG3RQ",
+     "title": "Entrepreneurship in Africa: challenges and innovation",
+     "guests": [
+      "Karim Darban"
+     ],
+     "date": "2025-01-15",
+     "desc": "In this first episode of the Bridge Africa podcast, Edna-Stella Fayomi hosts Karim Darban who presents a complex view of the developmental challenges and entrepreneurial potentials of the continent, framed within its historical and socio-economic context."
+    },
+    {
+     "id": "NNd_BiNKAx4",
+     "title": "Africa’s farming future: youth, innovation and sustainability",
+     "guests": [
+      "Atinedi Pito"
+     ],
+     "date": "2025-01-24",
+     "desc": "In this second episode of Bridge Africa, Edna-Stella Fayomi hosts Atinedi Pito to deepen into the multi-layered dynamics of Africa’s agricultural sector as a critical challenge and an opportunity for transformative growth."
+    },
+    {
+     "id": "UpocGjL7jys",
+     "title": "Climate change in Africa: stories of survival and resilience",
+     "guests": [
+      "Nina Forgwe"
+     ],
+     "date": "2025-02-05",
+     "desc": "In this episode of the Bridge Africa podcast, Edna Stella Fayomi hosts Nina Forgwe while attempting to deeply discuss climate change, with emphasis on how it hits communities across Africa, particularly in Cameroon, Gabon, and the Republic of Congo."
+    }
+   ],
+   "kw": "africa|agri|farm|SIAM|cooperative"
+  },
+  {
+   "id": "inside-the-square",
+   "title": "Inside the Square",
+   "kind": "Interview series",
+   "blurb": "Conversations with Nobel laureates, former heads of state and leading scientists, recorded on the Benguerir campus.",
+   "eps": [
+    {
+     "id": "aNF-t5pbkNk",
+     "title": "Carlos Umana on activism and global challenges",
+     "guests": [
+      "Carlos Umana"
+     ],
+     "date": "2024-01-05",
+     "desc": "Discover “Inside the Square,” our newest podcast series. E01 features Carlos Umana, 2017 Nobel Peace Prize laureate for his work with the International Campaign to Abolish Nuclear Weapons. Have you ever imagined meeting a Nobel Prize laureate, a former state president, or a key technical or technological leader?"
+    },
+    {
+     "id": "X5LyJ-E50ws",
+     "title": "Gene editing, CRISPR and interdisciplinary innovation",
+     "guests": [
+      "Ameenah Gurib-Fakim"
+     ],
+     "date": "2024-01-01",
+     "desc": "In this episode, our distinguished panelists explore the realms of scientific innovation, ethical leadership, and the power of interdisciplinary thought."
+    },
+    {
+     "id": "nXtWqColvCc",
+     "title": "Demystifying molecular biology",
+     "guests": [
+      "Richard Roberts"
+     ],
+     "date": "2024-02-11",
+     "desc": "This episode, set amidst the academic vibrancy of UM6P’s Benguerir campus, offers an exclusive peek into the mind of a scientific visionary who has profoundly shaped our understanding of molecular biology."
+    },
+    {
+     "id": "Lan_Mg99kLg",
+     "title": "The future of supercomputing",
+     "guests": [
+      "Mateo Valero"
+     ],
+     "date": "2024-02-23",
+     "desc": "join Dr. Mateo Valero Cortés, Director of the Barcelona Supercomputing Centre, as he explores the frontiers of supercomputing. Discover its groundbreaking applications in digital twins, climate change, and healthcare, and grasp the ethical and accessibility aspects of this transformative technology. Dr."
+    },
+    {
+     "id": "6iFaNitnuYQ",
+     "title": "Bridging PhD students with global expertise",
+     "guests": [
+      "José Ramón Calvo"
+     ],
+     "date": "2024-03-05",
+     "desc": "The 5th episode of our series “Inside the Square” shines the light on Dr. José Ramón Calvo’s latest initiatives. His projects are tailored to bridge Ph.D. students and various participants with worldwide experts in a nurturing environment, promoting transformative knowledge exchanges."
+    }
+   ],
+   "kw": "molecular|gene|computing|machine"
+  },
+  {
+   "id": "smart-cities",
+   "title": "Smart Cities",
+   "kind": "Interview series",
+   "blurb": "Voices from the UM6P Africa Smart Cities Forum on what makes a city truly smart.",
+   "eps": [
+    {
+     "id": "WQvt_CRAEk4",
+     "title": "Smart cities, social equity and urban futures",
+     "guests": [
+      "Perry Yang"
+     ],
+     "date": "2024-05-17",
+     "desc": "In this episode, Professor Perry Yang, a distinguished speaker at the UM6P Africa Smart Cities Forum, presents his insights on smart cities."
+    },
+    {
+     "id": "j4Shgn6S1D8",
+     "title": "Efficiency, heritage and human-centred solutions",
+     "guests": [
+      "Remy Sietchiping"
+     ],
+     "date": "2024-05-31",
+     "desc": "In this episode, Dr. Remy Sietchiping identifies smart cities in the context of Africa and Morocco and sees the smartness of their cities embedded not solely in their modernity or novelty but in their elements of elasticity in the ways they can overcome time, issues, and everything along their way."
+    },
+    {
+     "id": "yXrYoAkj77c",
+     "title": "The true smartness of African cities",
+     "guests": [
+      "Hassan Radoine"
+     ],
+     "date": "2024-06-13",
+     "desc": "In this episode, Dr. Hassan Radoine presents his thoughts on a ‘smart city’ concept. What surprises him is that people who endeavor to define what a smart city is often link it to fragmented solutions focusing solely on technological innovations."
+    },
+    {
+     "id": "W5CuWAqCoS0",
+     "title": "How technology and data drive smarter cities",
+     "guests": [
+      "Jérôme Chenal"
+     ],
+     "date": "2024-06-28",
+     "desc": "In this episode, Dr. Jérôme Chenal questions the role of technology in a smart city. He begins with the French definition of what a smart city is: any intelligent process inside the city that is considered part of its smartness. The notion of ‘smart’ that Dr. Jerome develops relies on data to make the right decisions."
+    }
+   ],
+   "kw": ""
+  },
+  {
+   "id": "archive",
+   "title": "From the UM6P archive",
+   "kind": "Collection",
+   "blurb": "Human and science films from the official UM6P channel, chosen and introduced by the Times team. Embedded, never re-uploaded.",
+   "eps": [
+    {
+     "id": "9HFPHZnHPyU",
+     "title": "Humans of UM6P 4: Manal Mhada, from research to the field",
+     "guests": [
+      "Manal Mhada"
+     ],
+     "date": "",
+     "desc": ""
+    },
+    {
+     "id": "M-YkUgkylfk",
+     "title": "Humans of UM6P 3",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    },
+    {
+     "id": "mpA1hejNuQg",
+     "title": "Impact Series 1: electromagnetic sensing, inside the body from the outside",
+     "guests": [],
+     "date": "",
+     "desc": ""
+    },
+    {
+     "id": "Nl7VnJa8wlI",
+     "title": "Impact Series 2: the weather doesn’t lie",
+     "guests": [
+      "Victor Ongoma"
+     ],
+     "date": "",
+     "desc": ""
+    }
+   ],
+   "kw": ""
+  },
+  {
+   "id": "specials",
+   "title": "Documentaries & Specials",
+   "kind": "Collection",
+   "blurb": "Documentaries, one-off conversations and event films.",
+   "eps": [
+    {
+     "id": "ijXEvs3SnEo",
+     "title": "Science and Civilization: digital simulation of climate change",
+     "guests": [
+      "Ali Benmakhlouf",
+      "Fatima Driouech"
+     ],
+     "date": "2025-02-28",
+     "desc": "In the latest episode of “ Science and Civilization ,” Mr. Ali Benmakhlouf welcomes Mrs. Fatima Driouch , a Professor of Climatology at UM6P. This fascinating discussion explores the role of digital simulation in understanding climate change and its future impacts."
+    },
+    {
+     "id": "Bihpu0ahZUk",
+     "title": "Redefining hospitality and tourism in Morocco",
+     "guests": [
+      "Imane Rmili"
+     ],
+     "date": "2025-01-08",
+     "desc": "In this first episode, Hamza Maadani explores with Imane Rmili how female leadership might be the transformative catalyst the hospitality and tourism industry is waiting for."
+    },
+    {
+     "id": "QAxV9xqo0YI",
+     "title": "The importance of soil for sustainable agriculture",
+     "guests": [
+      "Joann Karen Whalen"
+     ],
+     "date": "2024-12-02",
+     "desc": "Professor Joann Karen WHALEN is a teacher-researcher and recognized expert in soil ecology and sustainable soil management at UM6P Benguerir."
+    },
+    {
+     "id": "shvQaPy1bsI",
+     "title": "UM6P’s Vision 2050, on 2M TV",
+     "guests": [],
+     "date": "2024-10-06",
+     "desc": "In the latest episode of “المغرب هادا,” UM6P’s transformative role in Morocco’s educational and research landscape is featured, highlighting UM6P’s engagement towards innovation, sustainability, and developing future thought leaders."
+    },
+    {
+     "id": "ejQj7bNh1BA",
+     "title": "Shaping the future: UM6P’s vision for Morocco and Africa",
+     "guests": [],
+     "date": "2024-06-24",
+     "desc": "As a university oriented toward education, research, and innovation, we had to ask ourselves this question: where do we see ourselves 6 years from now? This question helps us to clearly define our objectives and to identify the resources we need to achieve them."
+    },
+    {
+     "id": "pTqprBhA4j8",
+     "title": "Crowd Wisdom Day: making Vision 2030 a reality",
+     "guests": [],
+     "date": "2024-06-24",
+     "desc": "To make our vision reality, we set up several workshops during the 2nd edition of Crowd Wisdom Day. Last year, in the 1st edition, we readjusted our objectives and took note of what has been achieved and what needs to be met."
+    },
+    {
+     "id": "pMq2KYOaob4",
+     "title": "Impact on society through development programmes",
+     "guests": [],
+     "date": "2024-07-19",
+     "desc": "This video sheds light on UM6P’s efforts to have positive impacts on different sectors. This stems from its mission going beyond educating future engineers, biochemists, economists, etc., to driving transformative initiatives that make lasting impacts on communities and regions."
+    }
+   ],
+   "kw": ""
+  }
+ ],
+ "articles": [
+  {
+   "id": 0,
+   "date": "2026-12-08",
+   "title": "Weighing Groundwater",
+   "cardTitle": "Weighing groundwater",
+   "excerpt": "Morocco’s water tables keep falling. UM6P’s Mouad Abbad combines satellite gravity data and wells to measure how much water is really lost.",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2026/12/Science-Pulse-25-slider_ENG-1024x604.jpg",
+   "link": "https://times-of-um6p.com/science-pulse-weighing-groundwater/",
+   "topic": "Science & Research",
+   "series": "Science Pulse",
+   "video": null
+  },
+  {
+   "id": 1,
+   "date": "2026-12-07",
+   "title": "UM6P’s Hafid Griguer Among the World’s Top 100 DeepTech Innovators",
+   "cardTitle": "Hafid Griguer named among the world’s top 100 DeepTech innovators",
+   "excerpt": "Dr. Hafid Griguer, Deputy Director of the Digital Innovation Center of Excellence (DICE) at University Mohammed VI Polytechnic and co-founder of the UM6P spin-off SensThings, has been named among the World’s Top 100 Deve",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2026/12/sqimg_1796745393319-1024x576.jpg",
+   "link": "https://times-of-um6p.com/um6p-hafid-griguer-top-100-deeptech-innovators/",
+   "topic": "Recognition",
+   "series": null,
+   "video": null
+  },
+  {
+   "id": 2,
+   "date": "2026-11-25",
+   "title": "When Solar Saves Water",
+   "cardTitle": "When solar saves water",
+   "excerpt": "UM6P Tests a Three-in-One Answer to Morocco’s Agriculture, Water and Energy Needs",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2026/11/sqimg_1795620581366-1024x576.jpg",
+   "link": "https://times-of-um6p.com/science-pulse-when-solar-saves-water/",
+   "topic": "Science & Research",
+   "series": "Science Pulse",
+   "video": null
+  },
+  {
+   "id": 3,
+   "date": "2026-10-07",
+   "title": "Planning the Unknown",
+   "cardTitle": "Planning the unknown",
+   "excerpt": "Mining plans rely on uncertain geology. UM6P’s Hamza Khalifi develops an adaptive model that learns as new geological data emerge.",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2026/10/blurred-frame-3-1-1024x576.jpg",
+   "link": "https://times-of-um6p.com/science-pulse-planning-the-unknown/",
+   "topic": "Science & Research",
+   "series": "Science Pulse",
+   "video": null
+  },
+  {
+   "id": 4,
+   "date": "2026-09-14",
+   "title": "UM6P cybersecurity MCSC 2026: Team 0xSLAK wins first place at Morocco’s national competition",
+   "cardTitle": "Team 0xSLAK wins Morocco’s national cybersecurity competition",
+   "excerpt": "Students from the College of Computing at UM6P claim top honors at the 13th Moroccan Cybersecurity Camp Competition, outperforming teams from institutions across the country UM6P cybersecurity MCSC 2026 — team 0xSLAK fro",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2026/09/sqimg_1789389452942-1024x576.jpg",
+   "link": "https://times-of-um6p.com/um6p-cybersecurity-mcsc-2026-team-0xslak-first-place/",
+   "topic": "Recognition",
+   "series": null,
+   "video": null
+  },
+  {
+   "id": 5,
+   "date": "2026-08-18",
+   "title": "UM6P Materials Science Ranking: Two researchers lead Morocco in Research.com 2026 Edition",
+   "cardTitle": "Two UM6P researchers lead Morocco’s materials science ranking",
+   "excerpt": "Prof. Youssef Habibi and Prof. Abou El Kacem Qaiss ranked first and third among Morocco’s top materials science scientists, placing University Mohammed VI Polytechnic at the forefront of national research visibility UM6P",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2026/06/sqimg_1782310164822-1024x1024.jpg",
+   "link": "https://times-of-um6p.com/um6p-materials-science-ranking-research-com-2026/",
+   "topic": "Recognition",
+   "series": null,
+   "video": null
+  },
+  {
+   "id": 6,
+   "date": "2026-08-10",
+   "title": "The Weather Doesn’t Lie",
+   "cardTitle": "The weather doesn’t lie",
+   "excerpt": "How Dr. Victor Ongoma is turning climate science into actionable knowledge for agriculture, water, and resilience in Africa Across Africa, droughts, floods, and other climate extremes are placing increasing pressure on a",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2026/08/sqimg_1786374669956-1024x1024.jpg",
+   "link": "https://times-of-um6p.com/um6p-impact-series-the-weather-doesnt-lie/",
+   "topic": "Science & Research",
+   "series": "Impact Series",
+   "video": "Nl7VnJa8wlI"
+  },
+  {
+   "id": 7,
+   "date": "2026-07-28",
+   "title": "The Moment the Story Changed",
+   "cardTitle": "The moment the story changed",
+   "excerpt": "What Happens After You Throw Away a Cigarette Butt? The Answer Took Ten Years Every year, trillions of cigarette butts are discarded across beaches, parks, roadsides, and waterways. Despite being the world’s most common ",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2026/07/science-pulseV2.psd-1024x1024.png",
+   "link": "https://times-of-um6p.com/science-pulse-the-moment-the-story-changed/",
+   "topic": "Science & Research",
+   "series": "Science Pulse",
+   "video": null
+  },
+  {
+   "id": 8,
+   "date": "2026-07-09",
+   "title": "Leading Global Policy on Land Degradation",
+   "cardTitle": "Leading global policy on land degradation",
+   "excerpt": "Prof. Rachid Serraj, Director of the Africa Initiative at University Mohammed VI Polytechnic, elected Chair of DesertNet International, the scientific body supporting the UNCC UM6P Serraj DesertNet International Chair ap",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2026/06/sqimg_1783613784763-1024x576.jpg",
+   "link": "https://times-of-um6p.com/um6p-serraj-desertnet-international-chair-2026/",
+   "topic": "Africa & the World",
+   "series": null,
+   "video": null
+  },
+  {
+   "id": 9,
+   "date": "2026-07-02",
+   "title": "Power from Waves",
+   "cardTitle": "Power from waves",
+   "excerpt": "UM6P Researchers Find New Promise for Wave Energy on Morocco’s Atlantic Coast Few renewable technologies have generated more enthusiasm, or more disappointment, than wave energy. Engineers love it. Governments periodical",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2026/07/sqimg_1782993732528-1024x576.jpg",
+   "link": "https://times-of-um6p.com/science-pulse-power-from-waves/",
+   "topic": "Science & Research",
+   "series": "Science Pulse",
+   "video": null
+  },
+  {
+   "id": 10,
+   "date": "2026-06-25",
+   "title": "UM6P Enters the Global Top 200 in the Times Higher Education Sustainability Impact Ratings 2026",
+   "cardTitle": "UM6P enters the global top 200 for sustainability impact",
+   "excerpt": "UM6P Ranks #1 in Morocco and Joint 1st in North Africa in the Times Higher Education Sustainability Impact Ratings 2026 A defining milestone reflecting research excellence, social commitment, and a fast-rising sustainabi",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2026/06/sqimg_1782986401371-1024x1024.jpg",
+   "link": "https://times-of-um6p.com/um6p-enters-the-global-top-200-in-the-times-higher-education-sustainability-impact-ratings-2026/",
+   "topic": "Recognition",
+   "series": null,
+   "video": null
+  },
+  {
+   "id": 11,
+   "date": "2026-06-24",
+   "title": "UM6P Faculty Appointed to Bank Al-Maghrib Board: Academic Expertise at the Heart of National Governance",
+   "cardTitle": "Two UM6P professors join the Bank Al-Maghrib board",
+   "excerpt": "Two professors from University Mohammed VI Polytechnic join Morocco’s central bank board, reinforcing the role of academic institutions in shaping national economic policy UM6P faculty Bank Al-Maghrib board appointments ",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2026/06/kkkkkkkkkkkkkkkkkkkkk-1024x579.png",
+   "link": "https://times-of-um6p.com/um6p-faculty-bank-al-maghrib-board-appointment-2026/",
+   "topic": "Recognition",
+   "series": null,
+   "video": null
+  },
+  {
+   "id": 12,
+   "date": "2026-06-04",
+   "title": "UM6P Project Advances Women’s Climate Resilience Efforts",
+   "cardTitle": "A UM6P project for women’s climate resilience",
+   "excerpt": "UM6P Climate Resilience Project Receives British Council Recognition Recognized by the British Council, a collaborative research initiative led by University Mohammed VI Polytechnic highlights the role of innovation, int",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2026/06/sqimg_1780579640407-1024x574.jpg",
+   "link": "https://times-of-um6p.com/um6p-climate-resilience-project/",
+   "topic": "Africa & the World",
+   "series": null,
+   "video": null
+  },
+  {
+   "id": 13,
+   "date": "2026-06-02",
+   "title": "UM6P and Aix-Marseille University Celebrate the Scientific Trajectories of Moroccan Women Researchers",
+   "cardTitle": "Celebrating the careers of Moroccan women researchers",
+   "excerpt": "The 16th Edition of Les Tables Rondes de l’Arbois et de la Méditerranée Convened Leading Scientists in Rabat to Examine the Careers and Contributions of Exceptional Moroccan Women in Science On the 20th and 21st of May, ",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2026/06/sqimg_1780395099334-768x768.jpg",
+   "link": "https://times-of-um6p.com/um6p-and-aix-marseille-university-celebrate-the-scientific-trajectories-of-moroccan-women-researchers/",
+   "topic": "Africa & the World",
+   "series": null,
+   "video": null
+  },
+  {
+   "id": 14,
+   "date": "2026-06-02",
+   "title": "UM6P Celebrates Cultural Diversity as a Driver of Dialogue and Development",
+   "cardTitle": "Cultural diversity as a driver of dialogue",
+   "excerpt": "On World Day for Cultural Diversity, a Community Rooted in Africa and Open to the World Comes Together to Celebrate the People and Perspectives That Shape Its Campus On the 21st of May, University Mohammed VI Polytechnic",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2026/06/sqimg_1780392959509-768x768.jpg",
+   "link": "https://times-of-um6p.com/um6p-celebrates-cultural-diversity-as-a-driver-of-dialogue-and-development/",
+   "topic": "Campus Life",
+   "series": null,
+   "video": null
+  },
+  {
+   "id": 15,
+   "date": "2026-05-25",
+   "title": "UM6P’s FGSES Becomes First African and MENA Member to join APSIA Network",
+   "cardTitle": "FGSES becomes the first African and MENA member of APSIA",
+   "excerpt": "FGSES Joins APSIA, Marking a Milestone for Africa and MENA At University Mohammed VI Polytechnic, academic excellence is measured not only by scholarship but by global recognition. FGSES Joins APSIA — the Faculty of Gove",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2026/05/sqimg_1779730263347-1024x574.jpg",
+   "link": "https://times-of-um6p.com/fgses-joins-apsia-first-african-mena-member/",
+   "topic": "Africa & the World",
+   "series": null,
+   "video": null
+  },
+  {
+   "id": 16,
+   "date": "2026-05-22",
+   "title": "UM6P Cultural Days 2026: Strengthening Cultural Dialogue and Community Engagement",
+   "cardTitle": "Cultural Days 2026",
+   "excerpt": "Bringing together students from diverse African and international backgrounds, University Mohammed VI Polytechnic promotes intercultural dialogue, shared experiences, and community engagement through the 3rd edition of U",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2026/05/square-image-12.50.46-1024x1024.jpg",
+   "link": "https://times-of-um6p.com/um6p-cultural-days-2026/",
+   "topic": "Campus Life",
+   "series": null,
+   "video": null
+  },
+  {
+   "id": 17,
+   "date": "2026-05-19",
+   "title": "UM6P Digital Sovereignty and African Value Chains at the Africa CEO Forum 2026",
+   "cardTitle": "Digital sovereignty and African value chains, in Kigali",
+   "excerpt": "University Mohammed VI Polytechnic Engages on Continental Development and Digital Sovereignty in Kigali The topic of UM6P digital sovereignty took center stage at the 13th edition of the Africa CEO Forum, held in Kigali,",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2026/05/square-image-1-1024x1024.jpg",
+   "link": "https://times-of-um6p.com/um6p-digital-sovereignty-africa-ceo-forum-2026/",
+   "topic": "Africa & the World",
+   "series": null,
+   "video": null
+  },
+  {
+   "id": 18,
+   "date": "2026-05-15",
+   "title": "1337 Coding School Ranks First Worldwide in CodinGame Winter Challenge 2026",
+   "cardTitle": "1337 ranks first in the CodinGame Winter Challenge",
+   "excerpt": "A Global Milestone for Morocco’s Peer-Learning Coding Model At University Mohammed VI Polytechnic, excellence in digital education is measured not only by innovation but by global recognition. 1337 Coding School, the pee",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2026/05/sqimg_1778860930442-1024x574.jpg",
+   "link": "https://times-of-um6p.com/1337-codingame-winter-challenge-2026/",
+   "topic": "Recognition",
+   "series": null,
+   "video": null
+  },
+  {
+   "id": 19,
+   "date": "2026-05-11",
+   "title": "UM6P Diplomatic Visit: 30 Ambassadors Explore Morocco’s Innovation Hub",
+   "cardTitle": "30 ambassadors explore UM6P’s innovation hub",
+   "excerpt": "A delegation of envoys accredited to Morocco discovers how University Mohammed VI Polytechnic is shaping African research, sustainability, and global cooperation. A UM6P diplomatic visit brought around 30 ambassadors and",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2026/05/sqimg_1778510889251-768x768.jpg",
+   "link": "https://times-of-um6p.com/um6p-diplomatic-visit-30-ambassadors-explore-moroccos-innovation-hub/",
+   "topic": "Innovation & Enterprise",
+   "series": null,
+   "video": null
+  },
+  {
+   "id": 20,
+   "date": "2026-05-04",
+   "title": "UM6P at SIAM 2026: Advancing Agricultural Resilience",
+   "cardTitle": "UM6P at SIAM 2026: agricultural resilience",
+   "excerpt": "University Mohammed VI Polytechnic showcased research-driven solutions at Morocco’s largest agricultural exhibition, from soil health to alternative proteins. UM6P Brings Agricultural Resilience to SIAM 2026 From April 2",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2026/05/sqimg_1777897297087-768x768.jpg",
+   "link": "https://times-of-um6p.com/um6p-at-siam-2026-advancing-agricultural-resilience/",
+   "topic": "Africa & the World",
+   "series": null,
+   "video": null
+  },
+  {
+   "id": 21,
+   "date": "2026-04-28",
+   "title": "UM6P National Robotics Competition 2025: Industrial Mobility",
+   "cardTitle": "National Robotics Competition: industrial mobility",
+   "excerpt": "UM6P Hosts the 8th Edition of Morocco’s Premier Student Robotics Event UM6P National Robotics Competition Brings Together Top Engineering Talent The National Robotics Competition returned to University Mohammed VI Polyte",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2026/04/sqimg_1777373627913-1024x1024.jpg",
+   "link": "https://times-of-um6p.com/national-robotics-competition-um6p-industrial-mobility/",
+   "topic": "Campus Life",
+   "series": null,
+   "video": null
+  },
+  {
+   "id": 22,
+   "date": "2026-04-27",
+   "title": "UM6P Marked International Earth Day with a Focus on Climate and Sustainability",
+   "cardTitle": "Earth Day at UM6P: climate and sustainability",
+   "excerpt": "University Mohammed VI Polytechnic reaffirms its science-driven commitment to sustainability and environmental resilience in Africa. UM6P and Climate Action on Earth Day On April 22, University Mohammed VI Polytechnic ma",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2026/04/sqimg_1777300586995-768x768.jpg",
+   "link": "https://times-of-um6p.com/um6p-climate-action-earth-day/",
+   "topic": "Campus Life",
+   "series": null,
+   "video": null
+  },
+  {
+   "id": 23,
+   "date": "2026-04-24",
+   "title": "The Speed of Detection",
+   "cardTitle": "The speed of detection",
+   "excerpt": "UM6P Develops Rapid Test to Detect Bacteria in Chicken in 40 Minutes In Morocco’s food markets, the chicken is often still alive when you buy it. By the five days for a laboratory to confirm if it is safe to eat, it has ",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2026/04/sqimg_1777040170091-1024x574.jpg",
+   "link": "https://times-of-um6p.com/science-pulse-the-speed-of-detection/",
+   "topic": "Science & Research",
+   "series": "Science Pulse",
+   "video": null
+  },
+  {
+   "id": 24,
+   "date": "2026-04-21",
+   "title": "White Coat Ceremony 2026: Reinforcing Commitment to Patient-Centered Care",
+   "cardTitle": "White Coat Ceremony 2026 puts patients first",
+   "excerpt": "Marking the entry of future healthcare professionals,UM6P highlights ethics, responsibility, and patient-centered care as core pillars of medical training. UM6P White Coat Ceremony 2026: A Symbolic Entry into Medical Pra",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2026/04/sqimg_1776769341603-768x768.jpg",
+   "link": "https://times-of-um6p.com/um6p-white-coat-ceremony-2026/",
+   "topic": "Campus Life",
+   "series": null,
+   "video": null
+  },
+  {
+   "id": 25,
+   "date": "2026-04-17",
+   "title": "UM6P Participated in GITEX Africa 2026 as a Scientific Partner",
+   "cardTitle": "UM6P at GITEX Africa 2026",
+   "excerpt": "From strategic partnerships to cutting-edge research, UM6P strengthens its role at GITEX Africa 2026. It acts as a catalyst for Africa’s digital transformation. UM6P GITEX Africa 2026: Positioning Science at the Heart of",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2026/04/sqimg_1776435404092-768x768.jpg",
+   "link": "https://times-of-um6p.com/um6p-gitex-africa-2026-digital-future/",
+   "topic": "Innovation & Enterprise",
+   "series": null,
+   "video": null
+  },
+  {
+   "id": 26,
+   "date": "2026-04-10",
+   "title": "Teaching AI to Doubt",
+   "cardTitle": "Teaching AI to doubt",
+   "excerpt": "How a joint UM6P–EPFL researcher is tackling one of medicine’s quietest risks Artificial intelligence has become increasingly adept at answering medical questions. At UM6P, a joint UM6P–EPFL PhD researcher is focused on ",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2026/04/sqimg_1775838914389-1024x574.jpg",
+   "link": "https://times-of-um6p.com/science-pulse-teaching-ai-to-doubt/",
+   "topic": "Science & Research",
+   "series": "Science Pulse",
+   "video": null
+  },
+  {
+   "id": 27,
+   "date": "2026-03-18",
+   "title": "Engineering the Future of Green Hydrogen",
+   "cardTitle": "Engineering the future of green hydrogen",
+   "excerpt": "How Advanced Materials Are Unlocking Scalable, Low-Carbon Energy Systems As the world accelerates toward a low-carbon future, green hydrogen is emerging as a key pillar of the global energy transition. Yet behind this pr",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2026/03/sqimg_1773836944763-1024x574.jpg",
+   "link": "https://times-of-um6p.com/impact-series-engineering-the-future-of-green-hydrogen/",
+   "topic": "Science & Research",
+   "series": "Impact Series",
+   "video": null
+  },
+  {
+   "id": 28,
+   "date": "2026-03-11",
+   "title": "UM6P PhD Student Awarded 2025 Google PhD Fellowship in Machine Learning",
+   "cardTitle": "A UM6P PhD student wins a 2025 Google PhD Fellowship",
+   "excerpt": "Advancing Scalable and Responsible AI Research At University Mohammed VI Polytechnic, research excellence is measured not only by discovery but by global recognition. Firdawse Guerbouzi, a PhD student at the UM6P College",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2026/03/sqimg_1773249827172-1024x574.jpg",
+   "link": "https://times-of-um6p.com/um6p-google-phd-fellowship-machine-learning-2025/",
+   "topic": "Recognition",
+   "series": null,
+   "video": null
+  },
+  {
+   "id": 29,
+   "date": "2026-03-06",
+   "title": "UM6P Launches a New Entrepreneurship & Career Experience with Venture 2 Impact",
+   "cardTitle": "A new entrepreneurship and career programme with Venture 2 Impact",
+   "excerpt": "A student-driven initiative connecting innovation, mentorship, and professional growth The UM6P Entrepreneur Academy and the UM6P Career Center, in collaboration with Venture 2 Impact (V2I), are launching a new initiativ",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2026/03/sqimg_1772821488472-1024x1024.jpg",
+   "link": "https://times-of-um6p.com/um6p-entrepreneurship-program-v2i/",
+   "topic": "Innovation & Enterprise",
+   "series": null,
+   "video": null
+  },
+  {
+   "id": 30,
+   "date": "2026-02-27",
+   "title": "Inclusion by design",
+   "cardTitle": "Inclusion by design",
+   "excerpt": "UM6P Research Develops Model to Integrate Cooperatives into Supply Chains Supply chains are designed to move goods efficiently, but they say remarkably little about the small producers and cooperatives that sustain them.",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2026/02/sqimg_1772209931801-1024x574.jpg",
+   "link": "https://times-of-um6p.com/science-pulse-inclusion-by-design/",
+   "topic": "Science & Research",
+   "series": "Science Pulse",
+   "video": null
+  },
+  {
+   "id": 31,
+   "date": "2026-02-19",
+   "title": "UM6P students selected as Global Finalists in the NASA International Space Apps Challenge",
+   "cardTitle": "UM6P students reach the NASA Space Apps global finals",
+   "excerpt": "From Morocco to the Global Stage of Space Innovation Innovation knows no borders — and neither do the ambitions of University Mohammed VI Polytechnic students. A team from EMINES – School of Industrial Management at UM6P",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2026/02/sqimg_1772207422617-1024x574.jpg",
+   "link": "https://times-of-um6p.com/um6p-students-global-finalists-nasa-space-apps-challenge/",
+   "topic": "Recognition",
+   "series": null,
+   "video": null
+  },
+  {
+   "id": 32,
+   "date": "2026-02-12",
+   "title": "Control Under Pressure",
+   "cardTitle": "Control under pressure",
+   "excerpt": "At UM6P, a researcher is rethinking how renewable power stays stable when the grid no longer cooperates For decades, power grids were designed under the simple assumption that the network would remain strong, predictable",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2026/02/sqimg_1770905534191-1-1024x575.jpg",
+   "link": "https://times-of-um6p.com/science-pulse-control-under-pressure/",
+   "topic": "Science & Research",
+   "series": "Science Pulse",
+   "video": null
+  },
+  {
+   "id": 33,
+   "date": "2026-01-15",
+   "title": "UM6P Open Innovation Hub and Attijariwafa Bank Launch “The Tech Challenge”",
+   "cardTitle": "Open Innovation Hub and Attijariwafa bank launch The Tech Challenge",
+   "excerpt": "An open innovation program connecting startups with real-world banking challenges in Morocco The University Mohammed VI Polytechnic, through its Open Innovation Hub, has launched The Tech Challenge, a high-impact open in",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2026/01/sqimg_1768475162771-1024x1024.jpg",
+   "link": "https://times-of-um6p.com/um6p-open-innovation-hub-attijariwafa-tech-challenge/",
+   "topic": "Innovation & Enterprise",
+   "series": null,
+   "video": null
+  },
+  {
+   "id": 34,
+   "date": "2026-01-12",
+   "title": "Plastic Climbs Mountains",
+   "cardTitle": "Plastic climbs mountains",
+   "excerpt": "UM6P Discovers the Long Reach of Plastic Pollution from the Heart of the High Atlas You can stand at 4,167 meters on Mount Toubkal and believe you have escaped everything human. UM6P’s new study, the first high-altitude ",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2026/01/sqimg_1768219570514-1024x575.jpg",
+   "link": "https://times-of-um6p.com/science-pulse-plastic-climbs-mountains/",
+   "topic": "Science & Research",
+   "series": "Science Pulse",
+   "video": null
+  },
+  {
+   "id": 35,
+   "date": "2025-12-22",
+   "title": "Rethinking Strategy Through Customer Centricity",
+   "cardTitle": "Rethinking strategy through customer centricity",
+   "excerpt": "How B2B Firms Can Transform Strategy Through Customer Insight, Organizational Alignment, and Leadership Commitment UM6P Impact Series #14 In an era marked by intensifying competition, rapid digital transformation, and in",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2025/12/sqimg_1766406184282-1024x575.jpg",
+   "link": "https://times-of-um6p.com/rethinking-strategy-through-customer-centricity-b2b/",
+   "topic": "Science & Research",
+   "series": "Impact Series",
+   "video": null
+  },
+  {
+   "id": 36,
+   "date": "2025-12-19",
+   "title": "UM6P’s Prof. Rachid Guerraoui Receives the Jean-Claude Laprie Award for Work in Dependable Computing",
+   "cardTitle": "Rachid Guerraoui receives the Jean-Claude Laprie Award",
+   "excerpt": "A Landmark Contribution to Reliable Distributed Systems At University Mohammed VI Polytechnic, scientific excellence is measured not only by breakthrough ideas but by the lasting influence those ideas have on global rese",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2025/12/sqimg_1766167913155-1024x575.jpg",
+   "link": "https://times-of-um6p.com/um6p-rachid-guerraoui-jean-claude-laprie-award/",
+   "topic": "Recognition",
+   "series": null,
+   "video": null
+  },
+  {
+   "id": 37,
+   "date": "2025-12-16",
+   "title": "LaAyoune Desert School 2025 Advances Doctoral Training in Biomass Biorefinery Technologies",
+   "cardTitle": "Laâyoune Desert School 2025 trains PhDs in biorefinery",
+   "excerpt": "UM6P strengthens research and innovation for the circular bio-based economy in arid regions From November 17 to 21, 2025, University Mohammed VI Polytechnic hosted the Laâyoune Desert School (LDS 2025) at its Laâyoune ca",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2025/12/bl_732956438-768x768.jpg",
+   "link": "https://times-of-um6p.com/laayoune-desert-school-2025-um6p/",
+   "topic": "Campus Life",
+   "series": null,
+   "video": null
+  },
+  {
+   "id": 38,
+   "date": "2025-12-10",
+   "title": "When Machines Challenge Teachers",
+   "cardTitle": "When machines challenge teachers",
+   "excerpt": "The Classroom Reimagined by a UM6P Researcher: Professors, Students… and AI What happens when the smartest presence in a classroom isn’t human? At UM6P, researcher Aziz Mimoudi is building a new framework for the answer.",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2025/12/bl_531230748-768x432.jpg",
+   "link": "https://times-of-um6p.com/science-pulse-when-machines-challenge-teachers/",
+   "topic": "Science & Research",
+   "series": "Science Pulse",
+   "video": null
+  },
+  {
+   "id": 39,
+   "date": "2025-12-10",
+   "title": "UM6P’s ABS and Fondation Phosboucraa Build a Scalable Entrepreneurial Model for Southern Morocco",
+   "cardTitle": "ABS and Fondation Phosboucraa build an entrepreneurship model for the South",
+   "excerpt": "A joint program empowering local talent, strengthening capabilities, and shaping a sustainable regional development model For over a year, UM6P’s Africa Business School (ABS) and the Fondation Phosboucraa have been co-de",
+   "img": "https://times-of-um6p.com/wp-content/uploads/2025/12/bl_615955675-768x768.jpg",
+   "link": "https://times-of-um6p.com/um6p-abs-fondation-phosboucraa-scalable-entrepreneurship-program/",
+   "topic": "Innovation & Enterprise",
+   "series": null,
+   "video": null
+  }
+ ],
+ "digest": [
+  {
+   "k": "Partnership",
+   "t": "UM6P and Université Laval sign two agreements and create the ThÉIGen laboratory"
+  },
+  {
+   "k": "Event",
+   "t": "Africa Business School holds a farewell for Minister Jalal Charaf"
+  },
+  {
+   "k": "Visit",
+   "t": "French Ambassador Philippe Lalliot visits UM6P"
+  },
+  {
+   "k": "Research",
+   "t": "International Nursing Research Symposium with UQTR"
+  },
+  {
+   "k": "Book",
+   "t": "FGSES presents a book on Atlantic Africa"
+  }
+ ]
+}

@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Times of UM6P, benchmark variants</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#D7492A;--orange-2:#ED6E47;--charcoal:#3B3B3C;--paper:#F8F6F3;--line:rgba(59,59,60,.12);--muted:rgba(59,59,60,.68)}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:'Poppins',system-ui,sans-serif;color:var(--charcoal);background:#fff;-webkit-font-smoothing:antialiased;font-size:15px;line-height:1.5}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.cover{width:100%;height:100%;object-fit:cover}
+.r169{aspect-ratio:16/9;overflow:hidden;position:relative;background:#222}
+.clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.clamp3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hscroll{display:grid;grid-auto-flow:column;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.hscroll>*{scroll-snap-align:start}
+
+/* ===== switcher ===== */
+.sw{position:sticky;top:0;z-index:200;background:#111;color:#fff;font-size:13px;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.sw .in{display:flex;align-items:center;gap:14px;padding:8px 16px;overflow-x:auto}
+.sw .t{font-weight:700;white-space:nowrap;color:var(--orange-2)}
+.sw a{white-space:nowrap;padding:6px 12px;border-radius:999px;color:rgba(255,255,255,.75);font-weight:500}
+.sw a.on{background:var(--orange);color:#fff}
+.sw .info{border-top:1px solid rgba(255,255,255,.1);padding:8px 16px;display:flex;gap:22px;flex-wrap:wrap;color:rgba(255,255,255,.8);font-size:12.5px}
+.sw .info b{color:#fff;font-weight:600}
+.sw .info .bad b{color:var(--orange-2)}
+
+/* ===== A. UCTV ===== */
+.va{background:#fff}
+.va .hd{background:linear-gradient(90deg,#2d2d2e,#3B3B3C 55%,#4a3a36);color:#fff}
+.va .hd .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.va .logo{font-weight:800;font-size:20px;background:#fff;color:var(--charcoal);padding:4px 10px;border-radius:6px}
+.va .logo i{color:var(--orange);font-weight:600}
+.va .tag{font-size:15px;opacity:.9}.va .tag small{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.va .hd nav{margin-left:auto;display:flex;gap:20px;font-size:13px;font-weight:600}
+.va .car{position:relative;height:420px;background:#000;overflow:hidden}
+.va .car img{opacity:.85}
+.va .car .cap{position:absolute;left:40px;bottom:40px;background:rgba(255,255,255,.96);max-width:460px;padding:22px 24px;border-radius:4px}
+.va .car .cap h2{margin:4px 0 8px;font-size:24px;line-height:1.2}
+.va .car .arr{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:4px;background:rgba(255,255,255,.6);display:grid;place-items:center;font-weight:700}
+.va .dots{position:absolute;bottom:16px;right:40px;display:flex;gap:6px}.va .dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.5)}.va .dots i:first-child{background:#fff}
+.va .nl{background:linear-gradient(180deg,#fff,#fdf1e8);text-align:center;padding:22px 16px;border-bottom:1px solid var(--line)}
+.va .nl p{margin:0 0 10px}.va .btn{background:var(--orange);color:#fff;border:0;border-radius:4px;padding:9px 18px;font-weight:600;font-size:13px;display:inline-block}
+.va .sec{padding:26px 0;border-bottom:1px solid var(--line)}
+.va .sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.va .sh h2{margin:0;font-size:24px}
+.va .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.va .g4 a{padding:0 8px;border-right:1px solid var(--line)}.va .g4 a:last-child{border:0}
+.va .g4 h3{font-size:14px;margin:8px 0 0;line-height:1.35;font-weight:600}
+.va .spot{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:36px 0;border-bottom:1px solid var(--line)}
+.va .spot h2{margin:0 0 10px;font-size:26px}
+.va .spot .r169{border-radius:2px}
+.va .ch .r169{border-radius:2px}.va .ch b{display:block;margin-top:8px;font-size:14px}
+.va .ft{background:#f2f2f2;padding:28px 0;margin-top:20px}
+.va .ft .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.va .ft h4{margin:0 0 6px}
+
+/* ===== B. france.tv ===== */
+.vb{position:relative;background:#0e0e12;color:#fff;min-height:100vh;padding-bottom:40px}
+.vb .hd{display:flex;align-items:center;gap:14px;padding:16px 28px;position:absolute;top:0;left:0;right:0;z-index:5}
+.vb .hd .logo{font-weight:800;font-size:20px}.vb .hd .logo i{color:var(--orange-2);font-style:normal}
+.vb .pill{border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 16px;font-size:13px;font-weight:600;background:rgba(0,0,0,.25)}
+.vb .circ{width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);display:grid;place-items:center;background:rgba(0,0,0,.25)}
+.vb .hero{position:relative;height:600px;overflow:hidden}
+.vb .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,14,18,.92),rgba(14,14,18,.2) 60%),linear-gradient(0deg,#0e0e12,transparent 35%)}
+.vb .hero .in{position:absolute;left:72px;bottom:80px;z-index:2;max-width:520px}
+.vb .tags{display:flex;gap:8px;align-items:center;font-size:12px}
+.vb .tags span{border-radius:4px;padding:3px 9px;background:rgba(255,255,255,.12)}.vb .tags span.o{background:var(--orange)}
+.vb .hero h1{font-size:56px;margin:14px 0 8px;line-height:1;font-weight:800}
+.vb .wbtn{display:inline-block;background:#fff;color:#111;border-radius:999px;padding:11px 26px;font-weight:700;font-size:14px;margin-top:16px}
+.vb h2{font-size:28px;margin:44px 0 18px;font-weight:700}
+.vb .sel{grid-auto-columns:calc((100% - 32px)/3)}
+.vb .sel a{border-radius:22px;overflow:hidden;background:#1b1b22}
+.vb .sel .im{aspect-ratio:4/4.3;overflow:hidden;border-radius:22px 22px 0 0}
+.vb .sel .tx{padding:16px 18px 20px}.vb .sel b{font-size:16px}.vb .sel p{margin:4px 0 0;color:rgba(255,255,255,.65);font-size:13px}
+.vb .cats{grid-auto-columns:200px}
+.vb .cats a{height:110px;border-radius:18px;display:flex;align-items:flex-end;padding:14px 16px;font-weight:700;font-size:17px;position:relative;overflow:hidden}
+.vb .cats a img{position:absolute;inset:0;opacity:.35}.vb .cats a span{position:relative}
+.vb .coll{display:grid;grid-template-columns:1.1fr 1fr;border-radius:26px;overflow:hidden;background:#1b1b22}
+.vb .coll .tx{padding:36px}.vb .coll .k{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--orange-2)}
+.vb .coll h3{font-size:34px;margin:10px 0;line-height:1.1}
+.vb .coll .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.vb .coll .mini .r169{border-radius:12px}
+.vb .row16{grid-auto-columns:calc((100% - 48px)/4)}
+.vb .row16 .r169{border-radius:16px}.vb .row16 b{display:block;font-size:14px;margin-top:10px;line-height:1.3}.vb .row16 small{color:rgba(255,255,255,.6)}
+
+/* ===== C. Daily Orange ===== */
+.vc{background:#fff}
+.vc .serif,.vc h1,.vc h2,.vc h3{font-family:'Source Serif 4',Georgia,serif}
+.vc .mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:26px 0 18px}
+.vc .mast .d{font-size:12px}.vc .mast .r{text-align:right;font-size:12px}
+.vc .mast .logo{font-family:'Source Serif 4',serif;font-size:52px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.vc .mast .logo i{color:var(--orange)}
+.vc .nav{border-top:3px solid var(--charcoal);border-bottom:1px solid var(--line);display:flex;gap:22px;align-items:center;padding:10px 0;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;overflow-x:auto;white-space:nowrap}
+.vc .nav .sec{border:1.5px solid var(--charcoal);padding:4px 10px;border-radius:3px}
+.vc .ad{margin:18px auto;max-width:760px;border:1.5px solid var(--orange);display:flex;align-items:center;gap:18px;padding:12px 18px;border-radius:4px}
+.vc .ad b{font-family:'Source Serif 4',serif;font-size:20px}
+.vc .top{display:grid;grid-template-columns:230px 1fr 230px;gap:0;border-top:1px solid var(--line);margin-top:10px}
+.vc .top>div{padding:18px 20px}
+.vc .top .l{border-right:1px solid var(--charcoal)}.vc .top .rr{border-left:1px solid var(--charcoal)}
+.vc .lab{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--orange)}
+.vc .ago{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-top:6px}
+.vc .l .it{padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.vc .l h3{font-size:17px;line-height:1.25;margin:4px 0 0}
+.vc .lead h1{font-size:40px;line-height:1.1;margin:14px 0 8px}
+.vc .lead p{font-family:'Source Serif 4',serif;font-size:17px;color:#555;margin:0}
+.vc .rr .box{text-align:center;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.vc .rr h4{font-family:'Source Serif 4',serif;font-size:19px;margin:0 0 8px}
+.vc .ob{background:var(--orange);color:#fff;border:0;border-radius:4px;padding:9px 18px;font-weight:600;font-size:13px;display:inline-block}
+.vc .mag{background:var(--charcoal);color:#fff;aspect-ratio:3/4;max-width:150px;margin:8px auto;padding:14px;text-align:left;display:flex;flex-direction:column;justify-content:space-between}
+.vc .mag b{font-family:'Source Serif 4',serif;font-size:22px;line-height:1}
+.vc .block{border-top:2px solid var(--charcoal);margin-top:30px;padding-top:12px}
+.vc .block h2{font-size:34px;margin:0 0 16px;color:var(--orange);font-weight:700}
+.vc .two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.vc .two .lst a{display:grid;grid-template-columns:130px 1fr;gap:14px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.vc .two .lst h3{font-size:18px;line-height:1.25;margin:2px 0}
+.vc .two .big h3{font-size:26px;line-height:1.2;margin:12px 0 6px}
+.vc .media{background:#1f1f20;color:#fff;margin-top:34px;padding:24px 0 30px}
+.vc .media h2{color:#fff;font-size:30px;margin:0 0 16px}
+.vc .media .g{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.vc .media h3{font-size:16px;line-height:1.3;margin:8px 0 0}
+
+/* ===== D. OTN ===== */
+.vd{background:#1a1d2e;color:#fff;min-height:100vh}
+.vd .cond{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.vd .bar{background:#11131f;font-size:13px;padding:7px 0}.vd .bar .wrap{display:flex;gap:14px;align-items:center}
+.vd .bar .new{background:var(--orange);font-weight:700;font-size:11px;padding:2px 7px;border-radius:3px}
+.vd .bar .r{margin-left:auto;text-decoration:underline}
+.vd .hd .wrap{display:flex;align-items:center;gap:26px;height:70px}
+.vd .lock{display:flex;align-items:center;gap:12px;font-size:12px;line-height:1.15}
+.vd .lock .u{font-weight:800;color:var(--orange-2);font-size:20px}.vd .lock .sep{width:1px;height:30px;background:rgba(255,255,255,.3)}
+.vd .lock .t{font-weight:700;font-size:17px}
+.vd .hd nav{display:flex;gap:22px;font-weight:600}
+.vd .pitch{margin-left:auto;background:var(--orange);font-weight:700;padding:10px 18px;border-radius:3px}
+.vd .hero{display:grid;grid-template-columns:420px 1fr;gap:0;margin-top:20px}
+.vd .hero .pan{background:#12152a;border-left:6px solid var(--orange);padding:34px 32px}
+.vd .hero .k{color:var(--orange-2);font-weight:700;font-size:13px}
+.vd .hero h1{font-size:58px;line-height:.98;margin:8px 0 14px}
+.vd .ob{display:inline-flex;gap:8px;align-items:center;background:var(--orange);padding:11px 18px;font-weight:700;margin:6px 8px 0 0}
+.vd .wb{display:inline-block;border:2px solid #fff;padding:9px 16px;font-weight:700;margin-top:6px}
+.vd .hero .vid{position:relative;background:#0b0d18;display:grid;place-items:center;overflow:hidden}
+.vd .hero .vid img{position:absolute;inset:0;opacity:.6}
+.vd .playc{position:relative;width:78px;height:78px;border-radius:50%;border:3px solid #fff;display:grid;place-items:center;background:rgba(215,73,42,.85)}
+.vd .hero .vid span{position:absolute;bottom:22%;background:#0b0d18;padding:4px 10px;font-size:13px;font-weight:600}
+.vd h2.cond{font-size:34px;margin:52px 0 6px}
+.vd .ul{width:64px;height:5px;background:var(--orange);margin-bottom:20px}
+.vd .ways{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.vd .ways a{background:#12152a;padding:20px;border-radius:4px}
+.vd .ways a.wide{grid-column:1/-1;display:flex;align-items:center;gap:18px;border-left:6px solid var(--orange)}
+.vd .ways b{font-size:17px;text-decoration:underline}.vd .ways p{margin:4px 0 0;color:rgba(255,255,255,.7);font-size:13px}
+.vd .ways .prop{font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--orange-2);text-transform:uppercase;display:block;margin-top:8px}
+.vd .new{grid-auto-columns:calc((100% - 48px)/4)}
+.vd .new .r169{border-radius:4px}
+.vd .new .lb{border-left:4px solid var(--orange);padding:6px 0 0 10px;margin-top:10px}
+.vd .new .lb b{font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:16px;line-height:1.15;display:block}
+.vd .new .lb small{font-family:'Oswald',sans-serif;color:var(--orange-2);font-size:13px;text-transform:uppercase}
+.vd .shows{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.vd .shows a{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#000}
+.vd .shows a img{opacity:.55}
+.vd .shows a b{position:absolute;inset:0;display:grid;place-items:center;font-family:'Oswald',sans-serif;font-size:34px;text-transform:uppercase;text-align:center;padding:12px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.vd .catl{font-family:'Oswald',sans-serif;text-transform:uppercase;color:var(--orange-2);font-size:18px;margin:26px 0 10px}
+
+/* ===== E. Big Think ===== */
+.ve{background:#fff}
+.ve .serif{font-family:'Source Serif 4',Georgia,serif}
+.ve .hd{background:#000;color:#fff}.ve .hd .wrap{display:flex;align-items:center;gap:16px;height:52px}
+.ve .mono{border:2px solid #fff;font-weight:800;font-size:13px;padding:1px 5px;letter-spacing:.05em}
+.ve .mono i{font-style:normal;color:var(--orange-2)}
+.ve .hd .r{margin-left:auto;display:flex;gap:16px;align-items:center;font-size:13px}
+.ve .mem{background:var(--orange);color:#fff;padding:4px 10px;border-radius:3px;font-weight:600;font-size:12px}
+.ve .topics{border-bottom:1px solid var(--line);font-size:13px;font-weight:500}.ve .topics .wrap{display:flex;gap:26px;padding:12px 24px;overflow-x:auto;white-space:nowrap}
+.ve .hero{display:grid;grid-template-columns:1fr 1.15fr;gap:34px;padding:34px 0;border-bottom:1px solid var(--line)}
+.ve .hero h1{font-family:'Source Serif 4',serif;font-weight:400;font-size:44px;line-height:1.12;margin:0 0 14px;letter-spacing:-.01em}
+.ve .hero .dek{font-size:14px;color:var(--muted);margin:0 0 6px}
+.ve .with{font-size:11px;letter-spacing:.14em;text-transform:uppercase}.ve .with b{font-weight:700}
+.ve .q{display:flex;gap:14px;margin-top:26px}
+.ve .q .m{font-family:'Source Serif 4',serif;font-size:60px;line-height:.7;color:var(--charcoal)}
+.ve .q p{font-family:'Source Serif 4',serif;font-style:italic;font-size:21px;line-height:1.35;margin:0}
+.ve .hero .r169{border-radius:2px}
+.ve .pl{position:absolute;left:18px;bottom:18px;color:#fff;font-size:26px}
+.ve .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-bottom:1px solid var(--line)}
+.ve .g3 a{padding:22px 18px;border-right:1px solid var(--line)}.ve .g3 a:last-child{border:0}
+.ve .lab{font-family:'Source Serif 4',serif;font-style:italic;font-size:13px;margin-top:10px;display:block}
+.ve .g3 h3{font-family:'Source Serif 4',serif;font-weight:600;font-size:21px;line-height:1.2;margin:6px 0}
+.ve .vm{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.7);color:#fff;font-size:11px;padding:2px 7px}
+.ve .series{display:grid;grid-template-columns:300px 1fr;gap:32px;padding:34px 0}
+.ve .series h2{font-family:'Source Serif 4',serif;font-weight:400;font-size:34px;line-height:1.1;margin:6px 0 10px}
+.ve .series ol{list-style:none;margin:0;padding:0;counter-reset:n}
+.ve .series li{display:grid;grid-template-columns:40px 160px 1fr;gap:16px;align-items:center;padding:12px 0;border-top:1px solid var(--line);counter-increment:n}
+.ve .series li::before{content:counter(n,decimal-leading-zero);font-family:'Source Serif 4',serif;font-size:22px;color:var(--orange)}
+.ve .series li h4{font-family:'Source Serif 4',serif;font-weight:600;font-size:17px;margin:0}
+
+/* ===== F. arte ===== */
+.vf{background:#141414;color:#fff;min-height:100vh;padding-bottom:40px}
+.vf .hd{display:flex;align-items:center;gap:22px;padding:0 28px;height:58px;background:#000;position:sticky;top:0;z-index:5}
+.vf .logo{font-weight:800;font-size:22px;color:var(--orange-2);letter-spacing:-.02em}
+.vf .hd nav{display:flex;gap:22px;font-weight:600;font-size:14px}
+.vf .hd .r{margin-left:auto;display:flex;gap:10px;align-items:center}
+.vf .lang{display:flex;border:1px solid rgba(255,255,255,.3);border-radius:4px;overflow:hidden;font-size:12px;font-weight:700}
+.vf .lang span{padding:5px 10px}.vf .lang span.on{background:#fff;color:#000}
+.vf .hero{position:relative;height:560px;overflow:hidden}
+.vf .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,20,20,.95),rgba(20,20,20,.15) 65%),linear-gradient(0deg,#141414,transparent 30%)}
+.vf .hero .in{position:absolute;left:28px;bottom:64px;z-index:2;max-width:520px}
+.vf .box{display:inline-block;border:1.5px solid var(--orange-2);color:var(--orange-2);padding:3px 10px;font-size:12px;font-weight:600}
+.vf .hero h1{font-size:64px;line-height:1;margin:14px 0 6px;font-weight:800;letter-spacing:-.02em}
+.vf .hero .sub{font-weight:700;font-size:17px;margin:0 0 8px}
+.vf .hero p{color:rgba(255,255,255,.75);margin:0}
+.vf .sec{padding:0 28px}
+.vf h2{font-size:22px;margin:38px 0 14px}
+.vf .genre{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.vf .genre a{position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;display:flex;align-items:flex-end;padding:12px;font-weight:700}
+.vf .genre a img{position:absolute;inset:0;opacity:.45}.vf .genre a span{position:relative}
+.vf .news{grid-auto-columns:calc((100% - 48px)/4)}
+.vf .news a{background:#222;border-radius:6px;overflow:hidden}
+.vf .news .r169{background:#333}.vf .news .tx{padding:12px 14px}.vf .news small{color:var(--orange-2);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.vf .news b{display:block;font-size:14px;line-height:1.3;margin-top:4px}
+.vf .portraits{grid-auto-columns:180px}
+.vf .portraits .im{aspect-ratio:3/4;border-radius:6px;overflow:hidden;background:#333}
+.vf .portraits b{display:block;margin-top:8px;font-size:14px}.vf .portraits small{color:rgba(255,255,255,.6)}
+.vf .az{columns:3;column-gap:28px}
+.vf .az a{display:block;break-inside:avoid;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.vf .az b{display:block}.vf .az small{color:rgba(255,255,255,.6)}
+
+@media(max-width:900px){
+ .va .g4,.vc .media .g{grid-template-columns:1fr 1fr}.va .g4 a{border:0;margin-bottom:14px}
+ .va .spot,.vc .two,.ve .hero,.ve .series,.vb .coll,.vd .hero{grid-template-columns:1fr}
+ .vc .top{grid-template-columns:1fr}.vc .top .l,.vc .top .rr{border:0}
+ .vc .top .lead{order:-1}
+ .ve .g3{grid-template-columns:1fr}.ve .g3 a{border-right:0;border-bottom:1px solid var(--line)}
+ .vf .genre{grid-template-columns:repeat(3,1fr)}.vf .az{columns:2}
+ .vb .sel{grid-auto-columns:70%}.vb .row16,.vd .new,.vf .news{grid-auto-columns:70%}
+ .vd .shows{grid-template-columns:1fr 1fr}
+ .va .ft .wrap{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ .wrap{padding:0 16px}
+ .va .hd nav,.va .tag,.vd .hd nav,.vf .hd nav,.ve .hd .r span{display:none}
+ .va .car{height:340px}.va .car .cap{left:16px;right:16px;bottom:16px}
+ .vb .hero .in{left:20px;right:20px;bottom:40px}.vb .hero h1{font-size:38px}.vb .hd{padding:14px 16px}
+ .vc .mast{grid-template-columns:1fr}.vc .mast .d,.vc .mast .r{display:none}.vc .mast .logo{font-size:36px;text-align:center}
+ .vc .lead h1{font-size:28px}.vc .ad{flex-direction:column;text-align:center}
+ .vd .hero h1{font-size:42px}.vd .ways{grid-template-columns:1fr}.vd .hero .vid{min-height:220px}.vd .shows{grid-template-columns:1fr}
+ .vd .bar .r{display:none}
+ .ve .hero h1{font-size:30px}.ve .series li{grid-template-columns:30px 1fr}.ve .series li .r169{display:none}
+ .vf .hd{padding:0 16px}.vf .sec{padding:0 16px}.vf .hero .in{left:16px;right:16px}.vf .hero h1{font-size:42px}.vf .genre{grid-template-columns:1fr 1fr}.vf .az{columns:1}
+ .vb .sel{grid-auto-columns:82%}.vb .pill{display:none}.vb .hd .logo{font-size:18px}
+}
+/* ===== mode switch ===== */
+.sw .mode{display:flex;background:#2a2a2a;border-radius:999px;padding:3px;margin-right:10px}
+.sw .mode a{padding:5px 12px}
+.sw .mode a.on{background:#fff;color:#111}
+
+/* ===== B-read. france.tv, light ===== */
+.vbr{background:var(--paper);min-height:100vh;padding-bottom:50px}
+.vbr .hd{background:#0e0e12;color:#fff;display:flex;align-items:center;gap:14px;padding:14px 28px}
+.vbr .hd .logo{font-weight:800;font-size:20px}.vbr .hd .logo i{color:var(--orange-2);font-style:normal}
+.vbr .sg{display:flex;background:rgba(255,255,255,.1);border-radius:999px;padding:3px;margin-left:18px}
+.vbr .sg span{padding:6px 16px;border-radius:999px;font-size:13px;font-weight:600}.vbr .sg span.on{background:#fff;color:#111}
+.vbr .hero{display:grid;grid-template-columns:1.25fr 1fr;border-radius:26px;overflow:hidden;background:var(--charcoal);color:#fff;margin-top:28px}
+.vbr .hero .tx{padding:36px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.vbr .hero h1{font-size:34px;line-height:1.12;margin:14px 0 10px}
+.vbr .hero p{margin:0 0 14px;color:rgba(255,255,255,.78)}
+.vbr .tg{display:inline-block;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600;background:var(--orange);color:#fff}
+.vbr .tg.l{background:#ece7e1;color:var(--charcoal)}
+.vbr .chips{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 0}
+.vbr .chips span{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:600;font-size:13px}
+.vbr .chips span.on{background:var(--charcoal);color:#fff;border-color:var(--charcoal)}
+.vbr h2{font-size:26px;margin:40px 0 16px}
+.vbr .cards{grid-auto-columns:calc((100% - 48px)/4)}
+.vbr .cards a{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.vbr .cards .tx{padding:14px 16px 18px}.vbr .cards b{display:block;font-size:15px;line-height:1.3;margin:8px 0 6px}.vbr .cards small{color:var(--muted)}
+.vbr .coll{display:grid;grid-template-columns:1fr 1.3fr;border-radius:26px;overflow:hidden;background:#1b1b22;color:#fff}
+.vbr .coll .tx{padding:34px}.vbr .coll .k{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--orange-2)}
+.vbr .coll h3{font-size:32px;margin:10px 0}.vbr .coll p{color:rgba(255,255,255,.7)}
+.vbr .coll ol{margin:0;padding:24px 28px;list-style:none;display:grid;gap:10px}
+.vbr .coll li{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center}.vbr .coll li .r169{border-radius:10px}.vbr .coll li b{font-size:14px;line-height:1.3}
+
+/* ===== C-read. Daily Orange section front ===== */
+.vc .sf{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:22px 0 12px}
+.vc .sf h1{font-size:48px;color:var(--orange);margin:0}
+.vc .sf span{font-size:13px;font-weight:600;color:var(--muted)}.vc .sf span.on{color:var(--charcoal);text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:5px}
+.vc .sfg{display:grid;grid-template-columns:2fr 1fr;gap:30px;margin-top:22px}
+.vc .sfg .big h2{font-size:34px;line-height:1.12;margin:12px 0 8px}
+.vc .by{font-size:12px;color:var(--muted);margin-top:8px}.vc .by b{color:var(--charcoal)}
+.vc .rl a{display:block;padding:0 0 14px;margin-bottom:14px;border-bottom:1px solid var(--line)}.vc .rl h3{font-size:18px;line-height:1.25;margin:4px 0}
+.vc .num{counter-reset:n;list-style:none;margin:0;padding:0}
+.vc .num li{counter-increment:n;display:grid;grid-template-columns:44px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.vc .num li::before{content:counter(n);font-family:'Source Serif 4',serif;font-size:30px;font-weight:700;color:var(--orange);line-height:1}
+.vc .num h3{font-size:17px;margin:0;line-height:1.25}
+.vc .rail{display:grid;grid-template-columns:2fr 1fr;gap:30px}
+.vc .tie{background:#1f1f20;color:#fff;border-radius:4px;overflow:hidden;margin-bottom:18px}.vc .tie .tx{padding:14px 16px}.vc .tie h4{color:#fff;margin:4px 0 0;font-size:17px;line-height:1.25}
+
+/* ===== D-read. OTN ===== */
+.vd .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.vd .rd .pan h1{font-size:40px;line-height:1.02}
+.vd .rd{grid-template-columns:1fr 1.2fr}
+
+/* ===== E-read. Big Think ===== */
+.ve .by{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:12px}
+.ve .two{display:grid;grid-template-columns:2fr 1fr;gap:34px;padding:30px 0;border-bottom:1px solid var(--line)}
+.ve .two .g3{border:0}.ve .two .g3 a{padding:0 16px 0 0;border:0}
+.ve .side a{display:block;padding:12px 0;border-top:1px solid var(--line)}
+.ve .side h4{font-family:'Source Serif 4',serif;font-weight:600;font-size:17px;margin:2px 0 0;line-height:1.25}
+.ve .side .vtag{font-size:11px;color:var(--orange);font-weight:600}
+
+/* ===== F-read. arte ===== */
+.vf .mag{display:grid;grid-template-columns:180px 1fr;gap:24px;align-items:center;background:#222;border-radius:8px;padding:24px}
+.vf .magc{aspect-ratio:3/4;background:var(--orange);padding:16px;display:flex;flex-direction:column;justify-content:space-between;border-radius:4px}
+.vf .magc b{font-size:24px;line-height:1}
+.vf .lede{color:rgba(255,255,255,.6);font-size:13px;margin-top:10px}
+
+@media(max-width:900px){
+ .vbr .hero,.vbr .coll,.vc .sfg,.vc .rail,.ve .two,.vd .rd{grid-template-columns:1fr}
+ .vbr .cards{grid-auto-columns:75%}.vd .g4{grid-template-columns:1fr 1fr}
+ .ve .two .g3 a{padding:0 0 18px}
+}
+@media(max-width:600px){
+ .vbr .hd{padding:12px 16px}.vbr .sg{margin-left:auto}.vbr .hero h1{font-size:26px}.vbr .hero .tx{padding:22px}
+ .vbr .coll .tx{padding:22px}.vbr .coll h3{font-size:26px}
+ .vc .sf h1{font-size:34px}.vc .sfg .big h2{font-size:26px}
+ .vd .g4{grid-template-columns:1fr}.vd .rd .pan h1{font-size:32px}
+ .vf .mag{grid-template-columns:1fr}.vf .magc{max-width:160px}
+}
+</style>
+</head>
+<body>
+<div class="sw"><div class="in"><span class="t">Times of UM6P &middot; benchmark variants</span><span id="tabs" style="display:flex;gap:4px"></span></div><div class="info" id="info"></div></div>
+<main id="app"></main>
+<script>
+const DATA = {"articles": [{"id": 0, "d": "2026-12-08", "t": "Science Pulse | Weighing Groundwater", "ex": "Morocco’s water tables keep falling. UM6P’s Mouad Abbad combines satellite gravity data and wells to measure how much water is really lost.", "img": "https://times-of-um6p.com/wp-content/uploads/2026/12/Science-Pulse-25-slider_ENG-1024x604.jpg", "link": "https://times-of-um6p.com/science-pulse-weighing-groundwater/", "topic": "Science & Research", "series": "Science Pulse"}, {"id": 1, "d": "2026-12-07", "t": "UM6P’s Hafid Griguer Among the World’s Top 100 DeepTech Innovators", "ex": "Dr. Hafid Griguer, Deputy Director of the Digital Innovation Center of Excellence (DICE) at University Mohammed VI Polytechnic and co-founder of the UM6P spin-off SensThings, has been named among the World’s Top 100 Deve", "img": "https://times-of-um6p.com/wp-content/uploads/2026/12/sqimg_1796745393319-1024x576.jpg", "link": "https://times-of-um6p.com/um6p-hafid-griguer-top-100-deeptech-innovators/", "topic": "Recognition", "series": null}, {"id": 2, "d": "2026-11-25", "t": "Science Pulse | When Solar Saves Water", "ex": "UM6P Tests a Three-in-One Answer to Morocco’s Agriculture, Water and Energy Needs", "img": "https://times-of-um6p.com/wp-content/uploads/2026/11/sqimg_1795620581366-1024x576.jpg", "link": "https://times-of-um6p.com/science-pulse-when-solar-saves-water/", "topic": "Science & Research", "series": "Science Pulse"}, {"id": 3, "d": "2026-10-07", "t": "Science Pulse | Planning the Unknown", "ex": "Mining plans rely on uncertain geology. UM6P’s Hamza Khalifi develops an adaptive model that learns as new geological data emerge.", "img": "https://times-of-um6p.com/wp-content/uploads/2026/10/blurred-frame-3-1-1024x576.jpg", "link": "https://times-of-um6p.com/science-pulse-planning-the-unknown/", "topic": "Science & Research", "series": "Science Pulse"}, {"id": 4, "d": "2026-09-14", "t": "UM6P cybersecurity MCSC 2026: Team 0xSLAK wins first place at Morocco’s national competition", "ex": "Students from the College of Computing at UM6P claim top honors at the 13th Moroccan Cybersecurity Camp Competition, outperforming teams from institutions across the country UM6P cybersecurity MCSC 2026 — team 0xSLAK fro", "img": "https://times-of-um6p.com/wp-content/uploads/2026/09/sqimg_1789389452942-1024x576.jpg", "link": "https://times-of-um6p.com/um6p-cybersecurity-mcsc-2026-team-0xslak-first-place/", "topic": "Recognition", "series": null}, {"id": 5, "d": "2026-08-18", "t": "UM6P Materials Science Ranking: Two researchers lead Morocco in Research.com 2026 Edition", "ex": "Prof. Youssef Habibi and Prof. Abou El Kacem Qaiss ranked first and third among Morocco’s top materials science scientists, placing University Mohammed VI Polytechnic at the forefront of national research visibility UM6P", "img": "https://times-of-um6p.com/wp-content/uploads/2026/06/sqimg_1782310164822-1024x1024.jpg", "link": "https://times-of-um6p.com/um6p-materials-science-ranking-research-com-2026/", "topic": "Recognition", "series": null}, {"id": 6, "d": "2026-08-10", "t": "UM6P Impact Series | The Weather Doesn’t Lie", "ex": "How Dr. Victor Ongoma is turning climate science into actionable knowledge for agriculture, water, and resilience in Africa Across Africa, droughts, floods, and other climate extremes are placing increasing pressure on a", "img": "https://times-of-um6p.com/wp-content/uploads/2026/08/sqimg_1786374669956-1024x1024.jpg", "link": "https://times-of-um6p.com/um6p-impact-series-the-weather-doesnt-lie/", "topic": "Science & Research", "series": null}, {"id": 7, "d": "2026-07-28", "t": "SCIENCE PULSE |The Moment the Story Changed", "ex": "What Happens After You Throw Away a Cigarette Butt? The Answer Took Ten Years Every year, trillions of cigarette butts are discarded across beaches, parks, roadsides, and waterways. Despite being the world’s most common ", "img": "https://times-of-um6p.com/wp-content/uploads/2026/07/science-pulseV2.psd-1024x1024.png", "link": "https://times-of-um6p.com/science-pulse-the-moment-the-story-changed/", "topic": "Science & Research", "series": "Science Pulse"}, {"id": 8, "d": "2026-07-09", "t": "Leading Global Policy on Land Degradation", "ex": "Prof. Rachid Serraj, Director of the Africa Initiative at University Mohammed VI Polytechnic, elected Chair of DesertNet International, the scientific body supporting the UNCC UM6P Serraj DesertNet International Chair ap", "img": "https://times-of-um6p.com/wp-content/uploads/2026/06/sqimg_1783613784763-1024x576.jpg", "link": "https://times-of-um6p.com/um6p-serraj-desertnet-international-chair-2026/", "topic": "Africa & the World", "series": null}, {"id": 9, "d": "2026-07-02", "t": "Science pulse | Power from Waves", "ex": "UM6P Researchers Find New Promise for Wave Energy on Morocco’s Atlantic Coast Few renewable technologies have generated more enthusiasm, or more disappointment, than wave energy. Engineers love it. Governments periodical", "img": "https://times-of-um6p.com/wp-content/uploads/2026/07/sqimg_1782993732528-1024x576.jpg", "link": "https://times-of-um6p.com/science-pulse-power-from-waves/", "topic": "Science & Research", "series": "Science Pulse"}, {"id": 10, "d": "2026-06-25", "t": "UM6P Enters the Global Top 200 in the Times Higher Education Sustainability Impact Ratings 2026", "ex": "UM6P Ranks #1 in Morocco and Joint 1st in North Africa in the Times Higher Education Sustainability Impact Ratings 2026 A defining milestone reflecting research excellence, social commitment, and a fast-rising sustainabi", "img": "https://times-of-um6p.com/wp-content/uploads/2026/06/sqimg_1782986401371-1024x1024.jpg", "link": "https://times-of-um6p.com/um6p-enters-the-global-top-200-in-the-times-higher-education-sustainability-impact-ratings-2026/", "topic": "Recognition", "series": null}, {"id": 11, "d": "2026-06-24", "t": "UM6P Faculty Appointed to Bank Al-Maghrib Board: Academic Expertise at the Heart of National Governance", "ex": "Two professors from University Mohammed VI Polytechnic join Morocco’s central bank board, reinforcing the role of academic institutions in shaping national economic policy UM6P faculty Bank Al-Maghrib board appointments ", "img": "https://times-of-um6p.com/wp-content/uploads/2026/06/kkkkkkkkkkkkkkkkkkkkk-1024x579.png", "link": "https://times-of-um6p.com/um6p-faculty-bank-al-maghrib-board-appointment-2026/", "topic": "Recognition", "series": null}, {"id": 12, "d": "2026-06-04", "t": "UM6P Project Advances Women’s Climate Resilience Efforts", "ex": "UM6P Climate Resilience Project Receives British Council Recognition Recognized by the British Council, a collaborative research initiative led by University Mohammed VI Polytechnic highlights the role of innovation, int", "img": "https://times-of-um6p.com/wp-content/uploads/2026/06/sqimg_1780579640407-1024x574.jpg", "link": "https://times-of-um6p.com/um6p-climate-resilience-project/", "topic": "Africa & the World", "series": null}, {"id": 13, "d": "2026-06-02", "t": "UM6P and Aix-Marseille University Celebrate the Scientific Trajectories of Moroccan Women Researchers", "ex": "The 16th Edition of Les Tables Rondes de l’Arbois et de la Méditerranée Convened Leading Scientists in Rabat to Examine the Careers and Contributions of Exceptional Moroccan Women in Science On the 20th and 21st of May, ", "img": "https://times-of-um6p.com/wp-content/uploads/2026/06/sqimg_1780395099334-768x768.jpg", "link": "https://times-of-um6p.com/um6p-and-aix-marseille-university-celebrate-the-scientific-trajectories-of-moroccan-women-researchers/", "topic": "Africa & the World", "series": null}, {"id": 14, "d": "2026-06-02", "t": "UM6P Celebrates Cultural Diversity as a Driver of Dialogue and Development", "ex": "On World Day for Cultural Diversity, a Community Rooted in Africa and Open to the World Comes Together to Celebrate the People and Perspectives That Shape Its Campus On the 21st of May, University Mohammed VI Polytechnic", "img": "https://times-of-um6p.com/wp-content/uploads/2026/06/sqimg_1780392959509-768x768.jpg", "link": "https://times-of-um6p.com/um6p-celebrates-cultural-diversity-as-a-driver-of-dialogue-and-development/", "topic": "Campus Life", "series": null}, {"id": 15, "d": "2026-05-25", "t": "UM6P’s FGSES Becomes First African and MENA Member to join APSIA Network", "ex": "FGSES Joins APSIA, Marking a Milestone for Africa and MENA At University Mohammed VI Polytechnic, academic excellence is measured not only by scholarship but by global recognition. FGSES Joins APSIA — the Faculty of Gove", "img": "https://times-of-um6p.com/wp-content/uploads/2026/05/sqimg_1779730263347-1024x574.jpg", "link": "https://times-of-um6p.com/fgses-joins-apsia-first-african-mena-member/", "topic": "Africa & the World", "series": null}, {"id": 16, "d": "2026-05-22", "t": "UM6P Cultural Days 2026: Strengthening Cultural Dialogue and Community Engagement", "ex": "Bringing together students from diverse African and international backgrounds, University Mohammed VI Polytechnic promotes intercultural dialogue, shared experiences, and community engagement through the 3rd edition of U", "img": "https://times-of-um6p.com/wp-content/uploads/2026/05/square-image-12.50.46-1024x1024.jpg", "link": "https://times-of-um6p.com/um6p-cultural-days-2026/", "topic": "Campus Life", "series": null}, {"id": 17, "d": "2026-05-19", "t": "UM6P Digital Sovereignty and African Value Chains at the Africa CEO Forum 2026", "ex": "University Mohammed VI Polytechnic Engages on Continental Development and Digital Sovereignty in Kigali The topic of UM6P digital sovereignty took center stage at the 13th edition of the Africa CEO Forum, held in Kigali,", "img": "https://times-of-um6p.com/wp-content/uploads/2026/05/square-image-1-1024x1024.jpg", "link": "https://times-of-um6p.com/um6p-digital-sovereignty-africa-ceo-forum-2026/", "topic": "Africa & the World", "series": null}, {"id": 18, "d": "2026-05-15", "t": "1337 Coding School Ranks First Worldwide in CodinGame Winter Challenge 2026", "ex": "A Global Milestone for Morocco’s Peer-Learning Coding Model At University Mohammed VI Polytechnic, excellence in digital education is measured not only by innovation but by global recognition. 1337 Coding School, the pee", "img": "https://times-of-um6p.com/wp-content/uploads/2026/05/sqimg_1778860930442-1024x574.jpg", "link": "https://times-of-um6p.com/1337-codingame-winter-challenge-2026/", "topic": "Recognition", "series": null}, {"id": 19, "d": "2026-05-11", "t": "UM6P Diplomatic Visit: 30 Ambassadors Explore Morocco’s Innovation Hub", "ex": "A delegation of envoys accredited to Morocco discovers how University Mohammed VI Polytechnic is shaping African research, sustainability, and global cooperation. A UM6P diplomatic visit brought around 30 ambassadors and", "img": "https://times-of-um6p.com/wp-content/uploads/2026/05/sqimg_1778510889251-768x768.jpg", "link": "https://times-of-um6p.com/um6p-diplomatic-visit-30-ambassadors-explore-moroccos-innovation-hub/", "topic": "Innovation & Enterprise", "series": null}, {"id": 20, "d": "2026-05-04", "t": "UM6P at SIAM 2026: Advancing Agricultural Resilience", "ex": "University Mohammed VI Polytechnic showcased research-driven solutions at Morocco’s largest agricultural exhibition, from soil health to alternative proteins. UM6P Brings Agricultural Resilience to SIAM 2026 From April 2", "img": "https://times-of-um6p.com/wp-content/uploads/2026/05/sqimg_1777897297087-768x768.jpg", "link": "https://times-of-um6p.com/um6p-at-siam-2026-advancing-agricultural-resilience/", "topic": "Africa & the World", "series": null}, {"id": 21, "d": "2026-04-28", "t": "UM6P National Robotics Competition 2025: Industrial Mobility", "ex": "UM6P Hosts the 8th Edition of Morocco’s Premier Student Robotics Event UM6P National Robotics Competition Brings Together Top Engineering Talent The National Robotics Competition returned to University Mohammed VI Polyte", "img": "https://times-of-um6p.com/wp-content/uploads/2026/04/sqimg_1777373627913-1024x1024.jpg", "link": "https://times-of-um6p.com/national-robotics-competition-um6p-industrial-mobility/", "topic": "Campus Life", "series": null}, {"id": 22, "d": "2026-04-27", "t": "UM6P Marked International Earth Day with a Focus on Climate and Sustainability", "ex": "University Mohammed VI Polytechnic reaffirms its science-driven commitment to sustainability and environmental resilience in Africa. UM6P and Climate Action on Earth Day On April 22, University Mohammed VI Polytechnic ma", "img": "https://times-of-um6p.com/wp-content/uploads/2026/04/sqimg_1777300586995-768x768.jpg", "link": "https://times-of-um6p.com/um6p-climate-action-earth-day/", "topic": "Campus Life", "series": null}, {"id": 23, "d": "2026-04-24", "t": "Science pulse | The Speed of Detection", "ex": "UM6P Develops Rapid Test to Detect Bacteria in Chicken in 40 Minutes In Morocco’s food markets, the chicken is often still alive when you buy it. By the five days for a laboratory to confirm if it is safe to eat, it has ", "img": "https://times-of-um6p.com/wp-content/uploads/2026/04/sqimg_1777040170091-1024x574.jpg", "link": "https://times-of-um6p.com/science-pulse-the-speed-of-detection/", "topic": "Science & Research", "series": "Science Pulse"}, {"id": 24, "d": "2026-04-21", "t": "White Coat Ceremony 2026: Reinforcing Commitment to Patient-Centered Care", "ex": "Marking the entry of future healthcare professionals,UM6P highlights ethics, responsibility, and patient-centered care as core pillars of medical training. UM6P White Coat Ceremony 2026: A Symbolic Entry into Medical Pra", "img": "https://times-of-um6p.com/wp-content/uploads/2026/04/sqimg_1776769341603-768x768.jpg", "link": "https://times-of-um6p.com/um6p-white-coat-ceremony-2026/", "topic": "Campus Life", "series": null}, {"id": 25, "d": "2026-04-17", "t": "UM6P Participated in GITEX Africa 2026 as a Scientific Partner", "ex": "From strategic partnerships to cutting-edge research, UM6P strengthens its role at GITEX Africa 2026. It acts as a catalyst for Africa’s digital transformation. UM6P GITEX Africa 2026: Positioning Science at the Heart of", "img": "https://times-of-um6p.com/wp-content/uploads/2026/04/sqimg_1776435404092-768x768.jpg", "link": "https://times-of-um6p.com/um6p-gitex-africa-2026-digital-future/", "topic": "Innovation & Enterprise", "series": null}, {"id": 26, "d": "2026-04-10", "t": "Science Pulse | Teaching AI to Doubt", "ex": "How a joint UM6P–EPFL researcher is tackling one of medicine’s quietest risks Artificial intelligence has become increasingly adept at answering medical questions. At UM6P, a joint UM6P–EPFL PhD researcher is focused on ", "img": "https://times-of-um6p.com/wp-content/uploads/2026/04/sqimg_1775838914389-1024x574.jpg", "link": "https://times-of-um6p.com/science-pulse-teaching-ai-to-doubt/", "topic": "Science & Research", "series": "Science Pulse"}, {"id": 27, "d": "2026-03-18", "t": "Engineering the Future of Green Hydrogen", "ex": "How Advanced Materials Are Unlocking Scalable, Low-Carbon Energy Systems As the world accelerates toward a low-carbon future, green hydrogen is emerging as a key pillar of the global energy transition. Yet behind this pr", "img": "https://times-of-um6p.com/wp-content/uploads/2026/03/sqimg_1773836944763-1024x574.jpg", "link": "https://times-of-um6p.com/impact-series-engineering-the-future-of-green-hydrogen/", "topic": "Science & Research", "series": null}, {"id": 28, "d": "2026-03-11", "t": "UM6P PhD Student Awarded 2025 Google PhD Fellowship in Machine Learning", "ex": "Advancing Scalable and Responsible AI Research At University Mohammed VI Polytechnic, research excellence is measured not only by discovery but by global recognition. Firdawse Guerbouzi, a PhD student at the UM6P College", "img": "https://times-of-um6p.com/wp-content/uploads/2026/03/sqimg_1773249827172-1024x574.jpg", "link": "https://times-of-um6p.com/um6p-google-phd-fellowship-machine-learning-2025/", "topic": "Recognition", "series": null}, {"id": 29, "d": "2026-03-06", "t": "UM6P Launches a New Entrepreneurship & Career Experience with Venture 2 Impact", "ex": "A student-driven initiative connecting innovation, mentorship, and professional growth The UM6P Entrepreneur Academy and the UM6P Career Center, in collaboration with Venture 2 Impact (V2I), are launching a new initiativ", "img": "https://times-of-um6p.com/wp-content/uploads/2026/03/sqimg_1772821488472-1024x1024.jpg", "link": "https://times-of-um6p.com/um6p-entrepreneurship-program-v2i/", "topic": "Innovation & Enterprise", "series": null}, {"id": 30, "d": "2026-02-27", "t": "Science Pulse | Inclusion by design", "ex": "UM6P Research Develops Model to Integrate Cooperatives into Supply Chains Supply chains are designed to move goods efficiently, but they say remarkably little about the small producers and cooperatives that sustain them.", "img": "https://times-of-um6p.com/wp-content/uploads/2026/02/sqimg_1772209931801-1024x574.jpg", "link": "https://times-of-um6p.com/science-pulse-inclusion-by-design/", "topic": "Science & Research", "series": "Science Pulse"}, {"id": 31, "d": "2026-02-19", "t": "UM6P students selected as Global Finalists in the NASA International Space Apps Challenge", "ex": "From Morocco to the Global Stage of Space Innovation Innovation knows no borders — and neither do the ambitions of University Mohammed VI Polytechnic students. A team from EMINES – School of Industrial Management at UM6P", "img": "https://times-of-um6p.com/wp-content/uploads/2026/02/sqimg_1772207422617-1024x574.jpg", "link": "https://times-of-um6p.com/um6p-students-global-finalists-nasa-space-apps-challenge/", "topic": "Recognition", "series": null}, {"id": 32, "d": "2026-02-12", "t": "Science Pulse | Control Under Pressure", "ex": "At UM6P, a researcher is rethinking how renewable power stays stable when the grid no longer cooperates For decades, power grids were designed under the simple assumption that the network would remain strong, predictable", "img": "https://times-of-um6p.com/wp-content/uploads/2026/02/sqimg_1770905534191-1-1024x575.jpg", "link": "https://times-of-um6p.com/science-pulse-control-under-pressure/", "topic": "Science & Research", "series": "Science Pulse"}, {"id": 33, "d": "2026-01-15", "t": "UM6P Open Innovation Hub and Attijariwafa Bank Launch “The Tech Challenge”", "ex": "An open innovation program connecting startups with real-world banking challenges in Morocco The University Mohammed VI Polytechnic, through its Open Innovation Hub, has launched The Tech Challenge, a high-impact open in", "img": "https://times-of-um6p.com/wp-content/uploads/2026/01/sqimg_1768475162771-1024x1024.jpg", "link": "https://times-of-um6p.com/um6p-open-innovation-hub-attijariwafa-tech-challenge/", "topic": "Innovation & Enterprise", "series": null}, {"id": 34, "d": "2026-01-12", "t": "Science Pulse | Plastic Climbs Mountains", "ex": "UM6P Discovers the Long Reach of Plastic Pollution from the Heart of the High Atlas You can stand at 4,167 meters on Mount Toubkal and believe you have escaped everything human. UM6P’s new study, the first high-altitude ", "img": "https://times-of-um6p.com/wp-content/uploads/2026/01/sqimg_1768219570514-1024x575.jpg", "link": "https://times-of-um6p.com/science-pulse-plastic-climbs-mountains/", "topic": "Science & Research", "series": "Science Pulse"}, {"id": 35, "d": "2025-12-22", "t": "Rethinking Strategy Through Customer Centricity", "ex": "How B2B Firms Can Transform Strategy Through Customer Insight, Organizational Alignment, and Leadership Commitment UM6P Impact Series #14 In an era marked by intensifying competition, rapid digital transformation, and in", "img": "https://times-of-um6p.com/wp-content/uploads/2025/12/sqimg_1766406184282-1024x575.jpg", "link": "https://times-of-um6p.com/rethinking-strategy-through-customer-centricity-b2b/", "topic": "Science & Research", "series": null}, {"id": 36, "d": "2025-12-19", "t": "UM6P’s Prof. Rachid Guerraoui Receives the Jean-Claude Laprie Award for Work in Dependable Computing", "ex": "A Landmark Contribution to Reliable Distributed Systems At University Mohammed VI Polytechnic, scientific excellence is measured not only by breakthrough ideas but by the lasting influence those ideas have on global rese", "img": "https://times-of-um6p.com/wp-content/uploads/2025/12/sqimg_1766167913155-1024x575.jpg", "link": "https://times-of-um6p.com/um6p-rachid-guerraoui-jean-claude-laprie-award/", "topic": "Recognition", "series": null}, {"id": 37, "d": "2025-12-16", "t": "LaAyoune Desert School 2025 Advances Doctoral Training in Biomass Biorefinery Technologies", "ex": "UM6P strengthens research and innovation for the circular bio-based economy in arid regions From November 17 to 21, 2025, University Mohammed VI Polytechnic hosted the Laâyoune Desert School (LDS 2025) at its Laâyoune ca", "img": "https://times-of-um6p.com/wp-content/uploads/2025/12/bl_732956438-768x768.jpg", "link": "https://times-of-um6p.com/laayoune-desert-school-2025-um6p/", "topic": "Campus Life", "series": null}, {"id": 38, "d": "2025-12-10", "t": "Science Pulse | When Machines Challenge Teachers", "ex": "The Classroom Reimagined by a UM6P Researcher: Professors, Students… and AI What happens when the smartest presence in a classroom isn’t human? At UM6P, researcher Aziz Mimoudi is building a new framework for the answer.", "img": "https://times-of-um6p.com/wp-content/uploads/2025/12/bl_531230748-768x432.jpg", "link": "https://times-of-um6p.com/science-pulse-when-machines-challenge-teachers/", "topic": "Science & Research", "series": "Science Pulse"}, {"id": 39, "d": "2025-12-10", "t": "UM6P’s ABS and Fondation Phosboucraa Build a Scalable Entrepreneurial Model for Southern Morocco", "ex": "A joint program empowering local talent, strengthening capabilities, and shaping a sustainable regional development model For over a year, UM6P’s Africa Business School (ABS) and the Fondation Phosboucraa have been co-de", "img": "https://times-of-um6p.com/wp-content/uploads/2025/12/bl_615955675-768x768.jpg", "link": "https://times-of-um6p.com/um6p-abs-fondation-phosboucraa-scalable-entrepreneurship-program/", "topic": "Innovation & Enterprise", "series": null}], "vd": {"ijXEvs3SnEo": {"date": "2025-02-28", "desc": "In the latest episode of “ Science and Civilization ,” Mr. Ali Benmakhlouf welcomes Mrs. Fatima Driouch , a Professor of Climatology at UM6P. This fascinating discussion explores the role of digital simulation in understanding climate change and its future impacts.", "url": "https://times-of-um6p.com/science-and-civilization-digital-simulation-of-climate-change/"}, "NZtDOQ89HB4": {"date": "2025-02-07", "desc": "𝐒𝐨𝐦𝐞𝐭𝐡𝐢𝐧𝐠’𝐬 𝐜𝐨𝐨𝐤𝐢𝐧𝐠 𝐚𝐭 𝐭𝐡𝐞 𝐄𝐱𝐞𝐜𝐮𝐭𝐢𝐯𝐞 𝐄𝐝𝐮𝐜𝐚𝐭𝐢𝐨𝐧 𝐒&𝐓-𝐔𝐌𝟔𝐏… Every transformation begins with a vision, an ambition, and a strong commitment to excellence and innovation.", "url": "https://times-of-um6p.com/join-us-for-the-reveal-of-the-new-branding-of-executive-education-sth/"}, "UpocGjL7jys": {"date": "2025-02-05", "desc": "In this episode of the Bridge Africa podcast, Edna Stella Fayomi hosts Nina Forgwe while attempting to deeply discuss climate change, with emphasis on how it hits communities across Africa, particularly in Cameroon, Gabon, and the Republic of Congo.", "url": "https://times-of-um6p.com/climate-change-in-africa-stories-of-survival-resilience/"}, "NNd_BiNKAx4": {"date": "2025-01-24", "desc": "In this second episode of Bridge Africa, Edna-Stella Fayomi hosts Atinedi Pito to deepen into the multi-layered dynamics of Africa’s agricultural sector as a critical challenge and an opportunity for transformative growth.", "url": "https://times-of-um6p.com/africas-farming-future-youth-innovation-and-sustainability-2/"}, "OaLIQEWdBfM": {"date": "2025-01-21", "desc": "In this episode of Empower, scientists and professionals shine light on innovation and efforts made to reshape the global energy landscape and provide their narrative about the challenges and opportunities of achieving a sustainable and equitable energy future.", "url": "https://times-of-um6p.com/empower-series-02-redefining-energy-innovation-for-a-sustainable-future/"}, "D1weR55PLX0": {"date": "2025-01-17", "desc": "Science Week at UM6P Benguerir is an ambitious and forward-looking event that redefines the role of science and engineering in shaping a sustainable, ethical, and innovative future. Under the motto of “shaping the future”, the event will span one whole week from February 17th.", "url": "https://times-of-um6p.com/save-the-date-um6p-science-week-2025/"}, "t1Z8HMeG3RQ": {"date": "2025-01-15", "desc": "In this first episode of the Bridge Africa podcast, Edna-Stella Fayomi hosts Karim Darban who presents a complex view of the developmental challenges and entrepreneurial potentials of the continent, framed within its historical and socio-economic context.", "url": "https://times-of-um6p.com/entrepreneurship-in-africa-navigating-challenges-embracing-innovation/"}, "icGE0012zjc": {"date": "2025-01-13", "desc": "In this episode of the Echoes podcast, Ahmed Tayel hosts Fattah Abbou, a lecturer in Amazigh music in the United States, who shares his insights into the vibrant culture of the Amazigh, integral to Morocco’s diverse heritage.", "url": "https://times-of-um6p.com/echoes-ep-2-unveiling-amazigh-culture-and-resilience-with-fattah-abbou/"}, "Bihpu0ahZUk": {"date": "2025-01-08", "desc": "In this first episode, Hamza Maadani explores with Imane Rmili how female leadership might be the transformative catalyst the hospitality and tourism industry is waiting for.", "url": "https://times-of-um6p.com/redefining-hospitality-tourism-in-morocco/"}, "Mh7Yd8buy5E": {"date": "2024-12-21", "desc": "This video provides insights into Artificial Intelligence (AI). According to the speakers, AI is a revolutionary technological transformation that has great potential for reshaping industries, education, and even global equity.", "url": "https://times-of-um6p.com/empower-series-01-shaping-the-future/"}, "Wc5TvkMyXzQ": {"date": "2024-12-18", "desc": "In this episode, we dive into the fascinating world of Moroccan dialects with language expert Ismail RAQI from the University Mohammed VI Polytechnic. Together with host Dr.", "url": "https://times-of-um6p.com/echoes-ep-1-exploring-moroccan-dialects-with-ismail-raqi/"}, "QAxV9xqo0YI": {"date": "2024-12-02", "desc": "Professor Joann Karen WHALEN is a teacher-researcher and recognized expert in soil ecology and sustainable soil management at UM6P Benguerir.", "url": "https://times-of-um6p.com/dr-joann-karen-whalen-the-importance-of-soil-for-sustainable-agriculture/"}, "shvQaPy1bsI": {"date": "2024-10-06", "desc": "In the latest episode of “المغرب هادا,” UM6P’s transformative role in Morocco’s educational and research landscape is featured, highlighting UM6P’s engagement towards innovation, sustainability, and developing future thought leaders.", "url": "https://times-of-um6p.com/um6p-documentary-on-2m-tv-um6ps-vision-2050-shaping-moroccos-future-through-innovation-and-sustainability/"}, "pMq2KYOaob4": {"date": "2024-07-19", "desc": "This video sheds light on UM6P’s efforts to have positive impacts on different sectors. This stems from its mission going beyond educating future engineers, biochemists, economists, etc., to driving transformative initiatives that make lasting impacts on communities and regions.", "url": "https://times-of-um6p.com/um6p-impacts-on-society-via-development-programs/"}, "W5CuWAqCoS0": {"date": "2024-06-28", "desc": "In this episode, Dr. Jérôme Chenal questions the role of technology in a smart city. He begins with the French definition of what a smart city is: any intelligent process inside the city that is considered part of its smartness. The notion of ‘smart’ that Dr. Jerome develops relies on data to make the right decisions.", "url": "https://times-of-um6p.com/smart-cities-how-technology-and-data-drive-intelligent-urban-solutions/"}, "ejQj7bNh1BA": {"date": "2024-06-24", "desc": "As a university oriented toward education, research, and innovation, we had to ask ourselves this question: where do we see ourselves 6 years from now? This question helps us to clearly define our objectives and to identify the resources we need to achieve them.", "url": "https://times-of-um6p.com/shaping-the-future-our-universitys-vision-to-impact-morocco-africa/"}, "pTqprBhA4j8": {"date": "2024-06-24", "desc": "To make our vision reality, we set up several workshops during the 2nd edition of Crowd Wisdom Day. Last year, in the 1st edition, we readjusted our objectives and took note of what has been achieved and what needs to be met.", "url": "https://times-of-um6p.com/crowd-wisdom-day-making-of-our-vision-2030-a-reality/"}, "yXrYoAkj77c": {"date": "2024-06-13", "desc": "In this episode, Dr. Hassan Radoine presents his thoughts on a ‘smart city’ concept. What surprises him is that people who endeavor to define what a smart city is often link it to fragmented solutions focusing solely on technological innovations.", "url": "https://times-of-um6p.com/smart-cities-dr-hassan-radoine-on-the-true-smartness-of-african-cities/"}, "j4Shgn6S1D8": {"date": "2024-05-31", "desc": "In this episode, Dr. Remy Sietchiping identifies smart cities in the context of Africa and Morocco and sees the smartness of their cities embedded not solely in their modernity or novelty but in their elements of elasticity in the ways they can overcome time, issues, and everything along their way.", "url": "https://times-of-um6p.com/smart-cities-dr-remy-sietchiping-on-efficiency-heritage-and-human-centered-solutions/"}, "WQvt_CRAEk4": {"date": "2024-05-17", "desc": "In this episode, Professor Perry Yang, a distinguished speaker at the UM6P Africa Smart Cities Forum, presents his insights on smart cities.", "url": "https://times-of-um6p.com/professor-perry-yang-on-smart-cities-social-equity-and-urban-futures/"}, "Oa-z5MS1IcI": {"date": "2024-04-04", "desc": "In this video, Tarik Chfadi, a lecturer and researcher at the International Water Research Institute (IWRI), raises concerns about water availability that has become even scarcer compared to previous years. Such scarcity is due to various factors, such as climate change, global warming, over-usage, and unsustainable habits. Mr.", "url": "https://times-of-um6p.com/empower-q1-2024-water-scarcity-interview-with-tarik-chfadi-lecturer-and-researcher-at-iwri-um6p/"}, "O1hDHtFjvJs": {"date": "2024-03-28", "desc": "In this episode, Fatima Driouech, a lecturer and researcher at the International Water Research Institute (IWRI), shares her insights on the issue of water scarcity about climate change. She refers to climate science that should be enhanced in terms of observations, capacities, training, and modeling.", "url": "https://times-of-um6p.com/empower-q1-2024water-scarcity-interview-with-fatima-driouech-lecturer-and-researcher-at-iwri-um6p-2/"}, "IVt3d0yo34I": {"date": "2024-03-23", "desc": "UM6P EMPOWER: WATER In our pursuit to address global challenges that affect our planet, the thought leadership platform, “Empower: Meeting Global Challenges,” dedicates each quarter to a topic of significance to Morocco, Africa, and the world.", "url": "https://times-of-um6p.com/empower-q1-2024-water-scarcity/"}, "8HseA9aLmXY": {"date": "2024-03-22", "desc": "Interview with Professor Azzeddine EL MIDAOUI, Program Lead in the IWRI- International Water Research Institute. As we navigate the complex landscape of global challenges, the thought leadership platform “Empower: Meeting Global Challenges” stands on the shoulders of innovators.", "url": "https://times-of-um6p.com/empower-q1-2024-water-scarcity-interview-with-professor-azzeddine-elmidaoui-program-lead-at-iwri/"}, "h4yv5SHwLDc": {"date": "2024-03-13", "desc": "In this episode, Mr. Mohamed Chaker Necibi offers his perspective on water conservation. He eloquently discusses ancestral methods of collecting, preserving, and recycling rainwater. His appreciation for water as a vital and precious resource one that must be safeguarded from waste and overuse is particularly compelling. Mr.", "url": "https://times-of-um6p.com/empower-q1-2024-water-scarcity-interview-with-mohamed-chaker-necibi/"}, "OksaBsaGp1E": {"date": "2024-03-07", "desc": "Empower: Meeting Global Challenges” illuminates the intrinsic value of water through captivating narratives about ancient water management systems in Morocco’s historic Medinas. In this episode, Mr.", "url": "https://times-of-um6p.com/empower-q1-2024-water-scarcity-interview-with-mr-saad-tazi/"}, "6iFaNitnuYQ": {"date": "2024-03-05", "desc": "The 5th episode of our series “Inside the Square” shines the light on Dr. José Ramón Calvo’s latest initiatives. His projects are tailored to bridge Ph.D. students and various participants with worldwide experts in a nurturing environment, promoting transformative knowledge exchanges.", "url": "https://times-of-um6p.com/um6p-inside-the-square-ep-05-jose-ramon-calvo/"}, "Lan_Mg99kLg": {"date": "2024-02-23", "desc": "join Dr. Mateo Valero Cortés, Director of the Barcelona Supercomputing Centre, as he explores the frontiers of supercomputing. Discover its groundbreaking applications in digital twins, climate change, and healthcare, and grasp the ethical and accessibility aspects of this transformative technology. Dr.", "url": "https://times-of-um6p.com/um6p-inside-the-square-ep04-dr-mateo-valero-cortes/"}, "nXtWqColvCc": {"date": "2024-02-11", "desc": "This episode, set amidst the academic vibrancy of UM6P’s Benguerir campus, offers an exclusive peek into the mind of a scientific visionary who has profoundly shaped our understanding of molecular biology.", "url": "https://times-of-um6p.com/um6p-inside-the-square-ep03-richard-roberts/"}, "aNF-t5pbkNk": {"date": "2024-01-05", "desc": "Discover “Inside the Square,” our newest podcast series. E01 features Carlos Umana, 2017 Nobel Peace Prize laureate for his work with the International Campaign to Abolish Nuclear Weapons. Have you ever imagined meeting a Nobel Prize laureate, a former state president, or a key technical or technological leader?", "url": "https://times-of-um6p.com/um6p-inside-the-square-ep01-carlos-umana/"}, "X5LyJ-E50ws": {"date": "2024-01-01", "desc": "In this episode, our distinguished panelists explore the realms of scientific innovation, ethical leadership, and the power of interdisciplinary thought.", "url": "https://times-of-um6p.com/um6p-inside-the-square-ep02-ameenah-gurib-fakim/"}}};
+const A = DATA.articles, VD = DATA.vd;
+const SHOWS = [
+ {id:'its',title:'Inside the Square',kind:'Interview series',blurb:'Conversations with Nobel laureates, former heads of state and leading scientists, recorded on the Benguerir campus.',eps:[['aNF-t5pbkNk','Carlos Umana on activism, global challenges and interdisciplinary solutions','Carlos Umana'],['X5LyJ-E50ws','Gene editing, CRISPR and interdisciplinary innovation','Ameenah Gurib-Fakim'],['nXtWqColvCc','Demystifying molecular biology','Richard Roberts'],['Lan_Mg99kLg','The future of supercomputing','Mateo Valero'],['6iFaNitnuYQ','Bridging PhD students with global expertise','José Ramón Calvo']]},
+ {id:'emp',title:'Empower',poster:'OaLIQEWdBfM',kind:'Thought leadership',blurb:'Empower: Meeting Global Challenges. Each season takes on one challenge that matters to Morocco, Africa and the world.',eps:[['OksaBsaGp1E','Water wisdom in Morocco’s historic medinas','Saad Tazi'],['h4yv5SHwLDc','Ancestral ways to collect and recycle rainwater','Mohamed Chaker Necibi'],['8HseA9aLmXY','Water scarcity, with the IWRI programme lead','Azzeddine El Midaoui'],['O1hDHtFjvJs','Water scarcity and climate science','Fatima Driouech'],['Oa-z5MS1IcI','Why water is scarcer every year','Tarik Chfadi'],['Mh7Yd8buy5E','#01 Shaping the future of organizations',''],['OaLIQEWdBfM','#02 Redefining energy innovation for a sustainable future','']]},
+ {id:'sc',title:'Smart Cities',kind:'Interview series',blurb:'Voices from the UM6P Africa Smart Cities Forum on what makes a city truly smart.',eps:[['WQvt_CRAEk4','Smart cities, social equity and urban futures','Perry Yang'],['j4Shgn6S1D8','Efficiency, heritage and human-centred solutions','Remy Sietchiping'],['yXrYoAkj77c','The true smartness of African cities','Hassan Radoine'],['W5CuWAqCoS0','How technology and data drive intelligent urban solutions','Jérôme Chenal']]},
+ {id:'ba',title:'Bridge Africa',kind:'Podcast',blurb:'Edna-Stella Fayomi talks with guests about the challenges and opportunities shaping the continent.',eps:[['t1Z8HMeG3RQ','Entrepreneurship in Africa','Karim Darban'],['NNd_BiNKAx4','Africa’s farming future','Atinedi Pito'],['UpocGjL7jys','Climate change in Africa: stories of survival and resilience','Nina Forgwe']]},
+ {id:'ech',title:'Echoes',kind:'Podcast',blurb:'Moroccan language, culture and heritage, hosted by Ahmed Tayel.',eps:[['Wc5TvkMyXzQ','Exploring Moroccan dialects','Ismail Raqi'],['icGE0012zjc','Unveiling Amazigh culture and resilience','Fattah Abbou']]},
+ {id:'sp',title:'Documentaries & Specials',kind:'Collection',blurb:'Documentaries, one-off conversations and event films.',eps:[['ijXEvs3SnEo','Science and Civilization: digital simulation of climate change','Fatima Driouech'],['QAxV9xqo0YI','The importance of soil for sustainable agriculture','Joann Karen Whalen'],['Bihpu0ahZUk','Redefining hospitality and tourism in Morocco','Imane Rmili'],['shvQaPy1bsI','UM6P’s Vision 2050, on 2M TV',''],['D1weR55PLX0','UM6P Science Week 2025','']]}
+];
+const EPS=[]; SHOWS.forEach(s=>s.eps=s.eps.map(([id,t,g],i)=>{const e={id,t,g,n:i+1,show:s,date:(VD[id]||{}).date||'',desc:(VD[id]||{}).desc||''};EPS.push(e);return e;}));
+const E = id => EPS.find(e=>e.id===id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=d=>d?new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
+const ago=d=>{const n=Math.round((new Date('2026-12-10')-new Date(d))/864e5);return n<1?'Today':n===1?'Yesterday':n<30?n+' days ago':n<60?'1 month ago':Math.round(n/30)+' months ago'};
+const yt=(id,cls='cover')=>`<img class="${cls}" loading="lazy" src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'" alt="">`;
+const im=(src,cls='cover')=>`<img class="${cls}" loading="lazy" src="${esc(src)}" alt="">`;
+const SP=A.filter(a=>a.series), NONSP=A.filter(a=>!a.series);
+const play='<svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>';
+const H=E('aNF-t5pbkNk');
+const latestEps=[...EPS].sort((a,b)=>b.date.localeCompare(a.date));
+
+const V = {
+uctv:{name:'1 · UCTV style',borrow:'Topic and channel rows, "more videos" buttons, spotlight blocks, newsletter banner',fit:'A university video network; lots of structure for many schools and centres',risk:'Looks dated and dense; feels like an archive more than a media brand',
+render:()=>`<div class="va">
+ <div class="hd"><div class="wrap"><span class="logo">Times<i>of</i>UM6P</span><span class="tag">Empowering Minds.<small>University Mohammed VI Polytechnic</small></span><nav><span>EXPLORE ▾</span><span>WHERE TO WATCH</span><span>READ</span><span>ABOUT</span></nav></div></div>
+ <div class="car">${yt(H.id)}<span class="arr" style="left:12px">‹</span><span class="arr" style="right:12px">›</span><div class="cap"><small style="color:var(--orange);font-weight:600">INSIDE THE SQUARE · EP 01</small><h2>${esc(H.t)}</h2><a class="btn">Watch now</a></div><div class="dots"><i></i><i></i><i></i><i></i></div></div>
+ <div class="nl"><p><b>Like what you learn?</b> Get one email a week with the new episode and the best stories.</p><a class="btn">Subscribe</a></div>
+ <div class="wrap">
+  <div class="sec"><div class="sh"><h2>Latest Videos</h2><a class="btn">more videos</a></div><div class="g4">${latestEps.slice(0,4).map(e=>`<a><div class="r169">${yt(e.id)}</div><h3 class="clamp2">${esc(e.t)}</h3><small class="clamp2" style="color:var(--muted)">${esc(e.show.title)}</small></a>`).join('')}</div></div>
+  <div class="spot"><div><small style="color:var(--orange);font-weight:700">CHANNEL SPOTLIGHT</small><h2>International Water Research Institute</h2><p>Five researchers and experts on why water is getting scarcer in Morocco, and what ancestral and modern science can do about it.</p><a class="btn">Explore</a></div><div class="r169">${yt('O1hDHtFjvJs')}</div></div>
+  <div class="sec ch"><div class="sh"><h2>Channels</h2><a class="btn">more channels</a></div><div class="g4">${SHOWS.slice(0,4).map(s=>`<a><div class="r169">${yt(s.poster||s.eps[0].id)}</div><b>${esc(s.title)}</b></a>`).join('')}</div></div>
+  ${[['Science & Technology',[...SHOWS[0].eps.slice(1),SHOWS[2].eps[3]]],['Africa & Society',[...SHOWS[3].eps,SHOWS[1].eps[3]]],['Culture & Campus',[...SHOWS[4].eps,SHOWS[5].eps[3],SHOWS[5].eps[4]]]].map(([t,l])=>`<div class="sec"><div class="sh"><h2>${t}</h2><a class="btn">more videos</a></div><div class="g4">${l.slice(0,4).map(e=>`<a><div class="r169">${yt(e.id)}</div><h3 class="clamp2">${esc(e.t)}</h3></a>`).join('')}</div></div>`).join('')}
+  <div class="sec"><div class="sh"><h2>From Read</h2></div><div class="g4">${A.slice(0,4).map(a=>`<a><div class="r169">${im(a.img)}</div><h3 class="clamp2">${esc(a.t)}</h3><small style="color:var(--muted)">${fmt(a.d)}</small></a>`).join('')}</div></div>
+ </div>
+ <div class="ft"><div class="wrap"><div><h4>Subscribe to our podcasts</h4><small>Bridge Africa, Echoes and more in your podcast app.</small></div><div><h4>Where to watch</h4><small>On this site, on YouTube, and on screens around campus.</small></div><div><h4>Contribute</h4><small>Pitch a story, a video or a podcast.</small></div></div></div>
+</div>`},
+
+francetv:{name:'2 · france.tv style',borrow:'Full dark streaming look, big rounded cards, category tiles, editorial collections',fit:'Most "Netflix-like"; makes video feel premium and modern',risk:'Needs strong visuals for every show and steady new episodes, or the hero goes stale fast; articles get pushed aside',
+render:()=>`<div class="vb">
+ <div class="hd"><span class="logo">Times<i>of</i>UM6P</span><span class="pill">☰ Menu</span><span style="margin-left:auto" class="circ">⌕</span><span class="circ">○</span></div>
+ <div class="hero">${yt(H.id)}<div class="in"><div class="tags"><span>Interview series</span><span class="o">5 episodes</span></div><h1>Inside the Square</h1><p style="margin:0;color:rgba(255,255,255,.75)">${esc(H.show.blurb)}</p><a class="wbtn">▶ Watch</a></div></div>
+ <div class="wrap">
+  <h2>Our selection</h2><div class="hscroll sel">${[[SHOWS[1],'Water: five voices on a vanishing resource'],[SHOWS[3],'The podcast about Africa’s next chapter'],[SHOWS[2],'What makes a city truly smart?'],[SHOWS[4],'Moroccan dialects and Amazigh heritage']].map(([s,sub])=>`<a><div class="im">${yt(s.poster||s.eps[0].id)}</div><div class="tx"><b>${esc(s.title)}</b><p>${esc(sub)}</p></div></a>`).join('')}</div>
+  <h2>Categories</h2><div class="hscroll cats">${[['Interviews','#7a2a1a','X5LyJ-E50ws'],['Podcasts','#1f3a6b','t1Z8HMeG3RQ'],['Documentaries','#2f4f3a','QAxV9xqo0YI'],['Science Pulse','#3b2b5c',null],['Africa','#6b4a10','UpocGjL7jys'],['Campus life','#5c2338','D1weR55PLX0']].map(([t,c,id])=>`<a style="background:${c}">${id?yt(id):im(SP[0].img)}<span>${t}</span></a>`).join('')}</div>
+  <h2>Collection</h2><div class="coll"><div class="tx"><div class="k">Collection</div><h3>Water, from the medinas to the satellites</h3><p style="color:rgba(255,255,255,.7)">Interviews, documentaries and Science Pulse stories on Morocco’s water challenge, in one place.</p><div class="mini">${['OksaBsaGp1E','O1hDHtFjvJs','Oa-z5MS1IcI'].map(id=>`<div class="r169">${yt(id)}</div>`).join('')}</div></div><div style="min-height:260px">${im(A[0].img)}</div></div>
+  <h2>Series not to miss</h2><div class="hscroll row16">${SHOWS[0].eps.map(e=>`<a><div class="r169">${yt(e.id)}</div><b>${esc(e.t)}</b><small>${esc(e.g)}</small></a>`).join('')}</div>
+  <h2>Podcasts</h2><div class="hscroll row16">${[...SHOWS[3].eps,...SHOWS[4].eps].map(e=>`<a><div class="r169">${yt(e.id)}</div><b>${esc(e.t)}</b><small>${esc(e.show.title)}</small></a>`).join('')}</div>
+ </div></div>`},
+
+dailyorange:{name:'3 · Daily Orange style',borrow:'Newspaper masthead, 3-column front page, bylines and "x days ago", tip and newsletter rail, video as a section',fit:'Best for Read and credibility; looks like a real newsroom',risk:'Needs several stories a week to look alive; video becomes a secondary section, the opposite of your goal',
+render:()=>{const l=NONSP.slice(1,5),lead=A[0];return `<div class="vc"><div class="wrap">
+ <div class="mast"><div class="d">Thursday, 10 December 2026</div><div class="logo">Times<i>of</i>UM6P</div><div class="r">Benguerir · Rabat · Laayoune</div></div>
+ <div class="nav"><span class="sec">☰ Sections</span><span>Science</span><span>Campus</span><span>Africa &amp; World</span><span>Innovation</span><span>Recognition</span><span style="color:var(--orange)">▶ Watch</span><span>Newsletter</span></div>
+ <div class="ad"><b>In Momentum #05</b><span style="flex:1">Healing Horizons: UM6P’s journey toward a healthier Morocco and Africa.</span><span class="ob">Read the issue</span></div>
+ <div class="top">
+  <div class="l">${l.map(a=>`<div class="it"><div class="lab">${esc(a.topic)}</div><h3>${esc(a.t)}</h3><div class="ago">${ago(a.d)}</div></div>`).join('')}</div>
+  <div class="lead"><div class="r169">${im(lead.img)}</div><div class="lab" style="margin-top:14px">Science Pulse</div><h1>${esc(lead.t)}</h1><p>${esc(lead.ex)}</p><div class="ago">By Times of UM6P · ${ago(lead.d)}</div></div>
+  <div class="rr"><div class="box"><h4>Submit a story</h4><span class="ob">Pitch us</span></div><div class="box"><h4>The magazine</h4><div class="mag"><small>UM6P</small><b>In Momentum<br>#05</b><small>Healing Horizons</small></div></div><div class="box" style="border:0"><h4>Stay informed</h4><p style="font-size:13px;margin:0 0 10px">Our weekly email newsletter</p><span class="ob">Subscribe</span></div></div>
+ </div>
+ <div class="block"><h2>Science</h2><div class="two"><a class="big"><div class="r169">${im(SP[1].img)}</div><div class="lab" style="margin-top:12px">Science Pulse</div><h3>${esc(SP[1].t)}</h3><p style="color:var(--muted);margin:0">${esc(SP[1].ex)}</p></a><div class="lst">${SP.slice(2,6).map(a=>`<a><div class="r169">${im(a.img)}</div><div><div class="lab">Science Pulse</div><h3>${esc(a.t)}</h3><div class="ago">${ago(a.d)}</div></div></a>`).join('')}</div></div></div>
+ <div class="block"><h2>Campus</h2><div class="two"><a class="big"><div class="r169">${im(NONSP[4].img)}</div><h3>${esc(NONSP[4].t)}</h3></a><div class="lst">${A.filter(a=>a.topic==='Campus Life').slice(0,4).map(a=>`<a><div class="r169">${im(a.img)}</div><div><div class="lab">Campus</div><h3>${esc(a.t)}</h3><div class="ago">${ago(a.d)}</div></div></a>`).join('')}</div></div></div>
+ </div>
+ <div class="media"><div class="wrap"><h2>Watch</h2><div class="g">${latestEps.slice(0,4).map(e=>`<a><div class="r169">${yt(e.id)}</div><h3 class="serif">${esc(e.t)}</h3><small style="opacity:.6">${esc(e.show.title)}</small></a>`).join('')}</div></div></div>
+</div>`}},
+
+otn:{name:'4 · OTN style',borrow:'Bold condensed type, "every story" hero with featured video, "where to watch and listen" grid, show tiles by category, "Pitch" button',fit:'Energetic and student-facing; strongest show branding',risk:'Feels like a student TV station rather than a university newsroom; Read has no natural place',
+render:()=>`<div class="vd">
+ <div class="bar"><div class="wrap"><span class="new">NEW</span><span>Science Pulse #25: Weighing Groundwater</span><span class="r">All the ways to watch and listen</span></div></div>
+ <div class="hd"><div class="wrap"><div class="lock"><span class="u">UM6P</span><span class="sep"></span><span class="t">Times of UM6P</span></div><nav><span>Shows</span><span>Watch</span><span>Read</span><span>About</span></nav><span class="pitch">Pitch a story</span></div></div>
+ <div class="wrap">
+  <div class="hero"><div class="pan"><div class="k cond">Times of UM6P</div><h1 class="cond">Every idea<br>has a<br>story</h1><p style="color:rgba(255,255,255,.8)">Interviews, podcasts and documentaries from UM6P’s researchers, students and guests.</p><a class="ob">▶ Watch now</a><a class="wb">Browse shows</a></div>
+  <div class="vid">${yt(H.id)}<span class="playc">${play}</span><span>Play the featured episode</span></div></div>
+  <h2 class="cond">Where to watch and listen</h2><div class="ul"></div>
+  <div class="ways"><a class="wide"><span style="font-size:26px">▶</span><div><b>Times of UM6P</b><p>Every show, on demand, right here</p></div></a>
+   <a><b>YouTube</b><p>All our videos</p></a><a><b>Spotify</b><p>Echoes and our podcasts</p></a><a><b>Apple Podcasts</b><p>Listen in your podcast app</p><span class="prop">Proposed</span></a>
+   <a><b>Newsletter</b><p>The new episode, every week</p><span class="prop">Proposed</span></a><a><b>LinkedIn</b><p>Clips and highlights</p></a><a><b>Podcast feed (RSS)</b><p>For any podcast app</p><span class="prop">Proposed</span></a></div>
+  <h2 class="cond">New on Times of UM6P</h2><div class="ul"></div>
+  <div class="hscroll new">${latestEps.slice(0,8).map(e=>`<a><div class="r169">${yt(e.id)}</div><div class="lb"><small>${esc(e.show.title)}</small><b>${esc(e.t)}</b></div></a>`).join('')}</div>
+  <h2 class="cond">Our shows</h2><div class="ul"></div>
+  <div class="catl">Interviews</div><div class="shows">${[SHOWS[0],SHOWS[1],SHOWS[2]].map(s=>`<a>${yt(s.poster||s.eps[0].id)}<b>${esc(s.title)}</b></a>`).join('')}</div>
+  <div class="catl">Podcasts</div><div class="shows">${[SHOWS[3],SHOWS[4]].map(s=>`<a>${yt(s.eps[0].id)}<b>${esc(s.title)}</b></a>`).join('')}</div>
+  <div class="catl">Documentaries</div><div class="shows" style="padding-bottom:50px">${SHOWS[5].eps.slice(0,3).map(e=>`<a>${yt(e.id)}<b style="font-size:22px">${esc(e.t)}</b></a>`).join('')}</div>
+ </div></div>`},
+
+bigthink:{name:'5 · Big Think style',borrow:'Editorial serif headlines, video and article in one feed, "with [guest]" credits, quote-led promotion, numbered series',fit:'Best match for expert interviews; Watch and Read feel like one product',risk:'Needs real pull quotes and transcripts for every video; serif headlines need brand approval (UM6P font is Gilmer)',
+render:()=>{const mix=[A[1],E('O1hDHtFjvJs'),A[2],E('yXrYoAkj77c'),A[3],E('t1Z8HMeG3RQ')];return `<div class="ve">
+ <div class="hd"><div class="wrap"><span class="mono">T<i>o</i>U</span><span style="font-weight:700">Times of UM6P</span><div class="r"><span>Newsletter</span><span class="mem">Pitch a story</span><span>⌕</span><span>☰</span></div></div></div>
+ <div class="topics"><div class="wrap"><span>Science &amp; Tech</span><span>Water &amp; Climate</span><span>Africa</span><span>Society &amp; Culture</span><span>Campus</span><span style="color:var(--orange)">Latest videos</span><span>Latest articles</span></div></div>
+ <div class="wrap">
+  <div class="hero"><div><h1>${esc(H.t)}</h1><p class="dek">${esc(H.desc.split('. ').slice(1,2).join('. '))}.</p><div class="with">with <b>Carlos Umana</b></div>
+   <div class="q"><span class="m">“</span><p>Have you ever imagined meeting a Nobel Prize laureate, a former state president, or a key technical or technological leader?</p></div>
+   <small style="display:block;margin-top:10px;color:var(--muted)">From the series introduction. Real pull quotes would come from each transcript.</small></div>
+   <div class="r169">${yt(H.id)}<span class="pl">▶</span></div></div>
+  <div class="g3">${mix.map(x=>x.show?`<a><div class="r169">${yt(x.id)}<span class="vm">▶ Video</span></div><span class="lab">${esc(x.show.title)}</span><h3>${esc(x.t)}</h3><div class="with">with <b>${esc(x.g)}</b></div></a>`:`<a><div class="r169">${im(x.img)}</div><span class="lab">${esc(x.series||x.topic)}</span><h3>${esc(x.t)}</h3><p class="clamp2" style="margin:0;color:var(--muted);font-size:14px">${esc(x.ex)}</p></a>`).join('')}</div>
+  <div class="series"><div><span class="lab" style="margin:0">Series</span><h2>The Inside the Square interview</h2><p style="color:var(--muted)">${esc(SHOWS[0].blurb)}</p></div><ol>${SHOWS[0].eps.map(e=>`<li><div class="r169">${yt(e.id)}</div><div><h4>${esc(e.t)}</h4><div class="with" style="margin-top:4px">with <b>${esc(e.g)}</b></div></div></li>`).join('')}</ol></div>
+ </div></div>`}},
+
+arte:{name:'6 · arte.tv style',borrow:'Dark cultural platform, genre tiles, "understand the news" row, portraits, A to Z show index, prominent language switch',fit:'Mixes Watch and Read on one dark page; language switch ready for FR / EN / Arabic',risk:'Dark everywhere makes long reading harder; the A to Z index only pays off with more shows',
+render:()=>{const ppl=[...new Map(EPS.filter(e=>e.g).map(e=>[e.g,e])).values()].slice(0,10);return `<div class="vf">
+ <div class="hd"><span>☰</span><span class="logo">Times of UM6P</span><nav><span>Watch</span><span>Read</span><span>Shows</span><span>Podcasts</span></nav><div class="r"><span>⌕</span><div class="lang"><span class="on">EN</span><span>FR</span><span>ع</span></div></div></div>
+ <div class="hero">${yt('O1hDHtFjvJs')}<div class="in"><span class="box">Thought leadership · 7 episodes</span><h1>Empower: Water</h1><p class="sub">Our big series on Morocco’s water challenge</p><p>Five researchers and experts on why water is getting scarcer, and what ancestral and modern science can do about it.</p></div></div>
+ <div class="sec">
+  <h2>Browse by genre</h2><div class="genre">${[['Interviews','X5LyJ-E50ws'],['Podcasts','t1Z8HMeG3RQ'],['Documentaries','QAxV9xqo0YI'],['Science Pulse',null],['Africa','UpocGjL7jys'],['Campus','D1weR55PLX0']].map(([t,id])=>`<a style="background:#2a2a2a">${id?yt(id):im(SP[1].img)}<span>${t}</span></a>`).join('')}</div>
+  <h2>Understand the science</h2><div class="hscroll news">${SP.slice(0,8).map(a=>`<a><div class="r169">${im(a.img)}</div><div class="tx"><small>Science Pulse · Read</small><b class="clamp2">${esc(a.t)}</b></div></a>`).join('')}</div>
+  <h2>Series to watch next</h2><div class="hscroll news">${[...SHOWS[0].eps,...SHOWS[2].eps].map(e=>`<a><div class="r169">${yt(e.id)}</div><div class="tx"><small>${esc(e.show.title)}</small><b class="clamp2">${esc(e.t)}</b></div></a>`).join('')}</div>
+  <h2>Great portraits</h2><div class="hscroll portraits">${ppl.map(e=>`<a><div class="im">${yt(e.id)}</div><b>${esc(e.g)}</b><small>${esc(e.show.title)}</small></a>`).join('')}</div>
+  <h2>Our shows at a glance</h2><div class="az">${[...SHOWS].sort((a,b)=>a.title.localeCompare(b.title)).map(s=>`<a><b>${esc(s.title)}</b><small>${esc(s.kind)} · ${s.eps.length} ${s.kind==='Collection'?'films':'episodes'}</small></a>`).join('')}<a><b>Science Pulse</b><small>Article series · ${SP.length} recent issues</small></a></div>
+ </div></div>`}}
+};
+
+const SH={'Science & Research':'Science','Campus Life':'Campus','Innovation & Enterprise':'Innovation','Africa & the World':'Africa & World','Recognition':'Recognition'};
+const TOP=Object.keys(SH);
+const byT=t=>A.filter(a=>a.topic===t);
+const lab=a=>a.series||SH[a.topic];
+const LEAD=A[0];
+const SCI=byT('Science & Research').filter(a=>a!==LEAD);
+const WATER=E('O1hDHtFjvJs');
+
+const R = {
+uctv:{borrow:'The same topic rows, "more" buttons and spotlight blocks, applied to articles; a magazine spotlight',fit:'Simple for interns to build: one card type and one row pattern for everything',risk:'Every topic looks the same; nothing tells the reader what matters today',
+render:()=>`<div class="va">
+ <div class="hd"><div class="wrap"><span class="logo">Times<i>of</i>UM6P</span><span class="tag">Empowering Minds.<small>University Mohammed VI Polytechnic</small></span><nav><span>EXPLORE ▾</span><span>WATCH</span><span style="border-bottom:2px solid var(--orange-2)">READ</span><span>ABOUT</span></nav></div></div>
+ <div class="car">${im(LEAD.img)}<span class="arr" style="left:12px">‹</span><span class="arr" style="right:12px">›</span><div class="cap"><small style="color:var(--orange);font-weight:600">${esc(lab(LEAD)).toUpperCase()} · ${fmt(LEAD.d)}</small><h2>${esc(LEAD.t)}</h2><p class="clamp2" style="margin:0 0 12px;font-size:14px">${esc(LEAD.ex)}</p><a class="btn">Read the story</a></div><div class="dots"><i></i><i></i><i></i><i></i></div></div>
+ <div class="nl"><p><b>Like what you read?</b> Get one email a week with the best stories and the new episode.</p><a class="btn">Subscribe</a></div>
+ <div class="wrap">
+  <div class="sec"><div class="sh"><h2>Latest Stories</h2><a class="btn">more stories</a></div><div class="g4">${A.slice(1,5).map(c4).join('')}</div></div>
+  <div class="spot"><div><small style="color:var(--orange);font-weight:700">SERIES SPOTLIGHT</small><h2>Science Pulse</h2><p>${SP.length} recent issues explaining UM6P research in plain language, from groundwater to wave power.</p><a class="btn">All issues</a></div><div class="r169">${im(SP[1].img)}</div></div>
+  ${TOP.map(t=>{const l=byT(t).filter(a=>a!==LEAD&&!A.slice(1,5).includes(a));return l.length<2?'':`<div class="sec"><div class="sh"><h2>${t}</h2><a class="btn">more stories</a></div><div class="g4">${l.slice(0,4).map(c4).join('')}</div></div>`}).join('')}
+  <div class="spot"><div class="r169" style="background:var(--charcoal);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:24px"><small>UM6P MAGAZINE</small><b style="font-size:30px;line-height:1.05">In Momentum<br>#05</b></div><div><small style="color:var(--orange);font-weight:700">MAGAZINE</small><h2>Healing Horizons</h2><p>In Momentum #05: UM6P’s journey toward a healthier Morocco and Africa.</p><a class="btn">Read the issue</a></div></div>
+ </div></div>`},
+
+francetv:{borrow:'Rounded cards, pill tags, topic chips and a "collection" block, kept on a light background for reading',fit:'Same design system as Watch, so the two sides clearly belong to one site',risk:'Card layouts hide dates and bylines; it feels like browsing a catalogue rather than reading a newsroom',
+render:()=>`<div class="vbr">
+ <div class="hd"><span class="logo">Times<i>of</i>UM6P</span><div class="sg"><span>▶ Watch</span><span class="on">Read</span></div><span style="margin-left:auto">⌕</span></div>
+ <div class="wrap">
+  <div class="hero"><div style="min-height:300px">${im(LEAD.img)}</div><div class="tx"><span class="tg">${esc(lab(LEAD))}</span><h1>${esc(LEAD.t)}</h1><p>${esc(LEAD.ex)}</p><span class="tg l">${fmt(LEAD.d)}</span></div></div>
+  <div class="chips"><span class="on">All</span>${TOP.map(t=>`<span>${t}</span>`).join('')}</div>
+  <h2>Top stories</h2><div class="hscroll cards">${A.slice(1,9).map(cR).join('')}</div>
+  <h2>Collection</h2><div class="coll"><div class="tx"><div class="k">Series</div><h3>Science Pulse</h3><p>${SP.length} short reads that explain one UM6P research result each.</p><span class="tg">Read the series</span></div><ol>${SP.slice(1,6).map(a=>`<li><div class="r169">${im(a.img)}</div><div><b class="clamp2">${esc(a.t)}</b><small style="display:block;opacity:.6">${fmt(a.d)}</small></div></li>`).join('')}</ol></div>
+  ${['Recognition','Africa & the World','Campus Life'].map(t=>`<h2>${t}</h2><div class="hscroll cards">${byT(t).slice(0,6).map(cR).join('')}</div>`).join('')}
+ </div></div>`},
+
+dailyorange:{borrow:'A section front: big section title, lead story with byline, latest list with time stamps, numbered series list, side rail',fit:'Strongest credibility: dates and authors are visible on every story',risk:'It exposes the publishing gap: with 1 to 6 posts a month in 2026, "x months ago" shows on the page',
+render:()=>`<div class="vc"><div class="wrap">
+ <div class="mast"><div class="d">Thursday, 10 December 2026</div><div class="logo">Times<i>of</i>UM6P</div><div class="r">Benguerir · Rabat · Laayoune</div></div>
+ <div class="nav"><span class="sec">☰ Sections</span><span style="color:var(--orange)">Science</span><span>Campus</span><span>Africa &amp; World</span><span>Innovation</span><span>Recognition</span><span>▶ Watch</span><span>Newsletter</span></div>
+ <div class="sf"><h1>Science &amp; Research</h1><span class="on">All</span><span>Science Pulse</span><span>Impact Series</span><span>Water</span><span>Climate</span></div>
+ <div class="sfg"><a class="big"><div class="r169">${im(LEAD.img)}</div><div class="lab" style="margin-top:12px">Science Pulse</div><h2>${esc(LEAD.t)}</h2><p class="serif" style="font-size:18px;color:#555;margin:0">${esc(LEAD.ex)}</p><div class="by">By <b>Times of UM6P</b> · ${fmt(LEAD.d)} · ${ago(LEAD.d)}</div></a>
+  <div class="rl"><div class="lab" style="margin-bottom:10px">Latest in Science</div>${SCI.slice(0,5).map(a=>`<a><div class="lab">${esc(lab(a))}</div><h3>${esc(a.t)}</h3><div class="ago">${ago(a.d)}</div></a>`).join('')}</div></div>
+ <div class="block"><h2>Science Pulse, issue by issue</h2><div class="rail"><ol class="num">${SP.slice(0,8).map(a=>`<li><div><h3>${esc(a.t.replace(/^science pulse\s*\|\s*/i,''))}</h3><div class="ago">${fmt(a.d)}</div></div></li>`).join('')}</ol>
+  <div><div class="tie"><div class="r169">${yt(WATER.id)}</div><div class="tx"><div class="lab" style="color:var(--orange-2)">▶ Watch the interview</div><h4>${esc(WATER.t)}</h4><small style="opacity:.7">Empower · with ${esc(WATER.g)}</small></div></div>
+  <div class="rr" style="border:0;padding:0"><div class="box"><h4>Submit a story</h4><span class="ob">Pitch us</span></div><div class="box" style="border:0"><h4>Stay informed</h4><p style="font-size:13px;margin:0 0 10px">Our weekly email newsletter</p><span class="ob">Subscribe</span></div></div></div></div></div>
+ </div></div>`},
+
+otn:{borrow:'Condensed headlines, orange label bars, big image tiles with titles laid on top, "Pitch a story" button',fit:'Loud and energetic; works for campus news, rankings and competition results',risk:'Titles laid over images clash with the text already baked into your visuals, and long reads feel out of place',
+render:()=>`<div class="vd">
+ <div class="bar"><div class="wrap"><span class="new">NEW</span><span>${esc(LEAD.t)}</span><span class="r">Get the newsletter</span></div></div>
+ <div class="hd"><div class="wrap"><div class="lock"><span class="u">UM6P</span><span class="sep"></span><span class="t">Times of UM6P</span></div><nav><span>Shows</span><span>Watch</span><span style="color:var(--orange-2)">Read</span><span>About</span></nav><span class="pitch">Pitch a story</span></div></div>
+ <div class="wrap">
+  <div class="hero rd"><div class="pan"><div class="k cond">${esc(lab(LEAD))} · ${fmt(LEAD.d)}</div><h1 class="cond">${esc(LEAD.t)}</h1><p style="color:rgba(255,255,255,.8)">${esc(LEAD.ex)}</p><a class="ob">Read the story</a></div><div class="vid" style="min-height:320px">${im(LEAD.img)}</div></div>
+  <h2 class="cond">Latest news</h2><div class="ul"></div>
+  <div class="g4 new">${A.slice(1,9).map(a=>`<a><div class="r169">${im(a.img)}</div><div class="lb"><small>${esc(lab(a))}</small><b>${esc(a.t)}</b></div></a>`).join('')}</div>
+  <h2 class="cond">By topic</h2><div class="ul"></div>
+  ${['Recognition','Africa & the World','Campus Life'].map(t=>`<div class="catl">${t}</div><div class="shows">${byT(t).slice(0,3).map(a=>`<a>${im(a.img)}<b style="font-size:20px">${esc(a.t)}</b></a>`).join('')}</div>`).join('')}
+  <div style="height:50px"></div>
+ </div></div>`},
+
+bigthink:{borrow:'Serif editorial headlines, a lead story with summary and byline, a side list, a numbered series, video tie-ins next to the text',fit:'Feels like a serious publication, and each article sits next to the video that goes with it',risk:'Needs a short summary for every story and brand approval for a serif headline font (UM6P uses Gilmer)',
+render:()=>`<div class="ve">
+ <div class="hd"><div class="wrap"><span class="mono">T<i>o</i>U</span><span style="font-weight:700">Times of UM6P</span><div class="r"><span>Newsletter</span><span class="mem">Pitch a story</span><span>⌕</span><span>☰</span></div></div></div>
+ <div class="topics"><div class="wrap"><span>Science &amp; Tech</span><span>Water &amp; Climate</span><span>Africa</span><span>Society &amp; Culture</span><span>Campus</span><span>Latest videos</span><span style="color:var(--orange)">Latest articles</span></div></div>
+ <div class="wrap">
+  <div class="hero"><div><span class="lab" style="margin:0 0 10px">${esc(lab(LEAD))}</span><h1>${esc(LEAD.t)}</h1><p class="serif" style="font-size:19px;line-height:1.45;margin:0">${esc(LEAD.ex)}</p><div class="by">By <b>Times of UM6P</b> · ${fmt(LEAD.d)}</div></div><div class="r169">${im(LEAD.img)}</div></div>
+  <div class="two"><div class="g3" style="grid-template-columns:1fr 1fr">${A.slice(1,5).map(a=>`<a><div class="r169">${im(a.img)}</div><span class="lab">${esc(lab(a))}</span><h3>${esc(a.t)}</h3><p class="clamp2" style="margin:0;color:var(--muted);font-size:14px">${esc(a.ex)}</p></a>`).join('')}</div>
+   <div class="side"><span class="lab" style="margin:0 0 6px">Watch the conversation</span>${[WATER,E('Oa-z5MS1IcI'),E('QAxV9xqo0YI'),E('UpocGjL7jys')].map(e=>`<a><div class="r169">${yt(e.id)}<span class="vm">▶ Video</span></div><span class="vtag">${esc(e.show.title)}</span><h4>${esc(e.t)}</h4><div class="with" style="margin-top:4px">with <b>${esc(e.g)}</b></div></a>`).join('')}</div></div>
+  <div class="series"><div><span class="lab" style="margin:0">Series</span><h2>Science Pulse</h2><p style="color:var(--muted)">One UM6P research result per issue, explained in plain language.</p></div><ol>${SP.slice(1,7).map(a=>`<li><div class="r169">${im(a.img)}</div><div><h4>${esc(a.t.replace(/^science pulse\s*\|\s*/i,''))}</h4><div class="with" style="margin-top:4px">${fmt(a.d)}</div></div></li>`).join('')}</ol></div>
+ </div></div>`},
+
+arte:{borrow:'Dark page, full-width lead story, card rows by topic, magazine block, related videos, language switch',fit:'One continuous look with Watch, ready for EN / FR / Arabic',risk:'Listing pages work in dark, but the article page itself should switch to a light background for long reading',
+render:()=>`<div class="vf">
+ <div class="hd"><span>☰</span><span class="logo">Times of UM6P</span><nav><span>Watch</span><span style="color:var(--orange-2)">Read</span><span>Shows</span><span>Podcasts</span></nav><div class="r"><span>⌕</span><div class="lang"><span class="on">EN</span><span>FR</span><span>ع</span></div></div></div>
+ <div class="hero">${im(LEAD.img)}<div class="in"><span class="box">${esc(lab(LEAD))} · Read</span><h1 style="font-size:46px">${esc(LEAD.t)}</h1><p>${esc(LEAD.ex)}</p><div class="lede">Times of UM6P · ${fmt(LEAD.d)}</div></div></div>
+ <div class="sec">
+  <h2>Latest stories</h2><div class="hscroll news">${A.slice(1,9).map(cA).join('')}</div>
+  <h2>Browse by topic</h2><div class="genre">${TOP.map(t=>`<a>${im(byT(t)[0].img)}<span>${SH[t]}</span></a>`).join('')}<a style="background:var(--orange)"><span>Science Pulse</span></a></div>
+  ${['Recognition','Africa & the World'].map(t=>`<h2>${t}</h2><div class="hscroll news">${byT(t).slice(0,6).map(cA).join('')}</div>`).join('')}
+  <h2>The magazine</h2><div class="mag"><div class="magc"><small>UM6P</small><b>In Momentum #05</b><small>Healing Horizons</small></div><div><b style="font-size:22px">Healing Horizons</b><p style="color:rgba(255,255,255,.7)">UM6P’s journey toward a healthier Morocco and Africa.</p><span class="box">Read the issue</span></div></div>
+  <h2>Watch to go further</h2><div class="hscroll news">${[WATER,E('OksaBsaGp1E'),E('h4yv5SHwLDc'),E('ijXEvs3SnEo'),E('QAxV9xqo0YI')].map(e=>`<a><div class="r169">${yt(e.id)}</div><div class="tx"><small>▶ ${esc(e.show.title)}</small><b class="clamp2">${esc(e.t)}</b></div></a>`).join('')}</div>
+ </div></div>`}
+};
+function c4(a){return `<a><div class="r169">${im(a.img)}</div><small style="display:block;margin-top:8px;color:var(--orange);font-weight:600;font-size:11px;text-transform:uppercase">${esc(lab(a))}</small><h3 class="clamp2" style="margin-top:2px">${esc(a.t)}</h3><small style="color:var(--muted)">${fmt(a.d)}</small></a>`}
+function cR(a){return `<a><div class="r169">${im(a.img)}</div><div class="tx"><span class="tg l">${esc(lab(a))}</span><b class="clamp3">${esc(a.t)}</b><small>${fmt(a.d)}</small></div></a>`}
+function cA(a){return `<a><div class="r169">${im(a.img)}</div><div class="tx"><small>${esc(lab(a))}</small><b class="clamp2">${esc(a.t)}</b></div></a>`}
+
+function go(){
+  const [k0,m0]=location.hash.slice(1).split('/'); const k=V[k0]?k0:'uctv'; const m=m0==='read'?'read':'watch';
+  const v=m==='read'?R[k]:V[k];
+  document.getElementById('tabs').innerHTML=`<span class="mode"><a href="#${k}" class="${m==='watch'?'on':''}">Home / Watch</a><a href="#${k}/read" class="${m==='read'?'on':''}">Read</a></span>`+Object.entries(V).map(([id,x])=>`<a href="#${id}${m==='read'?'/read':''}" class="${id===k?'on':''}">${x.name}</a>`).join('');
+  document.getElementById('info').innerHTML=`<span><b>Borrowed:</b> ${v.borrow}</span><span><b>Works for UM6P:</b> ${v.fit}</span><span class="bad"><b>Watch out:</b> ${v.risk}</span>`;
+  document.getElementById('app').innerHTML=v.render();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',go);go();
+</script>
+</body>
+</html>
