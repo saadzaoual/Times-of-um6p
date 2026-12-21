@@ -164,7 +164,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
 function applyTheme(th: Theme) {
   document.documentElement.dataset.theme = th
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', th === 'light' ? '#f4f4f2' : '#141414')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', th === 'light' ? '#f5f2ee' : '#0a0a0a')
 }
 
 // Scroll lock that tolerates stacked layers (a player opened over a modal).

@@ -6,7 +6,8 @@ export function Thumb({ id, alt = '', className, eager }: { id: string; alt?: st
   const [src, setSrc] = useState(thumb(id, 'max'))
   return (
     <img
-      className={className}
+      // the hq fallback is 4:3 with black bars: .is-letterbox lets tall frames crop them
+      className={`${className ?? ''}${src.includes('maxres') ? '' : ' is-letterbox'}`.trim() || undefined}
       src={src}
       alt={alt}
       loading={eager ? 'eager' : 'lazy'}

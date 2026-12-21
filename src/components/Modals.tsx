@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { ARTICLES, EP, SHOWS, fmtDate, fullImg, isNew, relatedArticles, type Article, type Show } from '../data/catalog'
+import { ARTICLES, EP, SHOWS, brandOf, fmtDate, fullImg, isNew, relatedArticles, type Article, type Show } from '../data/catalog'
 import { lockScroll, unlockScroll, useApp } from '../store'
+import { ShowMark } from './Cards'
 import { Icon, Img, Thumb, Trailer } from './Media'
 
 function Overlay({ children, onClose, className = '' }: { children: ReactNode; onClose: () => void; className?: string }) {
@@ -61,15 +62,17 @@ export function ShowModal() {
   return (
     <Overlay onClose={app.closeModal}>
       <div className="m-hero theme-dark">
-        <Thumb id={lead.id} eager />
+        {brandOf(show) ? <img src={brandOf(show)!.card} alt="" draggable={false} /> : <Thumb id={lead.id} eager />}
         {trailer && app.autoplay && <Trailer id={lead.id} start={20} muted={muted} />}
         <div className="m-hero-shade" />
         <button className="m-close round" onClick={app.closeModal} aria-label={t.close}>
           {Icon.close}
         </button>
         <div className="m-hero-copy">
-          <span className="chip-kind">{show.kind}</span>
-          <h2 className={`m-title ${show.title.length > 14 ? 'is-long' : ''}`}>{show.title}</h2>
+          <span className="badge badge-label">{show.kind}</span>
+          <h2 className="m-title">
+            <ShowMark show={show} className="m-mark" />
+          </h2>
           <div className="m-actions">
             <button className="btn btn-play" onClick={() => app.play(lead)}>
               {Icon.play}
@@ -92,7 +95,7 @@ export function ShowModal() {
         <div className="m-info">
           <div>
             <div className="meta">
-              {isNew(lead.date) && <span className="badge-new">{t.newBadge}</span>}
+              {isNew(lead.date) && <span className="badge badge-new">{t.newBadge}</span>}
               <span>{t.epCount(show.total ?? show.eps.length)}</span>
               {lead.date && <span>{fmtDate(lead.date, lang)}</span>}
             </div>

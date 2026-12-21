@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { EP, FEATURED, fmtDate } from '../data/catalog'
+import { brandOf, EP, FEATURED, fmtDate, isNew, type Episode } from '../data/catalog'
 import { useApp } from '../store'
+import { ShowMark } from './Cards'
 import { Icon, Thumb, Trailer, useMedia } from './Media'
 
 const SLIDE_MS = 15000
@@ -13,6 +14,12 @@ const mod = (a: number, n: number) => ((a % n) + n) % n
   pick turns the cube a quarter turn. Four faces are always rendered (the one in front,
   one either side and the back), so a jump of two picks still turns through real content.
 */
+/** The billboard still: the programme's key visual when it has one (no text baked in), else the episode thumbnail. */
+function Still({ ep, eager }: { ep: Episode; eager?: boolean }) {
+  const b = brandOf(ep.show)
+  return b ? <img src={b.card} alt="" loading={eager ? 'eager' : 'lazy'} draggable={false} /> : <Thumb id={ep.id} eager={eager} />
+}
+
 export default function Hero() {
   const app = useApp()
   const { t, lang } = app
@@ -63,14 +70,14 @@ export default function Hero() {
   }, [elapsed, trailer, muted])
 
   const showTrailer = trailer && !paused && app.autoplay
-  // on wide screens the text sits over the video, so it keeps dark-theme colors in the light theme
+  // on wide screens the billboard is a dark band with the text over the video, in the light theme too
   const wide = useMedia('(min-width: 901px)')
   const pr = app.progress[ep.id]
   const front = mod(step, 4)
 
   return (
-    <section className={`hero ${showTrailer && ready ? 'is-playing' : ''}`} ref={root} aria-roledescription="carousel">
-      <div className={`hero-frame ${wide ? 'theme-dark' : ''}`}>
+    <section className={`hero ${wide ? 'theme-dark' : ''} ${showTrailer && ready ? 'is-playing' : ''}`} ref={root} aria-roledescription="carousel">
+      <div className="hero-frame">
         <div className={`hero-stage ${step === 0 ? '' : mod(step, 2) ? 'turn-a' : 'turn-b'}`}>
           <div className="cube" style={{ transform: `translateZ(-50cqw) rotateY(${-90 * step}deg)` }}>
             {[0, 1, 2, 3].map((f) => {
@@ -78,7 +85,7 @@ export default function Hero() {
               const fe = EP[FEATURED[mod(i + off, N)].ep]
               return (
                 <div key={f} className={`cube-face ${off === 0 ? 'is-front' : ''}`} style={{ transform: `rotateY(${90 * f}deg) translateZ(50cqw)` }} aria-hidden={off !== 0}>
-                  <Thumb id={fe.id} eager={Math.abs(off) <= 1} />
+                  <Still ep={fe} eager={Math.abs(off) <= 1} />
                   {off === 0 && showTrailer && (
                     <div className={`face-trailer ${ready ? 'on' : ''}`}>
                       <Trailer id={fe.id} start={slide.start} muted={muted} onReady={() => setReady(true)} />
@@ -91,8 +98,13 @@ export default function Hero() {
         </div>
 
         <div className="hero-copy" key={'c' + ep.id} style={{ '--in': step === 0 ? '0s' : '0.5s' } as React.CSSProperties}>
-          <span className="chip-kind">{ep.show.kind}</span>
-          <h1 className={`hero-title ${ep.show.title.length > 12 ? 'is-long' : ''}`}>{ep.show.title}</h1>
+          <span className="hero-badges">
+            {isNew(ep.date) && <span className="badge badge-new">{t.newBadge}</span>}
+            <span className="badge badge-label">{ep.show.kind}</span>
+          </span>
+          <h1 className="hero-title">
+            <ShowMark show={ep.show} className="hero-mark" />
+          </h1>
           <p className="hero-ep">
             {ep.title}
             {ep.date && ep.show.id !== 'whats-up' && <span className="hero-date">{fmtDate(ep.date, lang)}</span>}
@@ -119,7 +131,7 @@ export default function Hero() {
         <div className="hero-picks" role="tablist" aria-label={t.startHere}>
           {FEATURED.map((f, k) => (
             <button key={f.ep} role="tab" aria-selected={k === i} className={`pick ${k === i ? 'on' : ''}`} onClick={() => goTo(k)} title={EP[f.ep].show.title}>
-              <Thumb id={f.ep} eager />
+              <Still ep={EP[f.ep]} eager />
               <span className="pick-bar">
                 <i style={{ '--p': k === i ? Math.min(1, elapsed / SLIDE_MS) : 0 } as React.CSSProperties} />
               </span>

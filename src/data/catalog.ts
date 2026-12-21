@@ -76,6 +76,40 @@ export const thumb = (id: string, size: 'max' | 'hq' = 'max') =>
   `https://i.ytimg.com/vi/${id}/${size === 'max' ? 'maxresdefault' : 'hqdefault'}.jpg`
 export const fullImg = (u: string) => u.replace(/-\d+x\d+(\.\w+)$/, '$1')
 
+// ---- brand (from the Times of UM6P brand guidelines, v1.0) ---------------
+// Programmes with an official sub-brand: logo (white + Braise letter, for dark
+// backgrounds and images), a 16:9 card visual and a 2:3 poster.
+// The visuals are the brand kit's mock-up images: replace with production photos.
+export type Brand = { logo: string; card: string; poster: string }
+const brand = (logo: string, art: string): Brand => ({
+  logo: `/brand/logos/${logo}_color-dark.svg`,
+  card: `/brand/art/card-${art}.jpg`,
+  poster: `/brand/art/poster-${art}.jpg`,
+})
+export const BRAND: Record<string, Brand> = {
+  'whats-up': brand('whats-up', 'whatsup'),
+  empower: brand('empower', 'empower'),
+  echoes: brand('echoes', 'echoes'),
+}
+export const brandOf = (s: Show): Brand | undefined => BRAND[s.id]
+
+/** The six Times Originals from the brand guidelines. Three already have episodes;
+    the other three are announced formats, shown as coming soon until they launch. */
+export type Original = Brand & { id: string; name: string; kind: string; blurb: string; show?: Show }
+const soon = (id: string, logo: string, art: string, name: string, kind: string, blurb: string): Original => ({ id, name, kind, blurb, ...brand(logo, art) })
+const live = (id: string): Original => {
+  const s = show(id)
+  return { id, name: s.title, kind: s.kind, blurb: s.blurb, show: s, ...BRAND[id] }
+}
+export const ORIGINALS: Original[] = [
+  live('echoes'),
+  live('empower'),
+  live('whats-up'),
+  soon('pulse-n-talk', 'pulse-n-talk', 'pulse', 'Pulse n’talk', 'Debate', 'Two points of view, one hard question, and the time to get to the bottom of it.'),
+  soon('openmic', 'openmic', 'openmic', 'Openmic', 'Open stage', 'The students’ stage: slam, music and stand-up.'),
+  soon('stars', 'stars', 'stars', 'Stars', 'Portraits', 'Researchers, students and alumni who shine.'),
+]
+
 // ---- editorial picks (prototype) ---------------------------------------
 // Hero slides: chosen by editors. The start offset skips each video's intro.
 export const FEATURED: { ep: string; tagline: string; start: number }[] = [

@@ -3,13 +3,10 @@ import type { Lang } from '../i18n'
 import { useApp } from '../store'
 import { Icon } from './Media'
 
-/** Placeholder until the official Times of UM6P logo arrives. */
-export function Logo() {
-  return (
-    <span className="logo-placeholder" aria-label="Times of UM6P">
-      LOGO
-    </span>
-  )
+/** The official Times of UM6P logo: white with the red « of » on dark, ink on the light theme. */
+export function Logo({ className = '' }: { className?: string }) {
+  const { theme } = useApp()
+  return <img className={`logo ${className}`} src={`/brand/logos/times-of-um6p_color-${theme === 'light' ? 'light' : 'dark'}.svg`} alt="Times of UM6P" draggable={false} />
 }
 
 const LANGS: { k: Lang; label: string; name: string }[] = [

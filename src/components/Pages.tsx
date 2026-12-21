@@ -1,8 +1,9 @@
-import { ALL_EPS, ARTICLES, DIGEST, EP, SHOWS, START_HERE, TOP10, fmtDate, fullImg, isCollection, isPodcast, latestPerPodcast, newEpisodes, search, show, TOPICS, topicFromSlug, topicSlug } from '../data/catalog'
+import { ALL_EPS, ARTICLES, DIGEST, EP, ORIGINALS, SHOWS, START_HERE, TOP10, fmtDate, fullImg, isCollection, isPodcast, latestPerPodcast, newEpisodes, search, show, TOPICS, topicFromSlug, topicSlug } from '../data/catalog'
 import { useApp } from '../store'
-import { ArticleCard, EpCard, PosterCard, RankCard } from './Cards'
+import { ArticleCard, EpCard, OriginalCard, PosterCard, RankCard } from './Cards'
 import Hero from './Hero'
 import { Icon, Img } from './Media'
+import { Logo } from './Nav'
 import Row from './Row'
 
 function ContinueRow() {
@@ -45,6 +46,11 @@ export function Home() {
       <Hero />
       <div className="rows">
         <ContinueRow />
+        <Row title={t.originals}>
+          {ORIGINALS.map((o) => (
+            <OriginalCard key={o.id} o={o} />
+          ))}
+        </Row>
         <Row title={t.startHere}>
           {START_HERE.map((id) => (
             <EpCard key={id} ep={EP[id]} />
@@ -365,6 +371,7 @@ export function Footer() {
     <footer className="footer">
       <div className="footer-cols">
         <div>
+          <Logo className="footer-logo" />
           <p className="footer-tag">{t.tagline}</p>
           <p className="footer-note">{t.contentLang}</p>
         </div>
