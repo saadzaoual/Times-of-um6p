@@ -1,4 +1,4 @@
-import { ArticleModal, ShowModal } from './components/Modals'
+import { ArticleModal, ShowPanel } from './components/Modals'
 import Nav from './components/Nav'
 import { Footer, Home, MyList, Podcasts, Read, Search, Shows } from './components/Pages'
 import Player from './components/Player'
@@ -36,7 +36,7 @@ function Shell() {
         </main>
         <Footer />
       </div>
-      {app.modal && <ShowModal />}
+      {app.modal && <ShowPanel />}
       {app.article && <ArticleModal />}
       {app.playing && <Player />}
       {app.intro && <Intro />}

@@ -3,7 +3,7 @@ import { useApp } from '../store'
 import { Icon } from './Media'
 
 /** A horizontal row of cards. Native scrolling (trackpads and touch work), round step buttons in the header. */
-export default function Row({ title, children, variant = 'wide', onTitle }: { title: string; children: ReactNode; variant?: 'wide' | 'tall'; onTitle?: () => void }) {
+export default function Row({ title, children, variant = 'wide', onTitle }: { title: string; children: ReactNode; variant?: 'wide' | 'tall' | 'rank'; onTitle?: () => void }) {
   const ref = useRef<HTMLDivElement>(null)
   const { t } = useApp()
   const [atStart, setAtStart] = useState(true)

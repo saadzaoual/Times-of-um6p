@@ -40,11 +40,14 @@ type RawShow = Omit<Show, 'eps'> & { eps: Omit<Episode, 'n' | 'show'>[]; refs?: 
 
 const rawShows = raw.shows as unknown as RawShow[]
 
+// some source descriptions were cut at an abbreviation ("In this episode, Mr."): drop that last fragment
+const whole = (d: string) => d.replace(/([.!?”"])\s+[^.!?]*\b(?:Mr|Mrs|Ms|Dr|Prof)\.$/, '$1')
+
 export const EP: Record<string, Episode> = {}
 export const SHOWS: Show[] = rawShows.map((rs) => {
   const show = { ...rs, eps: [] } as unknown as Show
   show.eps = rs.eps.map((e, i) => {
-    const ep: Episode = { ...e, n: i + 1, show }
+    const ep: Episode = { ...e, desc: whole(e.desc), n: i + 1, show }
     EP[ep.id] = ep
     return ep
   })
@@ -80,9 +83,10 @@ export const fullImg = (u: string) => u.replace(/-\d+x\d+(\.\w+)$/, '$1')
 // Programmes with an official sub-brand: logo (white + Braise letter, for dark
 // backgrounds and images), a 16:9 card visual and a 2:3 poster.
 // The visuals are the brand kit's mock-up images: replace with production photos.
-export type Brand = { logo: string; card: string; poster: string }
+export type Brand = { logo: string; logoInk: string; card: string; poster: string }
 const brand = (logo: string, art: string): Brand => ({
   logo: `/brand/logos/${logo}_color-dark.svg`,
+  logoInk: `/brand/logos/${logo}_color-light.svg`, // for the light page; only live programmes have the file here
   card: `/brand/art/card-${art}.jpg`,
   poster: `/brand/art/poster-${art}.jpg`,
 })
@@ -123,7 +127,7 @@ export const FEATURED: { ep: string; tagline: string; start: number }[] = [
 export const START_HERE = ['nXtWqColvCc', 'OksaBsaGp1E', '9HFPHZnHPyU', 'X5LyJ-E50ws', 'Nl7VnJa8wlI', 'C9oedjX6AuM', 'bimaU6qOgrQ', 'yXrYoAkj77c', 'ijXEvs3SnEo', 'icGE0012zjc']
 
 // Sample ranking for the prototype. At launch this comes from real view counts.
-export const TOP10 = ['0Kl7YqSFXrY', 'nXtWqColvCc', 'hBngHvxAi8I', 'Lan_Mg99kLg', 'OksaBsaGp1E', 'H_pJ_Si-5LA', 'Wc5TvkMyXzQ', '9HFPHZnHPyU', 'ZRmEnDNA62A', 'aNF-t5pbkNk']
+export const TOP5 = ['0Kl7YqSFXrY', 'nXtWqColvCc', 'hBngHvxAi8I', 'Lan_Mg99kLg', 'OksaBsaGp1E']
 
 export const latestPerPodcast = () =>
   SHOWS.filter(isPodcast).map((s) => s.eps[s.eps.length - 1])

@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { Lang } from '../i18n'
 import { drawReplay, play, REPLAY_S } from '../logoMotion'
 import { useApp } from '../store'
+import { lens } from '../liquid'
 import { Icon, useMedia } from './Media'
 
 /** The official Times of UM6P logo: white with the red « of » on dark, ink on the light theme. */
@@ -88,7 +89,7 @@ export default function Nav() {
       </a>
 
       {/* the only navigation for now: the prototype is the home page, in Watch, Shorts or Read */}
-      <div className={`mode-switch is-${app.mode}`} role="tablist" aria-label={t.modeSwitch}>
+      <div ref={lens} className={`mode-switch is-${app.mode}`} role="tablist" aria-label={t.modeSwitch}>
         <span className="mode-thumb" aria-hidden="true" />
         <button role="tab" aria-selected={app.mode === 'watch'} onClick={() => app.switchMode('watch')}>
           {Icon.play}
@@ -139,7 +140,8 @@ export default function Nav() {
           {Icon.sun}
         </button>
 
-        <div className="lang" role="group" aria-label="Language">
+        <div className={`lang is-${app.lang}`} role="group" aria-label="Language">
+          <span className="lang-thumb" aria-hidden="true" />
           {LANGS.map((l) => (
             <button key={l.k} className={app.lang === l.k ? 'on' : ''} onClick={() => app.setLang(l.k)} lang={l.k} title={l.name} aria-pressed={app.lang === l.k}>
               {l.label}

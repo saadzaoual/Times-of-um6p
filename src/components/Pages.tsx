@@ -1,6 +1,6 @@
-import { ALL_EPS, ARTICLES, DIGEST, EP, ORIGINALS, SHOWS, START_HERE, TOP10, fmtDate, fullImg, isCollection, isPodcast, latestPerPodcast, newEpisodes, search, show, TOPICS, topicFromSlug, topicSlug } from '../data/catalog'
+import { ALL_EPS, ARTICLES, DIGEST, EP, ORIGINALS, SHOWS, START_HERE, TOP5, fmtDate, fullImg, isCollection, isPodcast, latestPerPodcast, newEpisodes, search, show, TOPICS, topicFromSlug, topicSlug } from '../data/catalog'
 import { useApp } from '../store'
-import { ArticleCard, EpCard, OriginalCard, PosterCard, RankCard } from './Cards'
+import { ArticleCard, EpCard, OriginalCard, PosterCard, RankCard, RankLeadCard } from './Cards'
 import Hero from './Hero'
 import { Icon, Img } from './Media'
 import { Logo } from './Nav'
@@ -56,9 +56,10 @@ export function Home() {
             <EpCard key={id} ep={EP[id]} />
           ))}
         </Row>
-        <Row title={t.top10} variant="tall">
-          {TOP10.map((id, i) => (
-            <RankCard key={id} ep={EP[id]} rank={i + 1} />
+        <Row title={t.top5} variant="rank">
+          <RankLeadCard ep={EP[TOP5[0]]} />
+          {TOP5.slice(1).map((id, i) => (
+            <RankCard key={id} ep={EP[id]} rank={i + 2} />
           ))}
         </Row>
         <Row title={t.whatsUp}>

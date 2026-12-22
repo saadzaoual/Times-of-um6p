@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { brandOf, EP, FEATURED, fmtDate, isNew, type Episode } from '../data/catalog'
 import { useApp } from '../store'
+import { lens } from '../liquid'
 import { ShowMark } from './Cards'
 import { Icon, Thumb, Trailer, useMedia } from './Media'
 
@@ -103,7 +104,7 @@ export default function Hero() {
             <span className="badge badge-label">{ep.show.kind}</span>
           </span>
           <h1 className="hero-title">
-            <ShowMark show={ep.show} className="hero-mark" />
+            <ShowMark show={ep.show} className="hero-mark" ink={!wide && app.theme === 'light'} />
           </h1>
           <p className="hero-ep">
             {ep.title}
@@ -115,15 +116,24 @@ export default function Hero() {
               {Icon.play}
               {pr && pr.t > 10 ? t.resume : t.play}
             </button>
-            <button className="btn btn-ghost" onClick={() => app.openShow(ep.show, ep)}>
-              {Icon.info}
-              {t.moreInfo}
+            <button className="discover" onClick={() => app.openShow(ep.show, ep)}>
+              {/* a small cube that turns the same way as the billboard */}
+              <span className="discover-cube" aria-hidden="true">
+                <i>
+                  <span>{Icon.chevron}</span>
+                  <span>{Icon.chevron}</span>
+                </i>
+              </span>
+              <span className="discover-text">
+                <b>{t.discover}</b>
+                <span>{t.epCount(ep.show.total ?? ep.show.eps.length)}</span>
+              </span>
             </button>
           </div>
         </div>
 
         {showTrailer && ready && (
-          <button className="round stage-sound" onClick={() => setMuted((m) => !m)} aria-label={muted ? t.mute : t.unmute} title={muted ? t.mute : t.unmute}>
+          <button ref={lens} className="round stage-sound" onClick={() => setMuted((m) => !m)} aria-label={muted ? t.mute : t.unmute} title={muted ? t.mute : t.unmute}>
             {muted ? Icon.soundOff : Icon.soundOn}
           </button>
         )}

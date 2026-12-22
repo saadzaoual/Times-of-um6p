@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { useApp, useStored } from '../store'
-import { Icon } from './Media'
+import { Icon, LIGHT_STOPS, RIBBON_STOPS } from './Media'
+
+const FRAME = { x: 3, y: 3, width: 354, height: 634, rx: 26, pathLength: 1 }
 
 /** Short-format videos. Nothing to play yet: a vertical 9:16 frame draws itself in the ribbon
     gradient and announces them, with the controls a short will have. Like, save and follow are
@@ -47,15 +49,16 @@ export default function Shorts() {
       <div className="reel">
         <svg className="reel-stroke" viewBox="0 0 360 640" aria-hidden="true">
           <defs>
-            {/* same stops as --ribbon in styles.css */}
             <linearGradient id="reel-ribbon" gradientUnits="userSpaceOnUse" x1="0" y1="60" x2="360" y2="580">
-              <stop offset="0" stopColor="#7a1405" />
-              <stop offset="0.4" stopColor="#e63c17" />
-              <stop offset="0.75" stopColor="#f7931e" />
-              <stop offset="1" stopColor="#ffc46b" />
+              {RIBBON_STOPS}
+            </linearGradient>
+            <linearGradient id="reel-light" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="360" y2="640">
+              {LIGHT_STOPS}
             </linearGradient>
           </defs>
-          <rect x="2" y="2" width="356" height="636" rx="26" pathLength={1} stroke="url(#reel-ribbon)" />
+          <rect className="tube tube-body" {...FRAME} stroke="url(#reel-ribbon)" />
+          <rect className="tube tube-light" {...FRAME} stroke="url(#reel-light)" />
+          <rect className="tube tube-spark" {...FRAME} />
         </svg>
 
         <div className="reel-in">

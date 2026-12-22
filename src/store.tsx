@@ -29,7 +29,7 @@ type Ctx = {
   /** Dark is the default; the choice is kept on this device */
   theme: Theme
   setTheme: (t: Theme) => void
-  /** Muted trailers in the hero and the show sheet */
+  /** Muted trailers in the hero */
   autoplay: boolean
   setAutoplay: (on: boolean) => void
   clearProgress: () => void

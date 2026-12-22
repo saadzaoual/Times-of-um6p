@@ -66,6 +66,27 @@ export function Trailer({ id, start = 0, muted, onReady }: { id: string; start?:
   )
 }
 
+/** The stops of --ribbon (styles.css), for gradients drawn inside an SVG. */
+export const RIBBON_STOPS = (
+  <>
+    <stop offset="0" stopColor="#7a1405" />
+    <stop offset="0.4" stopColor="#e63c17" />
+    <stop offset="0.75" stopColor="#f7931e" />
+    <stop offset="1" stopColor="#ffc46b" />
+  </>
+)
+
+/** The thread of light along a glass tube: bright at the top left, answered at the bottom right. */
+export const LIGHT_STOPS = (
+  <>
+    <stop offset="0" stopColor="#fff" stopOpacity="0.95" />
+    <stop offset="0.3" stopColor="#fff" stopOpacity="0.35" />
+    <stop offset="0.55" stopColor="#fff" stopOpacity="0.05" />
+    <stop offset="0.8" stopColor="#fff" stopOpacity="0.4" />
+    <stop offset="1" stopColor="#fff" stopOpacity="0.85" />
+  </>
+)
+
 /** True while the media query matches. */
 export function useMedia(query: string) {
   const [match, setMatch] = useState(() => matchMedia(query).matches)
@@ -100,17 +121,6 @@ export const Icon = {
   check: (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  ),
-  info: (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2" fill="none" />
-      <path d="M12 11v6M12 7.5v.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-    </svg>
-  ),
-  down: (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="m6 9.5 6 6 6-6" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   ),
   chevron: (

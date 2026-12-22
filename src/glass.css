@@ -1,0 +1,191 @@
+/* Liquid glass: the material of every button and gradient.
+
+   Two kinds of piece share one rim of light:
+   - filled: the ribbon gradient as a liquid held in glass (Play, selected options, the user icon);
+   - clear: see-through glass with a ribbon rim, which the liquid floods on hover from the
+     point where the pointer came in (Follow, +, arrows, close).
+   src/liquid.ts writes the pointer position to --mx / --my and bends the video behind the
+   nav switches on computers that can afford it. Slow devices get .is-lite: same look,
+   nothing that repaints by itself. */
+
+@property --lit { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --tide { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+@property --flood { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+
+:root {
+  /* light caught by the edge: strong at the top left, answered at the bottom right */
+  --glass-rim: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.3) 20%, rgba(255, 255, 255, 0) 42%, rgba(255, 255, 255, 0) 60%, rgba(255, 255, 255, 0.35) 84%, rgba(255, 255, 255, 0.8) 100%);
+  --spring: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1);
+  --glide: cubic-bezier(0.3, 1.06, 0.4, 1);
+}
+:root, .theme-dark {
+  --glass-hi: rgba(255, 255, 255, 0.2);
+  --glass-lo: rgba(255, 255, 255, 0.05);
+  --glass-mid: rgba(255, 255, 255, 0.12);
+  --glass-drop: 0 6px 14px -8px rgba(0, 0, 0, 0.8);
+  --well: rgba(70, 70, 70, 0.42);
+  --well-shade: inset 0 2px 5px rgba(0, 0, 0, 0.38), inset 0 -1px 1px rgba(255, 255, 255, 0.12);
+  --well-text: #dedede;
+}
+:root[data-theme='light'], .is-paper {
+  /* on a pale page a white edge would eat the ribbon: keep it to a hint */
+  --glass-rim: linear-gradient(135deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.15) 20%, rgba(255, 255, 255, 0) 42%, rgba(255, 255, 255, 0) 64%, rgba(255, 255, 255, 0.45) 100%);
+  --glass-hi: #ffffff;
+  --glass-lo: rgba(255, 255, 255, 0.5);
+  --glass-mid: rgba(255, 255, 255, 0.85);
+  --glass-drop: 0 5px 12px -6px rgba(28, 28, 27, 0.32);
+  --well: rgba(28, 28, 27, 0.08);
+  --well-shade: inset 0 2px 4px rgba(28, 28, 27, 0.12), inset 0 -1px 1px rgba(255, 255, 255, 0.9);
+  --well-text: #4a4946;
+}
+
+/* ---------- shape: drops and capsules ---------- */
+.btn, .player-next, .intro-skip { border-radius: 999px; }
+.sp-play { border-radius: 50%; }
+.avatar, .discover-cube span { border-radius: 12px; }
+.pick { border-radius: 8px; }
+
+/* ---------- shared by every piece ---------- */
+/* :where keeps this weaker than the absolute positions some of them already have */
+:where(.btn, .round, .player-back, .player-next, .intro-skip, .chip, .seg button, .avatar, .mode-switch, .theme-switch, .lang, .toggle, .pick, .icon-btn) { position: relative; }
+.btn, .round, .player-back, .player-next, .intro-skip, .chip, .seg button, .avatar, .sp-play, .theme-tick, .discover-cube span, .mode-thumb, .theme-thumb, .lang-thumb {
+  isolation: isolate; border: 0;
+  transition: scale 0.7s var(--spring), --lit 0.35s ease, color var(--base) ease, opacity var(--base) var(--ease), transform var(--base) var(--ease);
+}
+/* the rim: a ring cut out of a gradient, so the middle stays see-through */
+.btn::after, .round::after, .player-back::after, .player-next::after, .intro-skip::after, .chip::after, .seg button::after, .avatar::after, .sp-play::after,
+.discover-cube span::after, .mode-thumb::after, .theme-thumb::after, .lang-thumb::after, .mode-switch::after, .theme-switch::after, .lang::after, .toggle::after, .pick::after {
+  content: ''; position: absolute; inset: 0; padding: var(--rim, 1.25px); border-radius: inherit; pointer-events: none;
+  background: var(--rim-ink, var(--glass-rim));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+/* ---------- filled: the ribbon as a liquid ---------- */
+.btn-play, .btn-dark, .round-solid, .avatar, .sp-play, .theme-tick, .seg button.on, .toggle.on, .mode-thumb, .theme-thumb, .lang-thumb, .discover-cube span + span {
+  color: #fff;
+  /* pointer light, gold pooled at the bottom, warm light at the top, then the ribbon itself */
+  background:
+    radial-gradient(circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, var(--lit)) 0, rgba(255, 255, 255, 0) 3.4em),
+    radial-gradient(64% 84% at calc(97% - var(--tide)) 122%, var(--gold) 0, rgba(247, 147, 30, 0.8) 38%, rgba(247, 147, 30, 0) 74%),
+    radial-gradient(58% 74% at calc(10% + var(--tide)) -18%, rgba(255, 150, 105, 0.6) 0, rgba(255, 150, 105, 0) 72%),
+    var(--liquid, var(--ribbon-btn));
+  box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.5), inset 0 -1px 2px rgba(255, 224, 180, 0.45), inset 0 0 9px rgba(255, 255, 255, 0.1), 0 6px 16px -8px rgba(230, 60, 23, 0.85);
+}
+.avatar, .round-solid, .sp-play, .theme-tick, .toggle.on, .discover-cube span + span { --liquid: var(--ribbon); }
+
+/* ---------- clear: glass with a ribbon rim ---------- */
+.btn-ghost, .btn-outline, .round:not(.round-solid), .player-back, .player-next, .intro-skip, .chip, .seg button:not(.on), .discover-cube span:first-child {
+  --rim: 1.5px; --rim-ink: var(--glass-rim), var(--ribbon);
+  background:
+    radial-gradient(circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, var(--lit)) 0, rgba(255, 255, 255, 0) 3em),
+    linear-gradient(165deg, var(--glass-hi) 0%, var(--glass-lo) 52%, var(--glass-mid) 100%);
+  box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.3), inset 0 -6px 9px -6px rgba(247, 147, 30, 0.5), var(--glass-drop);
+}
+.chip, .seg button:not(.on) { --rim: 1px; --rim-ink: var(--glass-rim), linear-gradient(var(--line), var(--line)); }
+/* the liquid that floods it */
+.btn-ghost::before, .btn-outline::before, .round:not(.round-solid)::before, .player-back::before, .player-next::before, .intro-skip::before, .chip::before, .seg button:not(.on)::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(64% 84% at 97% 122%, var(--gold) 0, rgba(247, 147, 30, 0.8) 38%, rgba(247, 147, 30, 0) 74%), var(--ribbon-btn);
+  clip-path: circle(var(--flood) at var(--mx, 50%) var(--my, 50%)); transition: --flood 0.55s var(--ease);
+}
+/* over the video the glass is slightly smoked, so white icons hold on bright frames */
+.stage-sound:not(.round-solid), .discover-cube span:first-child { background-color: rgba(10, 10, 10, 0.34); }
+.stage-sound { -webkit-backdrop-filter: blur(3px) saturate(1.5); backdrop-filter: blur(3px) saturate(1.5); }
+[data-theme='light'] .hero-stage ~ .stage-sound, [data-theme='light'] .stage-sound { color: #fff; }
+
+/* ---------- wells: the tracks the liquid slides in ---------- */
+.mode-switch, .theme-switch, .lang, .toggle:not(.on) {
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, var(--lit)) 0, rgba(255, 255, 255, 0) 5em), var(--well);
+  box-shadow: var(--well-shade); transition: --lit 0.35s ease;
+}
+.mode-switch { -webkit-backdrop-filter: blur(4px) saturate(1.5); backdrop-filter: blur(4px) saturate(1.5); }
+[data-lens] { -webkit-backdrop-filter: var(--lens) blur(1px) saturate(1.6) brightness(1.06); backdrop-filter: var(--lens) blur(1px) saturate(1.6) brightness(1.06); }
+/* a solid nav has nothing to show through the glass: don't pay for the lens */
+.nav.is-scrolled .mode-switch, [data-theme='light'] .mode-switch { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.mode-switch button[aria-selected='false'], .lang button:not(.on), .theme-switch svg { color: var(--well-text); }
+.toggle::after { z-index: 1; }
+.toggle i { background: linear-gradient(160deg, #fff, #f3e9e1); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), inset 0 -2px 3px rgba(230, 60, 23, 0.16); transition: transform 0.55s var(--glide), width 0.3s var(--ease); }
+.toggle:active i { width: 29px; }
+.toggle.on:active i { transform: translateX(15px); }
+
+/* The liquid glides to the chosen option, long and thin on the way, and settles.
+   Each option names its own copy of the keyframes: a new name restarts them. At the ends it is
+   held by the wall, so it trails behind instead of poking out of the track. */
+.mode-thumb, .theme-thumb, .lang-thumb { transition: translate 0.6s var(--glide); }
+.mode-switch.is-watch .mode-thumb, .theme-switch[aria-checked='false'] .theme-thumb, .lang.is-en .lang-thumb { animation: stretch-a 0.6s ease-out; transform-origin: 0 50%; }
+.mode-switch.is-shorts .mode-thumb, .theme-switch[aria-checked='true'] .theme-thumb, .lang.is-fr .lang-thumb { animation: stretch-b 0.6s ease-out; transform-origin: 100% 50%; }
+.mode-switch.is-shorts .mode-thumb { transform-origin: 50% 50%; }
+.mode-switch.is-read .mode-thumb { animation: stretch-c 0.6s ease-out; transform-origin: 100% 50%; }
+@keyframes stretch-a { 24% { scale: 1.26 0.76; } 60% { scale: 0.95 1.05; } }
+@keyframes stretch-b { 24% { scale: 1.26 0.76; } 60% { scale: 0.95 1.05; } }
+@keyframes stretch-c { 24% { scale: 1.26 0.76; } 60% { scale: 0.95 1.05; } }
+.seg button.on { animation: settle 0.6s var(--spring); }
+@keyframes settle { from { scale: 0.9 1.08; } }
+
+/* ---------- touch: swell under the pointer, squash when pressed, spring back ---------- */
+@media (hover: hover) {
+  .btn:hover:not(:disabled), .round:hover:not(:disabled), .player-back:hover, .player-next:hover, .intro-skip:hover, .chip:hover, .avatar:hover { scale: 1.045; --lit: 0.4; }
+  .btn-play:hover:not(:disabled), .btn-dark:hover { --lit: 0.2; } /* words sit under this light */
+  .seg button:hover, .mode-switch:hover, .theme-switch:hover, .lang:hover { --lit: 0.2; }
+  .btn-play:hover, .btn-dark:hover, .round-solid:hover, .avatar:hover { animation: tide 1.7s ease-in-out; }
+  .btn-ghost:hover, .btn-outline:hover, .round:hover:not(:disabled), .player-back:hover, .player-next:hover, .intro-skip:hover, .chip:hover { color: #fff; }
+  .btn-ghost:hover:not(:disabled)::before, .btn-outline:hover::before, .round:hover:not(:disabled)::before, .reel-rail > button:hover .round::before,
+  .player-back:hover::before, .player-next:hover::before, .intro-skip:hover::before, .chip:hover::before { --flood: 150%; }
+  .reel-rail > button:hover .round { color: #fff; scale: 1.045; }
+  .icon-btn:hover { background: linear-gradient(165deg, var(--glass-hi), var(--glass-lo) 52%, var(--glass-mid)); box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.35), var(--glass-drop); }
+}
+.btn:active:not(:disabled), .round:active:not(:disabled), .reel-rail > button:active .round, .player-back:active, .player-next:active, .intro-skip:active, .chip:active, .seg button:active, .avatar:active {
+  scale: 1.05 0.9; transform: none; --lit: 0.35; transition-duration: 0.12s, 0.1s;
+}
+/* a finger has no hover: the press itself lets the liquid in */
+.btn-ghost:active:not(:disabled)::before, .btn-outline:active::before, .round:active:not(:disabled)::before, .reel-rail > button:active .round::before,
+.player-back:active::before, .player-next:active::before, .intro-skip:active::before, .chip:active::before, .seg button:active::before { --flood: 150%; transition-duration: 0.3s; }
+@keyframes tide { 32% { --tide: 46%; } 62% { --tide: 10%; } 82% { --tide: 20%; } }
+
+/* ---------- a glint crosses the main pieces now and then (moves a layer, never repaints) ---------- */
+/* not on the nav switch: moving light there would make its lens redraw on every frame */
+.hero-actions .btn-play, .is-lead .btn-play, .avatar { overflow: hidden; }
+.hero-actions .btn-play::before, .is-lead .btn-play::before, .avatar::before {
+  content: ''; position: absolute; inset-block: 0; left: 0; width: 46%; z-index: -1; pointer-events: none;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.42) 50%, rgba(255, 255, 255, 0) 100%);
+  transform: translateX(-120%); animation: glint 9s ease-in-out 2s infinite;
+}
+.avatar::before { animation-delay: 2.6s; }
+.is-lead .btn-play::before { animation-delay: 5s; }
+@keyframes glint { 0%, 74% { transform: translateX(-120%); } 90%, 100% { transform: translateX(340%); } }
+
+/* ---------- frames and numerals ---------- */
+/* first place of the Top 5, and the channel picture in Shorts: the rim lies over the ribbon */
+.is-lead .tile { background: var(--glass-rim) border-box, var(--ribbon) border-box; box-shadow: 0 14px 34px -18px rgba(230, 60, 23, 0.75); }
+.reel-channel img { background: linear-gradient(#0a0a0a, #0a0a0a) padding-box, var(--glass-rim) border-box, var(--ribbon) border-box; }
+/* numerals and the Shorts frame are bent glass tubes: the ribbon, a thread of light along it,
+   and a spark that runs round the outline */
+.tube { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.rank-num .tube-body { fill: rgba(255, 255, 255, 0.035); stroke-width: 19; }
+.rank-num .tube-light { stroke-width: 5.5; }
+.rank-num .tube-spark { stroke-width: 9; }
+.is-lead .rank-num .tube-body { stroke-width: 15; }
+.is-lead .rank-num .tube-light { stroke-width: 4.4; }
+.is-lead .rank-num .tube-spark { stroke-width: 7; }
+[data-theme='light'] .rank-num .tube-body { fill: rgba(255, 255, 255, 0.5); }
+.tube-spark { stroke: #fff; stroke-dasharray: 0.07 0.93; stroke-dashoffset: 0.07; opacity: 0; }
+.rank-num.is-lit .tube-spark { animation: spark 1.9s cubic-bezier(0.45, 0, 0.25, 1) var(--wait, 0s); }
+@media (hover: hover) { .card-rank:hover .tube-spark { animation: spark-again 1.9s cubic-bezier(0.45, 0, 0.25, 1); } }
+@keyframes spark { 0% { stroke-dashoffset: 0.07; opacity: 0; } 12%, 80% { opacity: 0.95; } 100% { stroke-dashoffset: -0.93; opacity: 0; } }
+@keyframes spark-again { 0% { stroke-dashoffset: 0.07; opacity: 0; } 12%, 80% { opacity: 0.95; } 100% { stroke-dashoffset: -0.93; opacity: 0; } }
+.reel-stroke .tube-body { stroke-width: 5; }
+.reel-stroke .tube-light { stroke-width: 1.5; }
+.reel-stroke .tube-spark { stroke-width: 2.6; stroke-dasharray: 0.09 0.91; animation: spark-frame 8s ease-in-out 1.6s infinite; }
+@keyframes spark-frame { 0% { stroke-dashoffset: 0.09; opacity: 0; } 5%, 32% { opacity: 0.95; } 40%, 100% { stroke-dashoffset: -0.91; opacity: 0; } }
+
+/* ---------- slow devices, and people who ask for less ---------- */
+.is-lite .mode-switch, .is-lite .stage-sound { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.is-lite .mode-switch { --well: rgba(43, 43, 43, 0.82); }
+.is-lite[data-theme='light'] .mode-switch { --well: #e4ded6; }
+.is-lite .btn-play::before, .is-lite .avatar::before, .is-lite .reel-stroke .tube-spark { animation: none; }
+@media (prefers-reduced-transparency: reduce) {
+  .mode-switch, .stage-sound { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  :root, .theme-dark { --glass-hi: #2b2b2b; --glass-lo: #1f1f1f; --glass-mid: #262626; --well: #2b2b2b; }
+  :root[data-theme='light'] { --glass-hi: #fff; --glass-lo: #fff; --glass-mid: #fff; --well: #e4ded6; }
+}
