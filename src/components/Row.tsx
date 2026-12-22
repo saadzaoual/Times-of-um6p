@@ -5,10 +5,9 @@ import { Icon } from './Media'
 /** A horizontal row of cards. Native scrolling (trackpads and touch work), round step buttons in the header. */
 export default function Row({ title, children, variant = 'wide', onTitle }: { title: string; children: ReactNode; variant?: 'wide' | 'tall'; onTitle?: () => void }) {
   const ref = useRef<HTMLDivElement>(null)
-  const { t, lang } = useApp()
+  const { t } = useApp()
   const [atStart, setAtStart] = useState(true)
   const [atEnd, setAtEnd] = useState(false)
-  const rtl = lang === 'ar'
 
   useEffect(() => {
     const el = ref.current!
@@ -30,7 +29,7 @@ export default function Row({ title, children, variant = 'wide', onTitle }: { ti
 
   const step = (dir: 1 | -1) => {
     const el = ref.current!
-    el.scrollBy({ left: el.clientWidth * 0.8 * dir * (rtl ? -1 : 1), behavior: 'smooth' })
+    el.scrollBy({ left: el.clientWidth * 0.8 * dir, behavior: 'smooth' })
   }
 
   return (

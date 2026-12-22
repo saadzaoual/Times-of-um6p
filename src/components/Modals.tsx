@@ -228,7 +228,10 @@ export function ArticleModal() {
   const film = a.video ? EP[a.video] : null
   const related = ARTICLES.filter((x) => x.id !== a.id && (x.topic === a.topic || (a.series && x.series === a.series))).slice(0, 3)
   const ref = useRef<HTMLDivElement>(null)
-  useEffect(() => ref.current?.closest('.overlay')?.scrollTo({ top: 0 }), [a])
+  useEffect(() => {
+    // braces matter: scrollTo returns a promise in current Chrome, and React would take it for a cleanup
+    ref.current?.closest('.overlay')?.scrollTo({ top: 0 })
+  }, [a])
 
   return (
     <Overlay onClose={app.closeModal} className="is-paper">
@@ -244,10 +247,10 @@ export function ArticleModal() {
             <span>{a.series ?? a.topic}</span>
             <time dateTime={a.date}>{fmtDate(a.date, lang)}</time>
           </div>
-          <h2 className="paper-title" dir="ltr">
+          <h2 className="paper-title">
             {a.title}
           </h2>
-          <p className="paper-lede" dir="ltr">
+          <p className="paper-lede">
             {a.excerpt}
           </p>
           <div className="paper-actions">
@@ -284,7 +287,7 @@ function RelatedStory({ a }: { a: Article }) {
         <Img src={a.img} fallback={fullImg(a.img)} alt="" />
       </span>
       <span className="related-topic">{a.series ?? a.topic}</span>
-      <b dir="ltr">{a.cardTitle}</b>
+      <b>{a.cardTitle}</b>
     </button>
   )
 }

@@ -72,11 +72,6 @@ export function Home() {
             <PosterCard key={s.id} show={s} />
           ))}
         </Row>
-        <Row title={t.nobel}>
-          {show('inside-the-square').eps.map((e) => (
-            <EpCard key={e.id} ep={e} />
-          ))}
-        </Row>
         <Row title={t.stories} onTitle={() => go('read')}>
           {ARTICLES.slice(0, 14).map((a) => (
             <ArticleCard key={a.id} a={a} />
@@ -222,8 +217,8 @@ export function Read() {
             {Icon.read}
             {lead.series ?? lead.topic}
           </span>
-          <h1 className="read-lead-title" dir="ltr">{lead.cardTitle}</h1>
-          <p className="hero-tagline" dir="ltr">{lead.excerpt}</p>
+          <h1 className="read-lead-title">{lead.cardTitle}</h1>
+          <p className="hero-tagline">{lead.excerpt}</p>
           <div className="hero-actions">
             <button className="btn btn-play" onClick={() => app.openArticle(lead)}>
               {Icon.read}
@@ -243,7 +238,7 @@ export function Read() {
             <li key={d.t}>
               <a href="https://um6p.ma/en/news" target="_blank" rel="noreferrer">
                 <span className="digest-kind">{d.k}</span>
-                <span dir="ltr">{d.t}</span>
+                <span>{d.t}</span>
               </a>
             </li>
           ))}

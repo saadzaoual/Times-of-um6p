@@ -1,4 +1,3 @@
-import { flushSync } from 'react-dom'
 import type { Lang } from '../i18n'
 import { useApp, type Theme } from '../store'
 import { Icon } from './Media'
@@ -6,7 +5,6 @@ import { Icon } from './Media'
 const LANGS: { k: Lang; name: string }[] = [
   { k: 'en', name: 'English' },
   { k: 'fr', name: 'Français' },
-  { k: 'ar', name: 'العربية' },
 ]
 
 /** A small picture of the home page in each theme, so the choice is visible before it is made. */
@@ -40,14 +38,6 @@ export default function Settings() {
   // same rule as the Continue watching row
   const inProgress = Object.values(app.progress).filter((p) => p.t > 10 && (!p.d || p.t / p.d < 0.95)).length
 
-  // cross-fade between themes where the browser supports it
-  const pickTheme = (th: Theme) => {
-    if (th === app.theme) return
-    const run = () => flushSync(() => app.setTheme(th))
-    if (!('startViewTransition' in document) || matchMedia('(prefers-reduced-motion: reduce)').matches) run()
-    else document.startViewTransition(run)
-  }
-
   return (
     <div className="page settings">
       <div className="page-head">
@@ -67,7 +57,7 @@ export default function Settings() {
                 {(['dark', 'light'] as Theme[]).map((th) => {
                   const on = app.theme === th
                   return (
-                    <button key={th} role="radio" aria-checked={on} className={`theme-pick ${on ? 'on' : ''}`} onClick={() => pickTheme(th)}>
+                    <button key={th} role="radio" aria-checked={on} className={`theme-pick ${on ? 'on' : ''}`} onClick={() => !on && app.setTheme(th)}>
                       <ThemeMock theme={th} />
                       <span className="theme-name">
                         {th === 'dark' ? t.dark : t.light}

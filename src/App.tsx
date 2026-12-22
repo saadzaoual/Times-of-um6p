@@ -2,7 +2,9 @@ import { ArticleModal, ShowModal } from './components/Modals'
 import Nav from './components/Nav'
 import { Footer, Home, MyList, Podcasts, Read, Search, Shows } from './components/Pages'
 import Player from './components/Player'
+import Intro from './components/Intro'
 import Settings from './components/Settings'
+import Shorts from './components/Shorts'
 import { AppProvider, useApp } from './store'
 
 function Shell() {
@@ -22,6 +24,8 @@ function Shell() {
             <Podcasts />
           ) : app.route === 'read' ? (
             <Read />
+          ) : app.route === 'shorts' ? (
+            <Shorts />
           ) : app.route === 'list' ? (
             <MyList />
           ) : app.route === 'settings' ? (
@@ -35,6 +39,7 @@ function Shell() {
       {app.modal && <ShowModal />}
       {app.article && <ArticleModal />}
       {app.playing && <Player />}
+      {app.intro && <Intro />}
     </>
   )
 }

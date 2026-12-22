@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { Lang } from '../i18n'
+import { drawReplay, play, REPLAY_S } from '../logoMotion'
 import { useApp } from '../store'
-import { Icon } from './Media'
+import { Icon, useMedia } from './Media'
 
 /** The official Times of UM6P logo: white with the red « of » on dark, ink on the light theme. */
 export function Logo({ className = '' }: { className?: string }) {
@@ -9,10 +10,47 @@ export function Logo({ className = '' }: { className?: string }) {
   return <img className={`logo ${className}`} src={`/brand/logos/times-of-um6p_color-${theme === 'light' ? 'light' : 'dark'}.svg`} alt="Times of UM6P" draggable={false} />
 }
 
+/** Seconds between two replays of the nav logo's animation */
+const REPLAY_EVERY_S = 20
+/** The canvas is this much larger than the logo on each side, so outlines are not cut (px) */
+const PAD = 3
+
+/** The nav logo. Now and then it redraws itself; the rest of the time it is the plain SVG.
+    It stays still during the intro, in a sheet or the player, in a hidden tab, and for
+    people who ask for reduced motion. */
+function NavLogo() {
+  const app = useApp()
+  const reduced = useMedia('(prefers-reduced-motion: reduce)')
+  const calm = !reduced && !app.intro && !app.modal && !app.article && !app.playing
+  const [moving, setMoving] = useState(false)
+  const canvas = useRef<HTMLCanvasElement>(null)
+
+  useEffect(() => {
+    if (!calm) return
+    const id = setInterval(() => !document.hidden && setMoving(true), REPLAY_EVERY_S * 1000)
+    return () => {
+      clearInterval(id)
+      setMoving(false)
+    }
+  }, [calm])
+
+  useLayoutEffect(() => {
+    if (!moving) return
+    const c = canvas.current!
+    return play(c, REPLAY_S, (ctx, W, H, t) => drawReplay(ctx, W, H, t, getComputedStyle(c).color, PAD), () => setMoving(false))
+  }, [moving])
+
+  return (
+    <span className={`logo-live ${moving ? 'is-moving' : ''}`}>
+      <Logo />
+      {moving && <canvas ref={canvas} aria-hidden="true" />}
+    </span>
+  )
+}
+
 const LANGS: { k: Lang; label: string; name: string }[] = [
   { k: 'en', label: 'EN', name: 'English' },
   { k: 'fr', label: 'FR', name: 'Français' },
-  { k: 'ar', label: 'ع', name: 'العربية' },
 ]
 
 export default function Nav() {
@@ -46,15 +84,19 @@ export default function Nav() {
   return (
     <header className={`nav ${solid || searching ? 'is-scrolled' : ''}`}>
       <a href="#/" className="nav-logo" onClick={(e) => { e.preventDefault(); app.go('home') }}>
-        <Logo />
+        <NavLogo />
       </a>
 
-      {/* the only navigation for now: the prototype is the home page, in Watch or Read */}
+      {/* the only navigation for now: the prototype is the home page, in Watch, Shorts or Read */}
       <div className={`mode-switch is-${app.mode}`} role="tablist" aria-label={t.modeSwitch}>
         <span className="mode-thumb" aria-hidden="true" />
         <button role="tab" aria-selected={app.mode === 'watch'} onClick={() => app.switchMode('watch')}>
           {Icon.play}
           {t.watch}
+        </button>
+        <button role="tab" aria-selected={app.mode === 'shorts'} onClick={() => app.switchMode('shorts')}>
+          {Icon.shorts}
+          {t.shorts}
         </button>
         <button role="tab" aria-selected={app.mode === 'read'} onClick={() => app.switchMode('read')}>
           {Icon.read}
@@ -91,6 +133,12 @@ export default function Nav() {
           )}
         </div>
 
+        <button role="switch" aria-checked={app.theme === 'light'} aria-label={t.lightMode} className="theme-switch" onClick={() => app.setTheme(app.theme === 'light' ? 'dark' : 'light')}>
+          <span className="theme-thumb" aria-hidden="true" />
+          {Icon.moon}
+          {Icon.sun}
+        </button>
+
         <div className="lang" role="group" aria-label="Language">
           {LANGS.map((l) => (
             <button key={l.k} className={app.lang === l.k ? 'on' : ''} onClick={() => app.setLang(l.k)} lang={l.k} title={l.name} aria-pressed={app.lang === l.k}>
@@ -122,6 +170,15 @@ export default function Nav() {
               >
                 {Icon.settings}
                 {t.settings}
+              </button>
+              <button
+                onClick={() => {
+                  setMenu(false)
+                  app.playIntro()
+                }}
+              >
+                {Icon.play}
+                {t.replayIntro}
               </button>
             </div>
           )}

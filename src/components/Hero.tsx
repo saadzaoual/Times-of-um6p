@@ -34,7 +34,7 @@ export default function Hero() {
   const i = mod(step, N)
   const slide = FEATURED[i]
   const ep = EP[slide.ep]
-  const paused = !!app.modal || !!app.article || !!app.playing || app.searchQ !== null || !visible
+  const paused = app.intro || !!app.modal || !!app.article || !!app.playing || app.searchQ !== null || !visible
   const turnBy = (d: number) => setStep((s) => s + d)
   const goTo = (k: number) => {
     let d = k - i

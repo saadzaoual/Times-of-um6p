@@ -146,6 +146,43 @@ export const Icon = {
       <path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" />
     </svg>
   ),
+  heart: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinejoin="round" />
+    </svg>
+  ),
+  comment: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 4.5c4.7 0 8.5 3.2 8.5 7.2s-3.8 7.2-8.5 7.2c-1 0-2-.15-2.9-.42L4.5 20l1.3-3.7A6.7 6.7 0 0 1 3.5 11.7c0-4 3.8-7.2 8.5-7.2z" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinejoin="round" />
+    </svg>
+  ),
+  share: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.5 4 3.8 9.8l6.7 3.2m10-9-5.8 16.5-4.2-7.5m10-9-10 9" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  ),
+  bookmark: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6.5 4.5h11V20L12 15.8 6.5 20z" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinejoin="round" />
+    </svg>
+  ),
+  shorts: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="6" y="3" width="12" height="18" rx="3" stroke="currentColor" strokeWidth="1.8" fill="none" />
+      <path d="M10.4 9v6l4.6-3z" fill="currentColor" />
+    </svg>
+  ),
+  moon: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z" fill="currentColor" />
+    </svg>
+  ),
+  sun: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="4.2" fill="currentColor" />
+      <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  ),
   read: (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M4 5.5h6a2 2 0 0 1 2 2V19a2 2 0 0 0-2-2H4zM20 5.5h-6a2 2 0 0 0-2 2V19a2 2 0 0 1 2-2h6z" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinejoin="round" />

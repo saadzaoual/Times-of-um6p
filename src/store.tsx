@@ -1,13 +1,14 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { flushSync } from 'react-dom'
 import { STRINGS, type Lang, type Strings } from './i18n'
 import type { Article, Episode, Show } from './data/catalog'
 
 export type Progress = Record<string, { t: number; d: number; at: number }>
-export type Route = 'home' | 'shows' | 'podcasts' | 'read' | 'list' | 'settings'
-export type Mode = 'watch' | 'read'
+export type Route = 'home' | 'shows' | 'podcasts' | 'read' | 'shorts' | 'list' | 'settings'
+export type Mode = 'watch' | 'shorts' | 'read'
 export type Theme = 'dark' | 'light'
 
-function useStored<T>(key: string, init: T) {
+export function useStored<T>(key: string, init: T) {
   const [v, setV] = useState<T>(() => {
     try {
       const s = localStorage.getItem(key)
@@ -33,13 +34,17 @@ type Ctx = {
   setAutoplay: (on: boolean) => void
   clearProgress: () => void
   clearList: () => void
+  /** The Times of UM6P logo intro: plays once per browser session, replayable from the profile menu */
+  intro: boolean
+  playIntro: () => void
+  closeIntro: () => void
   t: Strings
   route: Route
   /** Read topic slug when the route is 'read', e.g. 'science-research'; null for all stories */
   topic: string | null
   mode: Mode
   go: (r: Route, topic?: string | null) => void
-  /** The Watch / Read switch: from Read, Watch returns to the last Watch page; elsewhere it goes home */
+  /** The Watch / Shorts / Read switch: from Shorts or Read, Watch returns to the last Watch page; elsewhere it goes home */
   switchMode: (m: Mode) => void
   list: string[] // "show:<id>" or "ep:<id>"
   toggleList: (key: string) => void
@@ -61,20 +66,38 @@ export const useApp = () => useContext(AppCtx)
 
 const readRoute = (): { route: Route; topic: string | null } => {
   const [r, topic] = location.hash.replace(/^#\/?/, '').split('/')
-  const route = (['shows', 'podcasts', 'read', 'list', 'settings'].includes(r) ? r : 'home') as Route
+  const route = (['shows', 'podcasts', 'read', 'shorts', 'list', 'settings'].includes(r) ? r : 'home') as Route
   return { route, topic: route === 'read' && topic ? topic : null }
 }
 
 export function AppProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useStored<Lang>('tou.lang', 'en')
+  const [savedLang, setLang] = useStored<Lang>('tou.lang', 'en')
+  // a language saved by an earlier version may no longer exist
+  const lang: Lang = savedLang in STRINGS ? savedLang : 'en'
   const [theme, setThemeState] = useStored<Theme>('tou.theme', 'dark')
   const [autoplay, setAutoplay] = useStored<boolean>('tou.autoplay', true)
+  const [intro, setIntro] = useState(() => {
+    try {
+      return !sessionStorage.getItem('tou.intro')
+    } catch {
+      return true
+    }
+  })
+  const playIntro = useCallback(() => setIntro(true), [])
+  const closeIntro = useCallback(() => {
+    setIntro(false)
+    try {
+      sessionStorage.setItem('tou.intro', '1')
+    } catch {
+      /* private mode: the intro just plays again next load */
+    }
+  }, [])
   const [list, setList] = useStored<string[]>('tou.list', [])
   const [progress, setProgress] = useStored<Progress>('tou.progress', {})
   const [loc, setLoc] = useState(readRoute)
   const { route, topic } = loc
-  const lastWatch = useRef<Route>(route === 'read' ? 'home' : route)
-  if (route !== 'read' && route !== 'settings') lastWatch.current = route
+  const lastWatch = useRef<Route>(route === 'read' || route === 'shorts' ? 'home' : route)
+  if (route !== 'read' && route !== 'shorts' && route !== 'settings') lastWatch.current = route
   const [modal, setModal] = useState<Ctx['modal']>(null)
   const [article, setArticle] = useState<Article | null>(null)
   const [playing, setPlaying] = useState<Episode | null>(null)
@@ -88,18 +111,30 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = lang
-    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'
   }, [lang])
 
-  // the attribute is set right away (not in an effect) so a view transition can capture the new theme
+  // cross-fades where the browser can; the attribute is set right away (not in an effect) so the
+  // view transition captures the new theme
   const setTheme = useCallback(
     (th: Theme) => {
-      applyTheme(th)
-      setThemeState(th)
+      const run = () =>
+        flushSync(() => {
+          applyTheme(th)
+          setThemeState(th)
+        })
+      if (!('startViewTransition' in document) || matchMedia('(prefers-reduced-motion: reduce)').matches) return run()
+      // the nav's own slow fade would lag behind the page and look grey for a moment
+      const root = document.documentElement
+      root.classList.add('is-theming')
+      const fade = document.startViewTransition(run)
+      fade.ready.catch(() => {}) // skipped, e.g. in a hidden tab: the theme still changes
+      fade.finished.catch(() => {}).then(() => root.classList.remove('is-theming'))
     },
     [setThemeState],
   )
-  useEffect(() => applyTheme(theme), [theme])
+  useEffect(() => {
+    applyTheme(theme)
+  }, [theme])
 
   const go = useCallback((r: Route, tp: string | null = null) => {
     location.hash = r === 'home' ? '/' : '/' + r + (r === 'read' && tp ? '/' + tp : '')
@@ -126,13 +161,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
       autoplay,
       setAutoplay,
       clearProgress: () => setProgress({}),
+      intro,
+      playIntro,
+      closeIntro,
       clearList: () => setList([]),
       t: STRINGS[lang],
       route,
       topic,
-      mode: route === 'read' ? 'read' : 'watch',
+      mode: route === 'read' || route === 'shorts' ? route : 'watch',
       go,
-      switchMode: (m) => go(m === 'read' ? 'read' : route === 'read' ? lastWatch.current : 'home'),
+      switchMode: (m) => go(m !== 'watch' ? m : route === 'read' || route === 'shorts' ? lastWatch.current : 'home'),
       list,
       toggleList,
       progress,
@@ -156,7 +194,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       searchQ,
       setSearchQ,
     }),
-    [lang, setLang, theme, setTheme, autoplay, setAutoplay, setProgress, setList, route, topic, go, list, toggleList, progress, saveProgress, modal, article, playing, searchQ],
+    [lang, setLang, theme, setTheme, autoplay, setAutoplay, intro, playIntro, closeIntro, setProgress, setList, route, topic, go, list, toggleList, progress, saveProgress, modal, article, playing, searchQ],
   )
 
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>

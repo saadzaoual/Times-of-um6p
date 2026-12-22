@@ -141,7 +141,7 @@ export const relatedArticles = (s: Show, n = 4) => {
 
 export const fmtDate = (d: string, lang = 'en') => {
   if (!d) return ''
-  const loc = lang === 'ar' ? 'ar-MA' : lang === 'fr' ? 'fr-FR' : 'en-GB'
+  const loc = lang === 'fr' ? 'fr-FR' : 'en-GB'
   return new Date(d).toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' })
 }
 export const isNew = (d: string) => !!d && Date.now() - new Date(d).getTime() < 1000 * 60 * 60 * 24 * 45
