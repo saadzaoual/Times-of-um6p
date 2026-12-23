@@ -3,27 +3,32 @@ import { thumb } from '../data/catalog'
 
 /** YouTube thumbnail: tries the HD frame, falls back to the HQ one when a video has no HD frame. */
 export function Thumb({ id, alt = '', className, eager }: { id: string; alt?: string; className?: string; eager?: boolean }) {
-  const [src, setSrc] = useState(thumb(id, 'max'))
+  // remember which video had no HD frame, not the address: the same <img> can be handed another video
+  const [noHd, setNoHd] = useState<string | null>(null)
+  const hd = noHd !== id
   return (
     <img
       // the hq fallback is 4:3 with black bars: .is-letterbox lets tall frames crop them
-      className={`${className ?? ''}${src.includes('maxres') ? '' : ' is-letterbox'}`.trim() || undefined}
-      src={src}
+      className={`${className ?? ''}${hd ? '' : ' is-letterbox'}`.trim() || undefined}
+      // a new element per video, so the previous picture never lingers while the next one loads
+      key={id}
+      src={thumb(id, hd ? 'max' : 'hq')}
       alt={alt}
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
       onLoad={(e) => {
         // YouTube serves a 120px grey placeholder when maxres is missing
-        if ((e.target as HTMLImageElement).naturalWidth <= 120 && src.includes('maxres')) setSrc(thumb(id, 'hq'))
+        if (hd && e.currentTarget.naturalWidth <= 120) setNoHd(id)
       }}
-      onError={() => src.includes('maxres') && setSrc(thumb(id, 'hq'))}
+      onError={() => hd && setNoHd(id)}
     />
   )
 }
 
 export function Img(props: ImgHTMLAttributes<HTMLImageElement> & { fallback?: string }) {
   const { fallback, ...rest } = props
-  const [failed, setFailed] = useState(false)
+  const [bad, setBad] = useState<string | undefined>()
+  const failed = bad !== undefined && bad === rest.src
   if (failed && !fallback) return <div className={`img-missing ${rest.className ?? ''}`} />
   return (
     <img
@@ -31,7 +36,7 @@ export function Img(props: ImgHTMLAttributes<HTMLImageElement> & { fallback?: st
       decoding="async"
       {...rest}
       src={failed && fallback ? fallback : rest.src}
-      onError={() => setFailed(true)}
+      onError={() => setBad(rest.src)}
     />
   )
 }
@@ -176,7 +181,7 @@ export const Icon = {
       <path d="M6.5 4.5h11V20L12 15.8 6.5 20z" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinejoin="round" />
     </svg>
   ),
-  shorts: (
+  minutes: (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <rect x="6" y="3" width="12" height="18" rx="3" stroke="currentColor" strokeWidth="1.8" fill="none" />
       <path d="M10.4 9v6l4.6-3z" fill="currentColor" />

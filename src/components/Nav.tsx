@@ -22,7 +22,7 @@ const PAD = 3
 function NavLogo() {
   const app = useApp()
   const reduced = useMedia('(prefers-reduced-motion: reduce)')
-  const calm = !reduced && !app.intro && !app.modal && !app.article && !app.playing
+  const calm = !reduced && !app.intro && !app.modal && !app.article && !app.playing && app.searchQ === null
   const [moving, setMoving] = useState(false)
   const canvas = useRef<HTMLCanvasElement>(null)
 
@@ -59,8 +59,6 @@ export default function Nav() {
   const { t } = app
   const [solid, setSolid] = useState(false)
   const [menu, setMenu] = useState(false)
-  const input = useRef<HTMLInputElement>(null)
-  const searching = app.searchQ !== null
 
   useEffect(() => {
     const on = () => setSolid(scrollY > 8)
@@ -72,10 +70,9 @@ export default function Nav() {
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement).tagName
-      if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA') {
+      if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA' && app.searchQ === null && !app.modal && !app.article && !app.playing) {
         e.preventDefault()
-        app.setSearchQ(app.searchQ ?? '')
-        setTimeout(() => input.current?.focus(), 0)
+        app.setSearchQ('')
       }
     }
     addEventListener('keydown', on)
@@ -83,21 +80,21 @@ export default function Nav() {
   }, [app])
 
   return (
-    <header className={`nav ${solid || searching ? 'is-scrolled' : ''}`}>
+    <header className={`nav ${solid ? 'is-scrolled' : ''}`}>
       <a href="#/" className="nav-logo" onClick={(e) => { e.preventDefault(); app.go('home') }}>
         <NavLogo />
       </a>
 
-      {/* the only navigation for now: the prototype is the home page, in Watch, Shorts or Read */}
+      {/* the only navigation for now: the prototype is the home page, in Watch, Minutes or Read */}
       <div ref={lens} className={`mode-switch is-${app.mode}`} role="tablist" aria-label={t.modeSwitch}>
         <span className="mode-thumb" aria-hidden="true" />
         <button role="tab" aria-selected={app.mode === 'watch'} onClick={() => app.switchMode('watch')}>
           {Icon.play}
           {t.watch}
         </button>
-        <button role="tab" aria-selected={app.mode === 'shorts'} onClick={() => app.switchMode('shorts')}>
-          {Icon.shorts}
-          {t.shorts}
+        <button role="tab" aria-selected={app.mode === 'minutes'} onClick={() => app.switchMode('minutes')}>
+          {Icon.minutes}
+          {t.minutes}
         </button>
         <button role="tab" aria-selected={app.mode === 'read'} onClick={() => app.switchMode('read')}>
           {Icon.read}
@@ -106,33 +103,10 @@ export default function Nav() {
       </div>
 
       <div className="nav-tools">
-        <div className={`search-box ${searching ? 'open' : ''}`}>
-          <button
-            className="icon-btn"
-            aria-label={t.search}
-            onClick={() => {
-              if (!searching) app.setSearchQ('')
-              setTimeout(() => input.current?.focus(), 0)
-            }}
-          >
-            {Icon.search}
-          </button>
-          <input
-            ref={input}
-            value={app.searchQ ?? ''}
-            placeholder={t.searchPh}
-            aria-label={t.search}
-            tabIndex={searching ? 0 : -1}
-            onChange={(e) => app.setSearchQ(e.target.value)}
-            onKeyDown={(e) => e.key === 'Escape' && app.setSearchQ(null)}
-            onBlur={(e) => !e.target.value && app.setSearchQ(null)}
-          />
-          {searching && (
-            <button className="icon-btn small" aria-label={t.close} onMouseDown={(e) => e.preventDefault()} onClick={() => app.setSearchQ(null)}>
-              {Icon.close}
-            </button>
-          )}
-        </div>
+        <button className="btn btn-small btn-ghost nav-search" aria-label={t.search} title={`${t.search} (/)`} onClick={() => app.setSearchQ('')}>
+          {Icon.search}
+          <span>{t.search}</span>
+        </button>
 
         <button role="switch" aria-checked={app.theme === 'light'} aria-label={t.lightMode} className="theme-switch" onClick={() => app.setTheme(app.theme === 'light' ? 'dark' : 'light')}>
           <span className="theme-thumb" aria-hidden="true" />

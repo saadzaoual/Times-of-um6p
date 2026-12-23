@@ -11,7 +11,7 @@ const nav = navigator as Navigator & { deviceMemory?: number }
 export const lite = (nav.hardwareConcurrency ?? 8) <= 4 || (nav.deviceMemory ?? 8) <= 4
 
 const PIECES =
-  '.btn, .round, .player-back, .player-next, .intro-skip, .chip, .seg button, .avatar, .mode-switch, .theme-switch, .lang'
+  '.btn, .round, .more-tile, .player-back, .player-next, .intro-skip, .chip, .seg button, .avatar, .mode-switch, .theme-switch, .lang'
 
 export function startLiquid() {
   document.documentElement.classList.toggle('is-lite', lite)

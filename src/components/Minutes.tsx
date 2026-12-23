@@ -4,12 +4,12 @@ import { Icon, LIGHT_STOPS, RIBBON_STOPS } from './Media'
 
 const FRAME = { x: 3, y: 3, width: 354, height: 634, rx: 26, pathLength: 1 }
 
-/** Short-format videos. Nothing to play yet: a vertical 9:16 frame draws itself in the ribbon
-    gradient and announces them, with the controls a short will have. Like, save and follow are
+/** Minutes: the short-format videos of Times of UM6P. Nothing to play yet: a vertical 9:16 frame draws itself in the ribbon
+    gradient and announces them, with the controls a video will have. Like, save and follow are
     kept on this device until there are accounts; no counts are shown because there are none. */
-export default function Shorts() {
+export default function Minutes() {
   const { t } = useApp()
-  const [mine, setMine] = useStored('tou.shorts', { like: false, save: false, follow: false })
+  const [mine, setMine] = useStored('tou.shorts', /* the name before Minutes: keeps what visitors already liked */ { like: false, save: false, follow: false })
   const [comments, setComments] = useState(false)
   const [copied, setCopied] = useState(false)
   const commentBtn = useRef<HTMLButtonElement>(null)
@@ -34,7 +34,7 @@ export default function Shorts() {
 
   const share = async () => {
     try {
-      if (navigator.share) await navigator.share({ title: 'UM6P Shorts', url: location.href })
+      if (navigator.share) await navigator.share({ title: 'UM6P Minutes', url: location.href })
       else {
         await navigator.clipboard.writeText(location.href)
         setCopied(true)
@@ -45,7 +45,7 @@ export default function Shorts() {
   }
 
   return (
-    <section className="shorts">
+    <section className="minutes">
       <div className="reel">
         <svg className="reel-stroke" viewBox="0 0 360 640" aria-hidden="true">
           <defs>
@@ -66,7 +66,7 @@ export default function Shorts() {
             <h1>
               UM6P
               <br />
-              Shorts
+              Minutes
             </h1>
             <p>{t.comingSoon}</p>
           </div>
@@ -79,7 +79,7 @@ export default function Shorts() {
                 {mine.follow ? t.following : t.follow}
               </button>
             </div>
-            <p>{t.shortsCaption}</p>
+            <p>{t.minutesCaption}</p>
           </div>
 
           <div className="reel-rail">

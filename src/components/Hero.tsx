@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { brandOf, EP, FEATURED, fmtDate, isNew, type Episode } from '../data/catalog'
+import { brandOf, EP, FEATURED, isNew, type Episode } from '../data/catalog'
 import { useApp } from '../store'
 import { lens } from '../liquid'
 import { ShowMark } from './Cards'
@@ -23,7 +23,7 @@ function Still({ ep, eager }: { ep: Episode; eager?: boolean }) {
 
 export default function Hero() {
   const app = useApp()
-  const { t, lang } = app
+  const { t } = app
   const [step, setStep] = useState(0)
   const [trailer, setTrailer] = useState(false)
   const [ready, setReady] = useState(false)
@@ -108,7 +108,6 @@ export default function Hero() {
           </h1>
           <p className="hero-ep">
             {ep.title}
-            {ep.date && ep.show.id !== 'whats-up' && <span className="hero-date">{fmtDate(ep.date, lang)}</span>}
           </p>
           <p className="hero-tagline">{slide.tagline}</p>
           <div className="hero-actions">

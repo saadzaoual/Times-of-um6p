@@ -1,10 +1,11 @@
-import { ALL_EPS, ARTICLES, DIGEST, EP, ORIGINALS, SHOWS, START_HERE, TOP5, fmtDate, fullImg, isCollection, isPodcast, latestPerPodcast, newEpisodes, search, show, TOPICS, topicFromSlug, topicSlug } from '../data/catalog'
+import { ARTICLES, EP, ORIGINALS, SHOWS, START_HERE, TOP5, freshPicker, isCollection, isPodcast, latestPerPodcast, newEpisodes, show, type Episode } from '../data/catalog'
 import { useApp } from '../store'
-import { ArticleCard, EpCard, OriginalCard, PosterCard, RankCard, RankLeadCard } from './Cards'
+import { EpCard, OriginalCard, PosterCard } from './Cards'
+import { StoriesToRead } from './Feature'
 import Hero from './Hero'
-import { Icon, Img } from './Media'
 import { Logo } from './Nav'
-import Row from './Row'
+import Row, { SHOWN } from './Row'
+import Top5 from './Top5'
 
 function ContinueRow() {
   const app = useApp()
@@ -39,8 +40,13 @@ function ListRow() {
 
 export function Home() {
   const { t, go } = useApp()
-  const whatsUp = [...show('whats-up').eps].reverse()
-  const empower = show('empower')
+  const eps = (list: Episode[], showShow = true) => list.map((e) => <EpCard key={e.id} ep={e} showShow={showShow} />)
+  // the ranking has to be complete, so the rows work around it
+  const fresh = freshPicker(SHOWN, TOP5)
+  const newest = fresh(newEpisodes(), 2)
+  const water = fresh(show('empower').eps.filter((e) => e.s?.startsWith('Water')))
+  const archive = fresh(show('archive').eps)
+  const specials = fresh(show('specials').eps)
   return (
     <>
       <Hero />
@@ -51,67 +57,33 @@ export function Home() {
             <OriginalCard key={o.id} o={o} />
           ))}
         </Row>
-        <Row title={t.startHere}>
-          {START_HERE.map((id) => (
-            <EpCard key={id} ep={EP[id]} />
-          ))}
-        </Row>
-        <Row title={t.top5} variant="rank">
-          <RankLeadCard ep={EP[TOP5[0]]} />
-          {TOP5.slice(1).map((id, i) => (
-            <RankCard key={id} ep={EP[id]} rank={i + 2} />
-          ))}
-        </Row>
-        <Row title={t.whatsUp}>
-          {whatsUp.map((e) => (
-            <EpCard key={e.id} ep={e} showShow={false} />
-          ))}
-        </Row>
+        <Row
+          tabs={[
+            { label: t.newEpisodes, cards: eps(newest.eps), shown: newest.shown },
+            { label: t.startHere, cards: eps(START_HERE.map((id) => EP[id])), shown: SHOWN },
+          ]}
+        />
+        <Top5 />
+        <StoriesToRead articles={ARTICLES.slice(0, 5)} />
+        <Row
+          tabs={[
+            { label: t.water, cards: eps(water.eps), shown: water.shown },
+            { label: t.cyber, cards: eps(show('cyberhub').eps, false), shown: SHOWN },
+            { label: t.podcasts, cards: eps(latestPerPodcast()), shown: SHOWN },
+            { label: t.whatsUpMonths, cards: eps([...show('whats-up').eps].reverse(), false), shown: SHOWN },
+          ]}
+        />
         <ListRow />
-        <Row title={t.allShows} variant="tall" onTitle={() => go('shows')}>
+        <Row title={t.allShows} variant="tall" onTitle={() => go('shows')} shown={SHOWN}>
           {SHOWS.filter((s) => !isCollection(s) && s.id !== 'whats-up').map((s) => (
             <PosterCard key={s.id} show={s} />
           ))}
         </Row>
-        <Row title={t.stories} onTitle={() => go('read')}>
-          {ARTICLES.slice(0, 14).map((a) => (
-            <ArticleCard key={a.id} a={a} />
-          ))}
+        <Row title={t.archive} note={t.archiveNote} shown={archive.shown}>
+          {eps(archive.eps, false)}
         </Row>
-        <Row title={t.newEpisodes}>
-          {newEpisodes().map((e) => (
-            <EpCard key={e.id} ep={e} />
-          ))}
-        </Row>
-        <Row title={t.water}>
-          {empower.eps.filter((e) => e.s?.startsWith('Water')).map((e) => (
-            <EpCard key={e.id} ep={e} />
-          ))}
-        </Row>
-        <Row title={t.latestPodcasts} onTitle={() => go('podcasts')}>
-          {latestPerPodcast().map((e) => (
-            <EpCard key={e.id} ep={e} />
-          ))}
-        </Row>
-        <Row title={t.cyber}>
-          {show('cyberhub').eps.map((e) => (
-            <EpCard key={e.id} ep={e} showShow={false} />
-          ))}
-        </Row>
-        <Row title={t.sciencePulse}>
-          {ARTICLES.filter((a) => a.series === 'Science Pulse').map((a) => (
-            <ArticleCard key={a.id} a={a} />
-          ))}
-        </Row>
-        <Row title={t.archive}>
-          {show('archive').eps.map((e) => (
-            <EpCard key={e.id} ep={e} showShow={false} />
-          ))}
-        </Row>
-        <Row title={t.specials}>
-          {show('specials').eps.map((e) => (
-            <EpCard key={e.id} ep={e} showShow={false} />
-          ))}
+        <Row title={t.specials} note={t.specialsNote} shown={specials.shown}>
+          {eps(specials.eps, false)}
         </Row>
       </div>
     </>
@@ -186,88 +158,6 @@ export function Podcasts() {
   )
 }
 
-export function Read() {
-  const app = useApp()
-  const { t, lang } = app
-  const current = topicFromSlug(app.topic)
-  if (current) {
-    const items = ARTICLES.filter((a) => a.topic === current)
-    return (
-      <div className="page">
-        <div className="page-head">
-          <span className="chip-kind">
-            {Icon.read}
-            {t.storyCount(items.length)}
-          </span>
-          <h1>{current}</h1>
-        </div>
-        <div className="grid">
-          {items.map((a) => (
-            <ArticleCard key={a.id} a={a} />
-          ))}
-        </div>
-      </div>
-    )
-  }
-  const lead = ARTICLES[0]
-  return (
-    <div className="page page-read">
-      <section className="read-lead">
-        <div className="read-lead-copy">
-          <span className="chip-kind">
-            {Icon.read}
-            {lead.series ?? lead.topic}
-          </span>
-          <h1 className="read-lead-title">{lead.cardTitle}</h1>
-          <p className="hero-tagline">{lead.excerpt}</p>
-          <div className="hero-actions">
-            <button className="btn btn-play" onClick={() => app.openArticle(lead)}>
-              {Icon.read}
-              {t.read}
-            </button>
-            <span className="read-date">{fmtDate(lead.date, lang)}</span>
-          </div>
-        </div>
-        <button className="read-lead-media" onClick={() => app.openArticle(lead)} aria-label={lead.cardTitle}>
-          <Img src={fullImg(lead.img)} fallback={lead.img} alt="" />
-        </button>
-      </section>
-      <section className="digest">
-        <h2>{t.thisWeek}</h2>
-        <ul>
-          {DIGEST.map((d) => (
-            <li key={d.t}>
-              <a href="https://um6p.ma/en/news" target="_blank" rel="noreferrer">
-                <span className="digest-kind">{d.k}</span>
-                <span>{d.t}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-      <div className="rows">
-        <Row title={t.latest}>
-          {ARTICLES.slice(1, 15).map((a) => (
-            <ArticleCard key={a.id} a={a} />
-          ))}
-        </Row>
-        <Row title={t.sciencePulse}>
-          {ARTICLES.filter((a) => a.series === 'Science Pulse').map((a) => (
-            <ArticleCard key={a.id} a={a} />
-          ))}
-        </Row>
-        {TOPICS.map((tp) => (
-          <Row key={tp} title={tp} onTitle={() => app.go('read', topicSlug(tp))}>
-            {ARTICLES.filter((a) => a.topic === tp).map((a) => (
-              <ArticleCard key={a.id} a={a} />
-            ))}
-          </Row>
-        ))}
-      </div>
-    </div>
-  )
-}
-
 export function MyList() {
   const app = useApp()
   const { t } = app
@@ -296,71 +186,6 @@ export function MyList() {
   )
 }
 
-const SUGGEST = ['Water', 'Richard Roberts', 'Cyber', 'Africa', 'Climate', 'Smart cities', 'Amazigh', 'Hydrogen']
-
-export function Search() {
-  const app = useApp()
-  const { t } = app
-  const q = app.searchQ ?? ''
-  const r = search(q)
-  const none = q.trim() && !r.eps.length && !r.shows.length && !r.articles.length
-  return (
-    <div className="page page-search">
-      {!q.trim() && (
-        <div className="suggest">
-          <span>{t.tryThese}</span>
-          {SUGGEST.map((s) => (
-            <button key={s} className="chip" onClick={() => app.setSearchQ(s)}>
-              {s}
-            </button>
-          ))}
-        </div>
-      )}
-      {none && <p className="empty">{t.noResults}</p>}
-      {r.shows.length > 0 && (
-        <>
-          <h2 className="grid-title">{t.resultsShows}</h2>
-          <div className="grid grid-poster">
-            {r.shows.map((s) => (
-              <PosterCard key={s.id} show={s} />
-            ))}
-          </div>
-        </>
-      )}
-      {r.eps.length > 0 && (
-        <>
-          <h2 className="grid-title">{t.resultsEps}</h2>
-          <div className="grid">
-            {r.eps.map((e) => (
-              <EpCard key={e.id} ep={e} />
-            ))}
-          </div>
-        </>
-      )}
-      {r.articles.length > 0 && (
-        <>
-          <h2 className="grid-title">{t.resultsStories}</h2>
-          <div className="grid">
-            {r.articles.map((a) => (
-              <ArticleCard key={a.id} a={a} />
-            ))}
-          </div>
-        </>
-      )}
-      {!q.trim() && (
-        <>
-          <h2 className="grid-title">{t.startHere}</h2>
-          <div className="grid">
-            {ALL_EPS.filter((e) => START_HERE.includes(e.id)).map((e) => (
-              <EpCard key={e.id} ep={e} />
-            ))}
-          </div>
-        </>
-      )}
-    </div>
-  )
-}
-
 export function Footer() {
   const { t, go } = useApp()
   return (
@@ -379,8 +204,8 @@ export function Footer() {
         </nav>
         <nav>
           <a href="https://times-of-um6p.com" target="_blank" rel="noreferrer">{t.about}</a>
-          <a href="https://times-of-um6p.com" target="_blank" rel="noreferrer">{t.contribute}</a>
-          <a href="https://times-of-um6p.com" target="_blank" rel="noreferrer">{t.contact}</a>
+          <a href="https://times-of-um6p.com/contribute-2/" target="_blank" rel="noreferrer">{t.contribute}</a>
+          <a href="https://times-of-um6p.com/contacts/" target="_blank" rel="noreferrer">{t.contact}</a>
         </nav>
       </div>
       <div className="footer-base">

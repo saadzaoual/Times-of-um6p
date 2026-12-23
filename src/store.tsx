@@ -1,18 +1,19 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { flushSync } from 'react-dom'
 import { STRINGS, type Lang, type Strings } from './i18n'
-import type { Article, Episode, Show } from './data/catalog'
+import { isOnSite, type Article, type Episode, type Show } from './data/catalog'
 
 export type Progress = Record<string, { t: number; d: number; at: number }>
-export type Route = 'home' | 'shows' | 'podcasts' | 'read' | 'shorts' | 'list' | 'settings'
-export type Mode = 'watch' | 'shorts' | 'read'
+export type Route = 'home' | 'shows' | 'podcasts' | 'read' | 'minutes' | 'list' | 'settings'
+export type Mode = 'watch' | 'minutes' | 'read'
 export type Theme = 'dark' | 'light'
 
-export function useStored<T>(key: string, init: T) {
+/** `clean` tidies what an earlier version of the site saved. */
+export function useStored<T>(key: string, init: T, clean = (v: T) => v) {
   const [v, setV] = useState<T>(() => {
     try {
       const s = localStorage.getItem(key)
-      return s ? (JSON.parse(s) as T) : init
+      return s ? clean(JSON.parse(s) as T) : init
     } catch {
       return init
     }
@@ -44,7 +45,7 @@ type Ctx = {
   topic: string | null
   mode: Mode
   go: (r: Route, topic?: string | null) => void
-  /** The Watch / Shorts / Read switch: from Shorts or Read, Watch returns to the last Watch page; elsewhere it goes home */
+  /** The Watch / Minutes / Read switch: from Minutes or Read, Watch returns to the last Watch page; elsewhere it goes home */
   switchMode: (m: Mode) => void
   list: string[] // "show:<id>" or "ep:<id>"
   toggleList: (key: string) => void
@@ -65,8 +66,9 @@ const AppCtx = createContext<Ctx>(null!)
 export const useApp = () => useContext(AppCtx)
 
 const readRoute = (): { route: Route; topic: string | null } => {
-  const [r, topic] = location.hash.replace(/^#\/?/, '').split('/')
-  const route = (['shows', 'podcasts', 'read', 'shorts', 'list', 'settings'].includes(r) ? r : 'home') as Route
+  const [first, topic] = location.hash.replace(/^#\/?/, '').split('/')
+  const r = first === 'shorts' ? 'minutes' : first // the name before: old links still work
+  const route = (['shows', 'podcasts', 'read', 'minutes', 'list', 'settings'].includes(r) ? r : 'home') as Route
   return { route, topic: route === 'read' && topic ? topic : null }
 }
 
@@ -92,12 +94,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
       /* private mode: the intro just plays again next load */
     }
   }, [])
-  const [list, setList] = useStored<string[]>('tou.list', [])
-  const [progress, setProgress] = useStored<Progress>('tou.progress', {})
+  const [list, setList] = useStored<string[]>('tou.list', [], (l) => l.filter(isOnSite))
+  const [progress, setProgress] = useStored<Progress>('tou.progress', {}, (p) => Object.fromEntries(Object.entries(p).filter(([id]) => isOnSite('ep:' + id))))
   const [loc, setLoc] = useState(readRoute)
   const { route, topic } = loc
-  const lastWatch = useRef<Route>(route === 'read' || route === 'shorts' ? 'home' : route)
-  if (route !== 'read' && route !== 'shorts' && route !== 'settings') lastWatch.current = route
+  const lastWatch = useRef<Route>(route === 'read' || route === 'minutes' ? 'home' : route)
+  if (route !== 'read' && route !== 'minutes' && route !== 'settings') lastWatch.current = route
   const [modal, setModal] = useState<Ctx['modal']>(null)
   const [article, setArticle] = useState<Article | null>(null)
   const [playing, setPlaying] = useState<Episode | null>(null)
@@ -168,9 +170,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       t: STRINGS[lang],
       route,
       topic,
-      mode: route === 'read' || route === 'shorts' ? route : 'watch',
+      mode: route === 'read' || route === 'minutes' ? route : 'watch',
       go,
-      switchMode: (m) => go(m !== 'watch' ? m : route === 'read' || route === 'shorts' ? lastWatch.current : 'home'),
+      switchMode: (m) => go(m !== 'watch' ? m : route === 'read' || route === 'minutes' ? lastWatch.current : 'home'),
       list,
       toggleList,
       progress,

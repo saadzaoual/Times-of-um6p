@@ -35,7 +35,7 @@ type Tab = 'episodes' | 'read' | 'related'
 
 export function ShowPanel() {
   const app = useApp()
-  const { t, lang } = app
+  const { t } = app
   const { show, focus } = app.modal!
   const seasons = useMemo(() => [...new Set(show.eps.filter((e) => e.show === show).map((e) => e.s).filter(Boolean))] as string[], [show])
   const [season, setSeason] = useState<string | null>(focus?.s ?? seasons[0] ?? null)
@@ -81,7 +81,7 @@ export function ShowPanel() {
             {isNew(lead.date) && <span className="badge badge-new">{t.newBadge}</span>}
             {focus && <span className="show-name">{show.title}</span>}
             <span>{show.kind}</span>
-            {focus?.date ? <span>{fmtDate(focus.date, lang)}</span> : <span>{t.epCount(show.total ?? show.eps.length)}</span>}
+            <span>{t.epCount(show.total ?? show.eps.length)}</span>
           </div>
           <div className="sp-actions">
             <button className="btn btn-play" onClick={() => app.play(lead)}>
@@ -154,7 +154,7 @@ export function ShowPanel() {
                       <b className="clamp3">{e.title}</b>
                       {/* What's Up titles already are the month */}
                       {show.id !== 'whats-up' && (
-                        <span className="sp-note">{e.show !== show ? e.show.title : e.guests.length > 0 ? `${t.with} ${e.guests.join(', ')}` : e.date ? fmtDate(e.date, lang) : `${t.episode} ${e.n}`}</span>
+                        <span className="sp-note">{e.show !== show ? e.show.title : e.guests.length > 0 ? `${t.with} ${e.guests.join(', ')}` : `${t.episode} ${e.n}`}</span>
                       )}
                     </button>
                   </li>
@@ -219,7 +219,7 @@ export function ArticleModal() {
           {Icon.close}
         </button>
         <div className="paper-img">
-          <Img src={fullImg(a.img)} fallback={a.img} alt="" />
+          <Img src={a.img} fallback={fullImg(a.img)} alt="" />
         </div>
         <div className="paper-body">
           <div className="paper-kicker">

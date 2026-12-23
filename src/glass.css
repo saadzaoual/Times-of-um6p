@@ -47,13 +47,13 @@
 
 /* ---------- shared by every piece ---------- */
 /* :where keeps this weaker than the absolute positions some of them already have */
-:where(.btn, .round, .player-back, .player-next, .intro-skip, .chip, .seg button, .avatar, .mode-switch, .theme-switch, .lang, .toggle, .pick, .icon-btn) { position: relative; }
-.btn, .round, .player-back, .player-next, .intro-skip, .chip, .seg button, .avatar, .sp-play, .theme-tick, .discover-cube span, .mode-thumb, .theme-thumb, .lang-thumb {
+:where(.btn, .round, .player-back, .player-next, .intro-skip, .chip, .seg button, .avatar, .mode-switch, .theme-switch, .lang, .toggle, .pick) { position: relative; }
+.btn, .round, .player-back, .player-next, .intro-skip, .chip, .seg button, .avatar, .sp-play, .theme-tick, .more-tile, .discover-cube span, .mode-thumb, .theme-thumb, .lang-thumb {
   isolation: isolate; border: 0;
   transition: scale 0.7s var(--spring), --lit 0.35s ease, color var(--base) ease, opacity var(--base) var(--ease), transform var(--base) var(--ease);
 }
 /* the rim: a ring cut out of a gradient, so the middle stays see-through */
-.btn::after, .round::after, .player-back::after, .player-next::after, .intro-skip::after, .chip::after, .seg button::after, .avatar::after, .sp-play::after,
+.btn::after, .round::after, .player-back::after, .player-next::after, .intro-skip::after, .chip::after, .seg button::after, .avatar::after, .sp-play::after, .more-tile::after,
 .discover-cube span::after, .mode-thumb::after, .theme-thumb::after, .lang-thumb::after, .mode-switch::after, .theme-switch::after, .lang::after, .toggle::after, .pick::after {
   content: ''; position: absolute; inset: 0; padding: var(--rim, 1.25px); border-radius: inherit; pointer-events: none;
   background: var(--rim-ink, var(--glass-rim));
@@ -62,7 +62,7 @@
 }
 
 /* ---------- filled: the ribbon as a liquid ---------- */
-.btn-play, .btn-dark, .round-solid, .avatar, .sp-play, .theme-tick, .seg button.on, .toggle.on, .mode-thumb, .theme-thumb, .lang-thumb, .discover-cube span + span {
+.btn-play, .btn-dark, .round-solid, .avatar, .sp-play, .theme-tick, .more-tile, .seg button.on, .toggle.on, .mode-thumb, .theme-thumb, .lang-thumb, .discover-cube span + span {
   color: #fff;
   /* pointer light, gold pooled at the bottom, warm light at the top, then the ribbon itself */
   background:
@@ -114,8 +114,8 @@
    held by the wall, so it trails behind instead of poking out of the track. */
 .mode-thumb, .theme-thumb, .lang-thumb { transition: translate 0.6s var(--glide); }
 .mode-switch.is-watch .mode-thumb, .theme-switch[aria-checked='false'] .theme-thumb, .lang.is-en .lang-thumb { animation: stretch-a 0.6s ease-out; transform-origin: 0 50%; }
-.mode-switch.is-shorts .mode-thumb, .theme-switch[aria-checked='true'] .theme-thumb, .lang.is-fr .lang-thumb { animation: stretch-b 0.6s ease-out; transform-origin: 100% 50%; }
-.mode-switch.is-shorts .mode-thumb { transform-origin: 50% 50%; }
+.mode-switch.is-minutes .mode-thumb, .theme-switch[aria-checked='true'] .theme-thumb, .lang.is-fr .lang-thumb { animation: stretch-b 0.6s ease-out; transform-origin: 100% 50%; }
+.mode-switch.is-minutes .mode-thumb { transform-origin: 50% 50%; }
 .mode-switch.is-read .mode-thumb { animation: stretch-c 0.6s ease-out; transform-origin: 100% 50%; }
 @keyframes stretch-a { 24% { scale: 1.26 0.76; } 60% { scale: 0.95 1.05; } }
 @keyframes stretch-b { 24% { scale: 1.26 0.76; } 60% { scale: 0.95 1.05; } }
@@ -126,9 +126,9 @@
 /* ---------- touch: swell under the pointer, squash when pressed, spring back ---------- */
 @media (hover: hover) {
   .btn:hover:not(:disabled), .round:hover:not(:disabled), .player-back:hover, .player-next:hover, .intro-skip:hover, .chip:hover, .avatar:hover { scale: 1.045; --lit: 0.4; }
-  .btn-play:hover:not(:disabled), .btn-dark:hover { --lit: 0.2; } /* words sit under this light */
+  .btn-play:hover:not(:disabled), .btn-dark:hover, .more-tile:hover { --lit: 0.2; } /* words sit under this light */
   .seg button:hover, .mode-switch:hover, .theme-switch:hover, .lang:hover { --lit: 0.2; }
-  .btn-play:hover, .btn-dark:hover, .round-solid:hover, .avatar:hover { animation: tide 1.7s ease-in-out; }
+  .btn-play:hover, .btn-dark:hover, .round-solid:hover, .avatar:hover, .more-tile:hover { animation: tide 1.7s ease-in-out; }
   .btn-ghost:hover, .btn-outline:hover, .round:hover:not(:disabled), .player-back:hover, .player-next:hover, .intro-skip:hover, .chip:hover { color: #fff; }
   .btn-ghost:hover:not(:disabled)::before, .btn-outline:hover::before, .round:hover:not(:disabled)::before, .reel-rail > button:hover .round::before,
   .player-back:hover::before, .player-next:hover::before, .intro-skip:hover::before, .chip:hover::before { --flood: 150%; }
@@ -145,30 +145,30 @@
 
 /* ---------- a glint crosses the main pieces now and then (moves a layer, never repaints) ---------- */
 /* not on the nav switch: moving light there would make its lens redraw on every frame */
-.hero-actions .btn-play, .is-lead .btn-play, .avatar { overflow: hidden; }
-.hero-actions .btn-play::before, .is-lead .btn-play::before, .avatar::before {
+.hero-actions .btn-play, .card-rank .btn-play, .avatar { overflow: hidden; }
+.hero-actions .btn-play::before, .card-rank.is-on .btn-play::before, .avatar::before {
   content: ''; position: absolute; inset-block: 0; left: 0; width: 46%; z-index: -1; pointer-events: none;
   background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.42) 50%, rgba(255, 255, 255, 0) 100%);
   transform: translateX(-120%); animation: glint 9s ease-in-out 2s infinite;
 }
 .avatar::before { animation-delay: 2.6s; }
-.is-lead .btn-play::before { animation-delay: 5s; }
+.card-rank.is-on .btn-play::before { animation-delay: 5s; }
 @keyframes glint { 0%, 74% { transform: translateX(-120%); } 90%, 100% { transform: translateX(340%); } }
 
 /* ---------- frames and numerals ---------- */
-/* first place of the Top 5, and the channel picture in Shorts: the rim lies over the ribbon */
-.is-lead .tile { background: var(--glass-rim) border-box, var(--ribbon) border-box; box-shadow: 0 14px 34px -18px rgba(230, 60, 23, 0.75); }
+/* the channel picture in Minutes: the rim lies over the ribbon */
 .reel-channel img { background: linear-gradient(#0a0a0a, #0a0a0a) padding-box, var(--glass-rim) border-box, var(--ribbon) border-box; }
-/* numerals and the Shorts frame are bent glass tubes: the ribbon, a thread of light along it,
+/* numerals and the Minutes frame are bent glass tubes: the ribbon, a thread of light along it,
    and a spark that runs round the outline */
 .tube { fill: none; stroke-linejoin: round; stroke-linecap: round; }
 .rank-num .tube-body { fill: rgba(255, 255, 255, 0.035); stroke-width: 19; }
 .rank-num .tube-light { stroke-width: 5.5; }
 .rank-num .tube-spark { stroke-width: 9; }
-.is-lead .rank-num .tube-body { stroke-width: 15; }
-.is-lead .rank-num .tube-light { stroke-width: 4.4; }
-.is-lead .rank-num .tube-spark { stroke-width: 7; }
-[data-theme='light'] .rank-num .tube-body { fill: rgba(255, 255, 255, 0.5); }
+/* in the Top 5 a numeral is drawn large and scaled down until its card is on stage */
+.card-rank .tube-body { stroke-width: 16; }
+.card-rank .tube-light { stroke-width: 4.6; }
+.card-rank .tube-spark { stroke-width: 7.5; }
+[data-theme='light'] .mostread .tube-body { fill: rgba(255, 255, 255, 0.5); } /* not in the Top 5: it would veil the liquid */
 .tube-spark { stroke: #fff; stroke-dasharray: 0.07 0.93; stroke-dashoffset: 0.07; opacity: 0; }
 .rank-num.is-lit .tube-spark { animation: spark 1.9s cubic-bezier(0.45, 0, 0.25, 1) var(--wait, 0s); }
 @media (hover: hover) { .card-rank:hover .tube-spark { animation: spark-again 1.9s cubic-bezier(0.45, 0, 0.25, 1); } }
